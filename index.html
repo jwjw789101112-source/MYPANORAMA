@@ -3,1880 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#13202b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MY PANORAMA">
-<title>MY PANORAMA LIVE · 경남아너스빌 신관 파노라마(가칭) AI 분양 웹 샘플</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"공주 신관동 경남아너스빌(가칭)은 어디에 있나요?","acceptedAnswer":{"@type":"Answer","text":"충청남도 공주시 신관동 608번지 일원으로, 북측은 공주종합버스터미널, 남측은 금강신관공원과 금강에 접합니다. (건축계획서 2026.07.22 기준)"}},{"@type":"Question","name":"몇 세대 규모인가요?","acceptedAnswer":{"@type":"Answer","text":"지하 3층~지상 최고 26층 6개동, 공동주택 565세대와 오피스텔 33실로 계획되어 있습니다. (계획 수치, 변경 가능)"}},{"@type":"Question","name":"분양가와 청약 일정은?","acceptedAnswer":{"@type":"Answer","text":"분양가와 청약 일정은 입주자모집공고에서 확정·공개됩니다. 공고 전에는 관심고객 사전 등록으로 안내를 받을 수 있습니다."}}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<title>MY PANORAMA · 내 창의 파노라마 | 공주신관 경남아너스빌(가칭)</title>
 <style>
-:root{
-  --ink:#13202b; --ink2:#2b3a47; --mute:#6b7782; --line:#e2ddd2; --paper:#f7f3ec; --card:#fffdf9;
-  --river:#1f5c63; --river2:#2f7f88; --gold:#b8914a; --gold2:#e9d6ad; --warn:#a4462f; --ok:#2e7d55;
-  --serif:'Noto Serif KR',serif; --sans:'IBM Plex Sans KR',system-ui,sans-serif;
-  --r:14px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-button,input,select{font-family:inherit;font-size:inherit;color:inherit}
-a{color:var(--river)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-
-/* top bar */
-.top{position:sticky;top:0;z-index:30;background:rgba(19,32,43,.97);color:#f3ede2;backdrop-filter:blur(6px)}
-.top .row{display:flex;align-items:center;gap:16px;height:58px}
-.brand{display:flex;flex-direction:column;line-height:1.1;cursor:pointer}
-.brand b{font-family:var(--serif);font-size:17px;letter-spacing:.06em}
-.brand small{font-size:11px;color:#b9b2a3;letter-spacing:.02em}
-.mock{font-size:10.5px;border:1px solid var(--gold);color:var(--gold2);padding:2px 7px;border-radius:20px;white-space:nowrap}
-.spacer{flex:1}
-.lead{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfc7b8;white-space:nowrap}
-.lead .bar{width:90px;height:6px;background:#33424f;border-radius:4px;overflow:hidden}
-.lead .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f0c97a);transition:width .5s}
-.lead b{color:#f6e4bb;font-weight:600;min-width:20px;text-align:right}
-nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #23323f}
-nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{flex:none;padding:11px 14px 10px;color:#b9b2a3;text-decoration:none;font-size:13.5px;border-bottom:2px solid transparent;white-space:nowrap}
-nav.tabs a .k{font-size:10px;letter-spacing:.12em;color:#7f8a93;margin-right:6px}
-nav.tabs a.on{color:#fff;border-bottom-color:var(--gold)}
-nav.tabs a.on .k{color:var(--gold2)}
-
-/* views */
-section.view{display:none;padding:28px 0 60px}
-section.view.on{display:block;animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.eyebrow{font-size:11.5px;letter-spacing:.18em;color:var(--gold);font-weight:600;text-transform:uppercase}
-h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:-.01em}
-h2{font-size:28px;line-height:1.3;margin:6px 0 6px}
-h3{font-size:18px}
-.lede{color:var(--ink2);max-width:720px;margin:0 0 22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.grid{display:grid;gap:16px}
-.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.split{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
-@media (max-width:900px){.g2,.g3,.g4,.split{grid-template-columns:1fr}.g4.keep{grid-template-columns:1fr 1fr}}
-.note{font-size:12px;color:var(--mute);line-height:1.5}
-.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#efe8da;color:var(--ink2);margin-right:4px}
-.tag.est{background:#e3eff0;color:var(--river)}
-.tag.virt{background:#f6e3dc;color:var(--warn)}
-.tag.ok{background:#e1f0e7;color:var(--ok)}
-.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;background:var(--ink);color:#fff;transition:transform .1s,background .2s}
-.btn:hover{background:#22374a}.btn:active{transform:scale(.98)}
-.btn.gold{background:var(--gold);color:#fff}.btn.gold:hover{background:#a37e3c}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.ghost:hover{background:#efe8da}
-.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 14px;font-size:13.5px;cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--gold)}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-label.f{display:block;font-size:12.5px;color:var(--mute);margin:14px 0 6px;font-weight:500}
-select,input[type=number],input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-input[type=range]{width:100%;accent-color:var(--river)}
-.disc{margin-top:18px;padding:12px 14px;border-left:3px solid var(--gold);background:#fbf6ea;font-size:12.5px;color:var(--ink2);border-radius:0 8px 8px 0}
-
-/* home */
-.hero{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1100/432;min-height:420px;color:#fff;display:flex;align-items:flex-end}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,26,.72) 0%,rgba(10,18,26,.35) 38%,rgba(10,18,26,0) 62%),linear-gradient(180deg,rgba(10,18,26,0) 45%,rgba(10,18,26,.6))}
-.hero .in{position:relative;z-index:2;padding:34px}
-.hero h1{font-size:46px;line-height:1.15;font-weight:900}
-.hero p{max-width:560px;color:#e9e3d6;margin:12px 0 20px}
-.hero .cap{position:absolute;right:14px;top:12px;z-index:2;font-size:11px;color:#e9e3d6;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:6px}
-.facts{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:18px 0 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
-.facts div{padding:16px;border-right:1px solid var(--line)}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--river)}
-.facts span{font-size:12px;color:var(--mute)}
-@media (max-width:900px){.facts{grid-template-columns:repeat(3,1fr)}.facts div:nth-child(3){border-right:0}.hero h1{font-size:34px}}
-.q{cursor:pointer;transition:.2s;position:relative}
-.q:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(19,32,43,.08)}
-.q .qk{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.1em}
-.q .qq{font-family:var(--serif);font-size:19px;margin:8px 0 10px;line-height:1.4}
-.q .go{font-size:13px;color:var(--river);font-weight:600}
-
-/* stepper */
-.steps{display:flex;gap:8px;margin-bottom:18px}
-.steps div{flex:1;padding:10px 12px;border-radius:10px;background:#ece6da;color:var(--mute);font-size:12.5px}
-.steps div b{display:block;font-size:11px;letter-spacing:.12em}
-.steps div.on{background:var(--ink);color:#fff}
-.steps div.done{background:#dfe9e9;color:var(--river)}
-.rec{position:relative;overflow:hidden}
-.rec .rank{position:absolute;right:16px;top:12px;font-family:var(--serif);font-size:44px;color:#eee6d6;font-weight:900}
-.rec h3{font-size:21px}
-.kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:13.5px;margin:12px 0}
-.kv dt{color:var(--mute)}.kv dd{margin:0}
-.meter{height:8px;border-radius:5px;background:#ece6da;overflow:hidden}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--river),var(--river2))}
-
-/* site mini plan */
-.plan svg{width:100%;height:auto;display:block}
-.wing{cursor:pointer;transition:.15s}
-.wing:hover{opacity:.8}
-.pano{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#cfd9de}
-.pano svg{display:block;width:100%;height:auto}
-.pano .wm{position:absolute;left:12px;top:10px;font-size:11px;background:rgba(19,32,43,.72);color:#fff;padding:4px 9px;border-radius:6px}
-.pano .wm2{position:absolute;right:12px;bottom:10px;font-size:11px;background:rgba(255,255,255,.85);color:var(--ink);padding:4px 9px;border-radius:6px}
-.legend3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.legend3 div{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;background:#fff}
-.legend3 div.on{border-color:var(--river);box-shadow:inset 0 0 0 1px var(--river)}
-.legend3 b{display:block;font-size:13px}
-
-/* planner */
-.money{font-family:var(--serif);font-size:30px;color:var(--ink)}
-.money small{font-size:14px;color:var(--mute);font-family:var(--sans)}
-table.t{width:100%;border-collapse:collapse;font-size:13.5px}
-table.t th,table.t td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
-table.t th:first-child,table.t td:first-child{text-align:left}
-table.t th{font-size:12px;color:var(--mute);font-weight:500}
-table.t tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
-
-/* map */
-.mapbox svg{width:100%;height:auto;display:block;border-radius:var(--r);background:#eef0ea;border:1px solid var(--line)}
-.place-row{display:grid;grid-template-columns:1fr 70px 70px 60px;gap:6px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
-.place-row.h{font-size:11.5px;color:var(--mute)}
-.place-row span:not(:first-child){text-align:right}
-.up{color:var(--ok)}.dn{color:var(--warn)}
-
-/* chat */
-.chat{display:flex;flex-direction:column;height:580px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.chat .hd{padding:12px 16px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px}
-.chat .hd .dot{width:9px;height:9px;border-radius:50%;background:#5fd38d}
-.chat .body{flex:1;overflow-y:auto;padding:16px;background:#f4f1ea}
-.msg{max-width:82%;margin:8px 0;padding:10px 13px;border-radius:14px;font-size:14px;white-space:pre-line}
-.msg.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
-.msg.me{background:var(--river);color:#fff;margin-left:auto;border-top-right-radius:4px}
-.msg .src{display:block;margin-top:6px;font-size:11px;color:var(--mute)}
-.msg.route{background:#fbf3e3;border:1px solid var(--gold2)}
-.chat .qr{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
-.chat .qr button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 11px;font-size:12.5px;cursor:pointer}
-.chat .qr button:hover{border-color:var(--river);color:var(--river)}
-.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
-.chat form input{flex:1}
-.flow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.flow span{font-size:12px;padding:6px 10px;border-radius:8px;background:#ece6da;color:var(--mute)}
-.flow span.on{background:var(--river);color:#fff}
-.log{font-size:12.5px;max-height:190px;overflow-y:auto}
-.log div{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
-
-/* home card */
-.hcard{background:linear-gradient(160deg,#13202b,#1f3a46);color:#f3ede2;border-radius:18px;padding:26px;position:relative;overflow:hidden}
-.hcard:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(184,145,74,.35),transparent 70%)}
-.hcard h3{font-size:24px;color:#fff}
-.hcard .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.hcard .cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}
-.hcard .cell small{display:block;font-size:11px;color:#b9b2a3;letter-spacing:.06em}
-.hcard .cell b{font-size:15px}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.slot{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:13px;cursor:pointer;background:#fff}
-.slot.on{background:var(--river);color:#fff;border-color:var(--river)}
-.slot.full{opacity:.4;cursor:not-allowed;text-decoration:line-through}
-
-/* ops */
-.funnel .st{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
-.funnel .st .b{height:26px;border-radius:6px;background:var(--river);color:#fff;font-size:12px;display:flex;align-items:center;padding:0 10px;min-width:36px}
-.matrix{display:grid;grid-template-columns:110px repeat(4,1fr);gap:4px;font-size:12px}
-.matrix div{padding:7px 6px;border-radius:6px;text-align:center}
-.matrix .h{color:var(--mute);background:transparent;font-size:11.5px}
-.matrix .c{background:#ece6da;cursor:default}
-.matrix .c.test{background:#cfe3e4;color:var(--river);font-weight:600}
-.matrix .c.win{background:var(--river);color:#fff;font-weight:600}
-.matrix .c.off{background:#f3e2dc;color:var(--warn)}
-
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:13.5px;opacity:0;transition:.3s;z-index:99;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12px;color:var(--mute)}
-.hide{display:none!important}
-.hero .tog{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:4px;background:rgba(0,0,0,.4);padding:4px;border-radius:10px}
-.hero .tog button{border:0;background:transparent;color:#ddd;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:12.5px}
-.hero .tog button.on{background:#fff;color:var(--ink)}
-.hero img{transition:opacity .6s}
-.fig{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
-.fig img{display:block;width:100%;height:auto}
-.fig figcaption{font-size:11.5px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--line)}
-.photo3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media (max-width:900px){.photo3{grid-template-columns:1fr}}
-.photo3 .fig{cursor:zoom-in}
-.photo3 .fig b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
-.sec{margin-top:44px}
-.spec{width:100%;border-collapse:collapse;font-size:13.5px}
-.spec th,.spec td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.spec th{width:130px;color:var(--mute);font-weight:500;background:#f3eee4}
-.spec td.n,.spec th.n{text-align:right}
-.ttabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.ttabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;cursor:pointer;text-align:left;line-height:1.25}
-.ttabs button b{display:block;font-family:var(--serif);font-size:18px}
-.ttabs button small{color:var(--mute);font-size:11.5px}
-.ttabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.ttabs button.on small{color:#cfc7b8}
-.bigstat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-.bigstat div{background:#f3eee4;border-radius:10px;padding:10px 12px}
-.bigstat b{display:block;font-family:var(--serif);font-size:20px;color:var(--river)}
-.bigstat span{font-size:11.5px;color:var(--mute)}
-@media (max-width:900px){.bigstat{grid-template-columns:1fr 1fr}}
-.feat{list-style:none;padding:0;margin:10px 0;font-size:13.5px}
-.feat li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--line)}
-.feat li:before{content:"";position:absolute;left:4px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.fac{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.fac div{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:13px}
-.fac div b{display:block;font-size:14px}
-.fac div span{color:var(--mute);font-size:12px}
-@media (max-width:900px){.fac{grid-template-columns:1fr 1fr}}
-.lb{position:fixed;inset:0;background:rgba(10,16,22,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
-.lb.on{display:flex}
-.lb img{max-width:96vw;max-height:84vh;border-radius:8px}
-.lb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#e9e3d6;font-size:13px}
-.zoom{cursor:zoom-in}
-.pinmap{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
-.pinmap img{display:block;width:100%;height:auto}
-.pin{position:absolute;transform:translate(-50%,-50%);background:rgba(19,32,43,.82);color:#e9d6ad;font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;border:2px solid #fff;white-space:nowrap;transition:.25s;cursor:pointer}
-.pin.rec{background:var(--gold);color:#fff;font-size:14px;padding:6px 12px;box-shadow:0 0 0 6px rgba(184,145,74,.3)}
-.pin.dim{opacity:.45}
-.gml{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.srcline{font-size:11.5px;color:var(--mute);margin-top:8px}
-@media (max-width:900px){#filmGrid,#lifeGrid{grid-template-columns:1fr!important}}
-@media (max-width:600px){.brand small,.mock{display:none}.lead .bar{width:60px}.top .row{height:50px}h2{font-size:23px}.chat{height:520px}#talkGrid{grid-template-columns:1fr!important}}
-
-/* ===== v2 additions ===== */
-.badge5{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:6px;background:var(--gold);color:#fff;margin-right:6px}
-.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px}
-.proof .card b.big{display:block;font-family:var(--serif);font-size:28px;color:var(--river);line-height:1.15}
-.proof .card .t{font-weight:700;margin:4px 0 4px;font-size:14px}
-@media (max-width:900px){.proof{grid-template-columns:1fr}}
-.cta{display:flex;gap:18px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#13202b,#1f5c63);color:#f3ede2;border-radius:18px;padding:22px 26px;margin:26px 0}
-.cta h3{color:#fff;font-size:21px}.cta p{margin:6px 0 0;color:#cfd8d6;font-size:13.5px}
-@media (max-width:700px){.cta{flex-direction:column;align-items:flex-start}}
-/* film */
-.player{position:relative;border-radius:18px;overflow:hidden;background:#0b141c;aspect-ratio:16/9;color:#fff}
-.player .sc{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
-.player .sc.on{opacity:1}
-.player .sc img,.player .sc svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.player .sc.on img,.player .sc.on svg{animation:kb var(--dur,5s) linear forwards}
-@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.13) translate(-2%,-1.5%)}}
-.player .sc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(5,10,15,.78))}
-.player .txt{position:absolute;left:30px;right:30px;bottom:56px;z-index:3}
-.player .txt small{font-size:12px;letter-spacing:.18em;color:var(--gold2)}
-.player .txt h3{font-size:30px;color:#fff;margin:6px 0 6px;font-weight:900}
-.player .txt p{margin:0;color:#e5ded0;max-width:640px;font-size:14.5px}
-.player .lab{position:absolute;right:14px;top:12px;z-index:3;font-size:11px;padding:4px 9px;border-radius:6px;background:rgba(0,0,0,.5)}
-.player .lab.ai{background:rgba(164,70,47,.85)}.player .lab.real{background:rgba(46,125,85,.85)}.player .lab.cg{background:rgba(184,145,74,.9)}
-.player .prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15);z-index:4}
-.player .prog i{display:block;height:100%;width:0;background:var(--gold)}
-.player .ctl{position:absolute;left:30px;bottom:16px;z-index:4;display:flex;gap:8px;align-items:center;font-size:12px;color:#cfc7b8}
-.player .ctl button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
-.player .end{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(8,14,20,.55)}
-.player .end.on{display:flex}
-.player .end h3{font-size:34px;color:#fff;font-weight:900}
-.player .end p{color:var(--gold2);margin:8px 0 18px}
-.scenes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
-.scenes button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;text-align:left;cursor:pointer;font-size:12px;line-height:1.35}
-.scenes button b{display:block;font-size:11px;color:var(--gold);letter-spacing:.08em}
-.scenes button.on{border-color:var(--river);box-shadow:inset 0 0 0 1px var(--river)}
-@media (max-width:900px){.scenes{grid-template-columns:repeat(3,1fr)}.player .txt h3{font-size:22px}.player .txt{bottom:50px;left:18px;right:18px}.player .txt p{font-size:12.5px}}
-.variants .v{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin-bottom:8px}
-.variants .v b{font-family:var(--serif);font-size:16px;display:block;margin:2px 0}
-/* life */
-.pk{border-radius:16px;padding:20px;background:var(--card);border:1px solid var(--line)}
-.pk h3{color:var(--river);font-size:22px}.pk .s{font-weight:700;margin:4px 0 10px}
-.pk.on{background:#eef5f5;border-color:var(--river)}
-.phone{width:300px;margin:0 auto;border-radius:38px;background:#0f1a23;padding:12px;box-shadow:0 18px 40px rgba(19,32,43,.25)}
-.phone .scr{background:#f4f1ea;border-radius:28px;overflow:hidden;height:560px;display:flex;flex-direction:column}
-.phone .sb{display:flex;justify-content:space-between;font-size:11px;padding:10px 18px 4px;color:var(--ink2)}
-.phone .ah{padding:6px 16px 10px;background:#f4f1ea}
-.phone .ah b{font-family:var(--serif);font-size:16px}.phone .ah small{display:block;color:var(--mute);font-size:11px}
-.phone .ab{flex:1;overflow-y:auto;padding:0 12px 12px}
-.phone .nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff}
-.phone .nav button{border:0;background:none;padding:9px 0 11px;font-size:11px;color:var(--mute);cursor:pointer}
-.phone .nav button.on{color:var(--river);font-weight:700}
-.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;font-size:12.5px}
-.tile h4{margin:0 0 6px;font-size:13px}
-.tile .row{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
-.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-size:11.5px;cursor:pointer}
-.mini.on{background:var(--river);color:#fff;border-color:var(--river)}
-.bus{height:8px;background:#ece6da;border-radius:6px;overflow:hidden;margin:8px 0 4px}
-.bus i{display:block;height:100%;background:var(--gold);width:0;transition:width 1s linear}
-/* community zones */
-.zones{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.zones div{border-radius:14px;padding:14px;background:#fff;border:1px solid var(--line);font-size:12.5px}
-.zones div b{display:block;font-family:var(--serif);font-size:16px;margin:4px 0}
-.zones div small{color:var(--gold);font-weight:700;letter-spacing:.08em}
-.zones div.hl{background:var(--ink);color:#f3ede2;border-color:var(--ink)}
-.zones div.hl small{color:var(--gold2)}
-@media (max-width:900px){.zones{grid-template-columns:1fr 1fr}}
-/* pre */
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
-.road div{border-radius:12px;padding:12px 14px;background:#ece6da;font-size:12.5px;color:var(--ink2)}
-.road div b{display:block;font-size:11px;letter-spacing:.1em;color:var(--mute)}
-.road div strong{display:block;font-family:var(--serif);font-size:17px;color:var(--ink);margin:2px 0}
-.road div.on{background:var(--river);color:#e8f1f1}.road div.on b{color:var(--gold2)}.road div.on strong{color:#fff}
-@media (max-width:900px){.road{grid-template-columns:1fr 1fr}}
-.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.wall figure{margin:0;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#ddd}
-.wall img{width:100%;height:100%;object-fit:cover;display:block}
-.wall figcaption{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;color:#fff;padding:4px 7px;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
-.ticket{background:linear-gradient(160deg,#13202b,#1f3a46);color:#f3ede2;border-radius:16px;padding:20px;margin-top:14px}
-.ticket .no{font-family:var(--serif);font-size:40px;color:var(--gold2);font-weight:900}
-.faq details{border-bottom:1px solid var(--line);padding:10px 0}
-.faq summary{cursor:pointer;font-weight:600}
-.faq p{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
-.aieo div.r{display:grid;grid-template-columns:1fr 110px;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;align-items:center}
-
-/* ===== SEE v3 (현장 브리프 반영) ===== */
-.mode{display:flex;gap:4px;background:#ece6da;padding:4px;border-radius:10px;width:max-content;margin-bottom:10px}
-.mode button{border:0;background:transparent;padding:7px 14px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--ink2)}
-.mode button.on{background:var(--ink);color:#fff}
-.real{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#1a2530;aspect-ratio:1000/400}
-.real img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
-.real .frame{position:absolute;inset:0;border:12px solid #13202b;pointer-events:none;z-index:2}
-.real .frame:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:#13202b}
-.real .tagbox{position:absolute;left:22px;top:20px;z-index:5;font-size:11px;background:rgba(19,32,43,.8);color:#fff;padding:5px 10px;border-radius:6px;max-width:70%}
-.real .tagbox b{color:var(--gold2)}
-.real .none{position:absolute;inset:12px;z-index:4;background:#1a2530;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#cfd8de;text-align:center;font-size:14px;padding:20px}
-.real .none b{font-family:var(--serif);font-size:20px;color:#fff;margin-bottom:6px}
-.vtype{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.vtype div{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;font-size:12px;color:var(--ink2)}
-.vtype div b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
-.vtype div.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#fbf6ea}
-.bear{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
-.bear img{display:block;width:100%;height:auto}
-.bear svg{position:absolute;inset:0;width:100%;height:100%}
-.vroad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
-.vroad div{border-radius:8px;padding:8px;font-size:11.5px;background:#ece6da;color:var(--mute);line-height:1.35}
-.vroad div b{display:block;font-size:10.5px;letter-spacing:.06em}
-.vroad div.done{background:#e1f0e7;color:var(--ok)}
-.vroad div.now{background:var(--gold);color:#fff}
-@media (max-width:900px){.vroad{grid-template-columns:repeat(3,1fr)}.vtype{grid-template-columns:1fr}}
-.pbar{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;font-size:12.5px;margin:6px 0}
-.pbar .b{height:22px;border-radius:5px;background:var(--river)}
-.pbar .b.mute{background:#b9c3c8}
-
-@media (max-width:600px){
- .hero{aspect-ratio:auto;min-height:620px}
- .hero .in{padding:24px 18px 74px}
- .hero h1{font-size:32px}
- .hero p{font-size:14px}
- .hero .btn{margin:6px 6px 0 0!important;padding:10px 14px}
- .hero .cap{left:12px;right:auto;max-width:85%}
- .hero .tog{left:12px;right:12px;justify-content:center}
- #locGrid,#unitGrid,#filmGrid,#lifeGrid,#pinGrid{grid-template-columns:1fr!important}
- .facts b{font-size:19px}
- .player .txt h3{font-size:19px}.player .txt p{display:none}.player .txt{bottom:46px}
- .player .ctl{left:12px;bottom:10px}.player .end h3{font-size:22px}
- .phone{width:100%;max-width:320px}
- .wall{grid-template-columns:1fr 1fr}
- .pbar{grid-template-columns:100px 1fr 80px}
- .real{aspect-ratio:4/3}
-}
-
-.qbtn{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
-.qm{position:fixed;inset:0;background:rgba(10,16,22,.82);z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
-.qm.on{display:flex}
-.qm .in{background:var(--card);border-radius:18px;max-width:760px;width:100%;padding:24px;position:relative;max-height:92vh;overflow:auto}
-.qm .x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--mute)}
-.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.qgrid div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12.5px;background:#fff}
-.qgrid svg{width:100%;height:auto;display:block;margin-bottom:6px}
-.qgrid b{display:block;font-size:13px}
-@media (max-width:700px){.qgrid{grid-template-columns:1fr 1fr}.qbtn{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--ink:#13202b;--navy:#1b2a38;--gold:#b8914a;--gold2:#e9d6ad;--paper:#f6f2ea;--line:#e4ddd0;--mute:#6f7780;--river:#2f6f86;
+--serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;--sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 0 40px}
+header{background:var(--navy);color:#fff;padding:18px 18px 16px}
+header .k{font-size:11px;letter-spacing:.18em;color:var(--gold2)}
+header h1{font-family:var(--serif);font-weight:700;font-size:23px;margin:4px 0 2px;letter-spacing:-.01em}
+header p{margin:0;font-size:12.5px;color:#c7ced6}
+/* window */
+.win{position:relative;margin:0;background:#0d1620;padding:10px 10px 12px}
+.view{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#26323f center/cover no-repeat;touch-action:pan-y;cursor:grab;user-select:none}
+.view.drag{cursor:grabbing}
+.pano{position:absolute;inset:0;background-repeat:no-repeat;transition:filter .4s}
+.still{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .45s}
+.still.on{opacity:1}
+.mull{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 7px #1d2731,inset 0 0 40px rgba(0,0,0,.35)}
+.mull:before,.mull:after{content:"";position:absolute;top:0;bottom:0;width:6px;background:#1d2731}
+.mull:before{left:33.3%}.mull:after{left:66.6%}
+.mull i{position:absolute;left:0;right:0;bottom:18%;height:4px;background:rgba(29,39,49,.9)}
+.lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s}
+.lbl b{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:rgba(19,32,43,.72);border:1px solid rgba(233,214,173,.7);padding:2px 8px;border-radius:20px;backdrop-filter:blur(2px)}
+.lbl b.key{background:rgba(184,145,74,.92);border-color:#fff}
+.lbl:after{content:"";display:block;width:1px;height:14px;margin:0 auto;background:rgba(255,255,255,.85)}
+.block{z-index:3;position:absolute;left:30%;right:30%;bottom:0;background:linear-gradient(180deg,rgba(236,233,226,.82),rgba(214,210,202,.9));border:1px dashed rgba(19,32,43,.45);border-bottom:none;display:flex;align-items:flex-start;justify-content:center;transition:height .35s,opacity .3s;pointer-events:none}
+.block span{margin-top:22%;font-size:11px;color:#2b3640;background:rgba(255,255,255,.75);padding:2px 7px;border-radius:10px}
+.veil{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(13,22,32,.62);color:#fff;font-size:13px;backdrop-filter:blur(6px)}
+.veil.on{display:flex}
+.veil b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:4px;color:var(--gold2)}
+.badge{position:absolute;left:10px;top:10px;font-size:10.5px;color:#fff;background:rgba(19,32,43,.75);padding:3px 8px;border-radius:3px;pointer-events:none}
+.hint{position:absolute;right:10px;top:10px;font-size:10.5px;color:#fff;background:rgba(19,32,43,.6);padding:3px 8px;border-radius:3px;pointer-events:none;transition:opacity .6s}
+.compass{display:flex;align-items:center;justify-content:space-between;color:#c9d1d9;font-size:12px;margin-top:9px;padding:0 2px}
+.compass .dir{font-family:var(--serif);color:#fff;font-size:16px}
+.tod{display:flex;gap:6px}
+.tod button{background:transparent;border:1px solid #3b4957;color:#c9d1d9;font-size:12px;padding:5px 11px;border-radius:20px;font-family:inherit}
+.tod button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.tod button:disabled{opacity:.35}
+/* cards */
+.sec{padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.unit{font-family:var(--serif);font-size:21px;font-weight:700}
+.sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+.lab{font-size:12px;color:var(--mute);margin:12px 0 6px;display:flex;justify-content:space-between}
+.lab b{color:var(--ink);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--river);height:28px}
+.wings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wings button,.dongs button{font-family:inherit;font-size:13px;padding:9px 0;border:1px solid var(--line);background:#fbf9f5;border-radius:8px;color:var(--ink)}
+.wings button.on,.dongs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dongs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+svg.site{width:100%;height:auto;display:block}
+svg .wing{cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:20px;margin:0 5px 6px 0;background:#eef4f6;color:var(--river);border:1px solid #d3e4ea}
+.tag.g{background:#f6efe1;color:#8a6a2f;border-color:#eadbbd}
+.vt{font-family:var(--serif);font-size:18px;font-weight:700}
+.vt small{font-family:var(--sans);font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;margin-left:6px;vertical-align:middle;background:#eef4f6;color:var(--river)}
+.why{font-size:13px;color:#47515a;margin-top:6px}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.grades div{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px;background:#fbf9f5}
+.grades div b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.grades div.on{border-color:var(--gold);background:#fff9ee}
+.grades div.on b{color:#8a6a2f}
+.disc{font-size:11px;color:var(--mute);margin-top:14px;line-height:1.6}
+.foot{text-align:center;margin-top:22px;font-family:var(--serif);font-size:16px;color:var(--ink)}
+.foot small{display:block;font-family:var(--sans);font-size:11px;color:var(--mute);margin-top:4px}
 </style>
 </head>
 <body>
+<div class="wrap">
+  <header>
+    <div class="k">MY PANORAMA · AI 조망 시뮬레이터</div>
+    <h1>내 창의 파노라마</h1>
+    <p>565개의 창, 565개의 일상 · 공주신관 경남아너스빌(가칭)</p>
+  </header>
 
-<header class="top">
-  <div class="wrap row">
-    <div class="brand" onclick="go('home')"><b>MY PANORAMA</b><small>경남아너스빌 신관 파노라마(가칭) · 565개의 창, 565개의 공주</small></div>
-    <span class="mock">PT 시연용 목업</span>
-    <div class="spacer"></div>
-    <button class="qbtn" onclick="document.getElementById('qm').classList.add('on')">📱 폰으로 열기</button>
-    <div class="lead" title="상담 우선순위 산정용 리드 점수(시연)">리드 점수 <span class="bar"><i id="leadBar"></i></span><b id="leadNum">0</b></div>
-  </div>
-  <div class="wrap"><nav class="tabs" id="tabs">
-    <a href="#home" data-v="home"><span class="k">HOME</span>홈</a>
-    <a href="#film" data-v="film"><span class="k">FILM</span>천년의 창</a>
-    <a href="#about" data-v="about"><span class="k">ABOUT</span>단지 정보</a>
-    <a href="#units" data-v="units"><span class="k">UNITS</span>평면·커뮤니티</a>
-    <a href="#life" data-v="life"><span class="k">AI LIFE</span>AI 라이프</a>
-    <a href="#find" data-v="find"><span class="k">LIVE</span>3분 내 집 찾기</a>
-    <a href="#see" data-v="see"><span class="k">SEE</span>조망 시뮬레이터</a>
-    <a href="#map" data-v="map"><span class="k">LIVE</span>생활권 지도</a>
-    <a href="#plan" data-v="plan"><span class="k">PLAN</span>갈아타기 플래너</a>
-    <a href="#talk" data-v="talk"><span class="k">TALK</span>분양 컨시어지</a>
-    <a href="#pre" data-v="pre"><span class="k">PRE</span>관심고객 사전 등록</a>
-    <a href="#card" data-v="card"><span class="k">CARD</span>내 집 카드·예약</a>
-    <a href="#ops" data-v="ops"><span class="k">OPS</span>운영 대시보드</a>
-  </nav></div>
-</header>
-
-<main class="wrap">
-
-<!-- HOME -->
-<section class="view" id="v-home">
-  <div class="hero">
-    <img class="himg" src="img/hero_main.jpg" alt="공산성 야경과 금강을 배경으로 한 단지 메인 이미지" style="object-position:center 45%">
-    <img class="himg" src="img/aerial_day.jpg" alt="공주 신관동 주상복합 주간 조감도(변경후)" style="opacity:0">
-    <img class="himg" src="img/aerial_night.jpg" alt="공주 신관동 주상복합 야간 조감도" style="opacity:0">
-    <span class="cap" id="heroCap">분양 홈페이지 메인 이미지 · CG 연출로 실제 조망과 다를 수 있음</span>
-    <div class="tog"><button class="on" onclick="heroMode(0,this)">메인</button><button onclick="heroMode(1,this)">주간 조감도</button><button onclick="heroMode(2,this)">야간 조감도</button></div>
-    <div class="in">
-      <div class="eyebrow" style="color:var(--gold2)">MY PANORAMA LIVE</div>
-      <h1>천년의 강을,<br>우리 집 창으로</h1>
-      <p>금강에서 공산성까지 — 같은 단지, 같은 84형이라도 창마다 보이는 공주는 다릅니다. 565개의 창을 한 사람 기준으로 보여드리는 경남아너스빌 신관 파노라마(가칭) AI 분양 웹 샘플입니다.</p>
-      <button class="btn gold" onclick="go('pre')">관심고객 사전 등록 →</button>
-      <button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4);margin-left:6px" onclick="go('film')">브랜드 필름 보기</button>
-      <button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4);margin-left:6px" onclick="go('find')">3분 내 집 찾기</button>
+  <div class="win">
+    <div class="view" id="view">
+      <div class="pano" id="pano"></div>
+      <div class="still" id="still"></div>
+      <div id="labels"></div>
+      <div class="block" id="block"><span id="blockTxt"></span></div>
+      <div class="mull"><i></i></div>
+      <div class="veil" id="veil"><div id="veilTxt"></div></div>
+      <span class="badge" id="badge">드론 실촬영 · 예상 시야</span>
+      <span class="hint" id="hint">← 좌우로 밀어 둘러보기 →</span>
     </div>
-  </div>
-
-  <div class="facts">
-    <div><b>598</b><span>공동주택 565세대 + 오피스텔 33실</span></div>
-    <div><b>26층 · 6개동</b><span>지하3층~지상 최고 26층, X자형 4방향 타워</span></div>
-    <div><b>91%</b><span>84형 비중 (84A 414 · 84B 101)</span></div>
-    <div><b>1.47대</b><span>세대당 주차 (공동주택 830대)</span></div>
-    <div><b>26.4%</b><span>조경 면적 비율 · Forest Town</span></div>
-    <div><b>24층</b><span>102동 전망대·전시실(계획)</span></div>
-  </div>
-
-  <div class="eyebrow">현장에서 확인한 것 · 2026.11 답사</div>
-  <h2 style="margin-bottom:14px">공주에서 금강 조망은 실제로 가치가 붙습니다</h2>
-  <div class="proof">
-    <div class="card"><b class="big">+2,860만원</b><div class="t">같은 단지 안 금강 조망 프리미엄</div><p class="note">공주현대 1·2차 84㎡대 조망 분류 vs 비조망 분류 평균 거래가 차이. 조건별 2,440~3,420만원 — 층·향·상태가 함께 반영된 사내 조사 표본입니다.</p></div>
-    <div class="card"><b class="big">6.61 : 1</b><div class="t">월송 경남아너스빌 해당지역 1순위</div><p class="note">같은 브랜드가 2024년 공주에서 받은 반응. 2026.11 입주 예정으로, 공주에서 이미 ‘아는 브랜드’입니다.</p></div>
-    <div class="card"><b class="big">대기수요</b><div class="t">신관 중개업소 현장 평가</div><p class="note">“신관 분양을 기다리는 고객이 많다”, “금강과 공산성을 함께 보는 입지는 공주 안에서 비교하기 어렵다” — 소수 인터뷰로 일반화하지 않습니다.</p></div>
-  </div>
-
-  <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:stretch" id="locGrid">
-    <figure class="fig zoom" onclick="lbOpen('img/site_aerial.jpg','항공 분석 — 금강 북측 신관동, 대상지(적색) · 건축계획서 p.17')"><img src="img/site_aerial.jpg" alt="신관동 일대 항공사진과 대상지 위치"><figcaption>항공 분석 · 대상지(적색)와 금강, 금강신관공원 · 건축계획서(2026.07) p.17</figcaption></figure>
-    <div class="card">
-      <div class="eyebrow">LOCATION</div>
-      <h2 style="font-size:24px">금강을 품은 신관동,<br>직주근접 생활 중심</h2>
-      <p class="note" style="font-size:13.5px;color:var(--ink2)">충청남도 공주시 신관동 608번지. 신관동 남측으로 금강신관공원과 금강 수변이 펼쳐지고, 북측은 공주종합버스터미널과 맞닿아 있습니다.</p>
-      <ul class="feat">
-        <li><b>금강 수경관</b> — 남측 금강·금강신관공원, 강 건너 공산성</li>
-        <li><b>광역 교통</b> — 북측 공주종합버스터미널 인접, 공주~세종 BRT 추진 중</li>
-        <li><b>3면 도로</b> — 동측 24m · 서측 15m · 남측 6m 도로 인접</li>
-        <li><b>생활권</b> — 신관·월송 생활권(공주 인구 36.2%) 중심</li>
-      </ul>
-      <button class="btn sm ghost" onclick="go('map')">생활권 지도로 보기 →</button>
+    <div class="compass">
+      <div><span class="dir" id="dirName">남서</span> <span id="deg">224°</span></div>
+      <div class="tod" id="tod">
+        <button data-t="day" class="on">낮</button><button data-t="dusk">해질녘</button><button data-t="night">밤</button>
+      </div>
     </div>
   </div>
 
   <div class="sec">
-    <div class="eyebrow">공주의 풍경 속에서</div>
-    <h2>강 건너 공산성에서도 보이는 단지</h2>
-    <p class="lede">건축계획서 경관 시뮬레이션은 금강신관공원·금강교·공산성 만하루에서 최고 26층 단지가 어떻게 보이는지 검토했습니다. 바깥에서 단지가 보인다는 건, 거꾸로 단지 고층부에서 그쪽 풍경이 열릴 수 있다는 뜻입니다.</p>
-    <div class="photo3" id="homeViews"></div>
-  </div>
-
-  <div class="sec"></div>
-  <div class="eyebrow">고객이 계약 전에 묻는 세 가지</div>
-  <h2 style="margin-bottom:16px">모두에게 같은 답은 없습니다</h2>
-  <div class="grid g3">
-    <div class="card q" onclick="go('see')"><div class="qk">Q1 · 조망 · SEE</div><div class="qq">“우리 집 창에서<br>정말 공산성이 보여요?”</div><p class="note">동·층·향별 예상 시야를 검증 등급과 함께 보여줍니다.</p><div class="go">AI 조망 시뮬레이터 →</div></div>
-    <div class="card q" onclick="go('map')"><div class="qk">Q2 · 생활 · LIVE</div><div class="qq">“다니던 병원·학교·시장,<br>그대로 다닐 수 있나요?”</div><p class="note">내 생활 동선을 새집 기준으로 다시 그립니다.</p><div class="go">AI 생활권 지도 →</div></div>
-    <div class="card q" onclick="go('plan')"><div class="qk">Q3 · 자금 · PLAN</div><div class="qq">“지금 집을 팔면<br>얼마를 더 보태야 하나요?”</div><p class="note">기존 집 매각 범위와 분양 총액을 한 화면에서 비교합니다.</p><div class="go">AI 갈아타기 플래너 →</div></div>
-  </div>
-  <div class="cta">
-    <div><h3>모집공고 전, 먼저 손을 드신 분께 먼저 안내합니다</h3><p>선호 동·향·예산을 남겨 두시면 견본주택 오픈 시 우선 상담과 맞춤 ‘내 집 카드’로 연결됩니다. (시연 · 개인정보 미수집)</p></div>
-    <button class="btn gold" onclick="go('pre')">사전 등록하기 →</button>
-  </div>
-  <div class="disc">이 페이지는 광고대행 경쟁 PT 시연용 웹 목업입니다. 단지 개요는 건축계획서(2026.07.22, 변경후) 계획 수치이며, 화면 속 추천 세대·조망·가격·이동시간은 <b>가상 예시</b>입니다. 본 사업지 분양가는 미정이며, 입력값은 저장·전송되지 않습니다.</div>
-</section>
-
-
-<!-- FILM -->
-<section class="view" id="v-film">
-  <div class="eyebrow">AI CONTENTS · 브랜드 필름 미리보기</div>
-  <h2>‘천년의 창’ — 금강이 지켜 온 풍경을, 우리 집 창으로</h2>
-  <p class="lede">웅진에서 신관까지 금강 1,500년을 6개 장면으로 엮은 브랜드 필름의 시연 콘티입니다. 역사는 AI 재현으로, 조망은 실촬영으로, 단지는 CG 연출로 — 장면마다 무엇으로 만들었는지 밝힙니다.</p>
-  <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start" id="filmGrid">
-    <div>
-      <div class="player" id="player">
-        <div id="scWrap"></div>
-        <div class="txt" id="scTxt"></div>
-        <span class="lab" id="scLab"></span>
-        <div class="ctl"><button id="plBtn" onclick="filmToggle()">❚❚ 일시정지</button><button onclick="filmGo(0,true)">↺ 처음부터</button><span id="scNum"></span></div>
-        <div class="prog"><i id="scProg"></i></div>
-        <div class="end" id="scEnd"><h3>천년의 강을, 우리 집 창으로.</h3><p>경남아너스빌 신관 파노라마(가칭)</p><div><button class="btn gold" onclick="go('pre')">관심고객 사전 등록</button> <button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="filmGo(0,true)">다시 보기</button></div></div>
-      </div>
-      <div class="scenes" id="scenes"></div>
-      <div class="disc">시연용 슬라이드 콘티입니다. S1~S3은 실제 제작 시 생성형 AI로 재현하며(고증 자문, 실존 인물 얼굴 재현 없음), S3~S5 사진은 건축계획서 경관 시뮬레이션·항공 분석 자료, S6은 분양 홈페이지 CG입니다. 서사 근거: 「도시 인문학 수업」 pp.185~190. 광역BRT는 개통 목표 2027.01(세종시의회 2026.09.30 회의록 기준), 정차 위치는 확인 필요.</div>
-    </div>
-    <div>
-      <div class="card">
-        <h3>러닝타임</h3>
-        <div class="chips" data-k="cut" style="margin-top:10px"><span class="chip" data-v="15">15초 티저</span><span class="chip on" data-v="30">30초</span><span class="chip" data-v="60">60초 풀버전</span></div>
-        <p class="note" style="margin-top:8px">같은 원본에서 매체별 컷다운을 만듭니다 — 15초(퍼포먼스·당근), 30초(유튜브·SNS), 60초(홍보관·모델하우스).</p>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3>AI 숏폼 변형</h3><span class="tag virt">시연</span></div>
-        <p class="note">타깃을 고르면 같은 원본에서 만든 숏폼 카피 변형안을 보여줍니다. 실제로는 주 6~12종을 소액 테스트해 반응 좋은 소재로 예산을 옮깁니다.</p>
-        <div class="chips" data-k="tgt" style="margin:10px 0"><span class="chip on" data-v="a">신관 교체수요 50~60대</span><span class="chip" data-v="b">초등 자녀 가구</span><span class="chip" data-v="c">세종 연계 수요</span></div>
-        <div class="variants" id="variants"></div>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3>4종 영상 라인업</h3>
-        <ul class="feat">
-          <li><b>A 브랜드 필름</b> — 천년의 창 (60~90초)</li>
-          <li><b>B 미리 사는 하루</b> — 입주 후 일상, 생성형 AI</li>
-          <li><b>C 층별 파노라마</b> — 드론 실촬영 + AI 보정</li>
-          <li><b>D 개인화 숏폼</b> — 3 타깃 × 3 메시지 × 4 포맷</li>
-        </ul>
-        <p class="note">원칙: 조망은 실촬영만 근거로, AI는 재현·생활 연출·변형에만. 모든 AI 장면에 ‘AI 생성·연출’ 표기.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="view" id="v-about">
-  <div class="eyebrow">ABOUT · 사업개요</div>
-  <h2>공주시 신관동 주상복합</h2>
-  <p class="lede">지하 3층~지상 26층, 6개동 공동주택 565세대와 오피스텔 33실, 근린생활시설로 이루어진 주상복합 단지입니다. 아래 수치는 모두 2026.07.22 건축계획서(변경후)의 계획 수치입니다.</p>
-  <div class="grid g2">
     <div class="card">
-      <h3 style="margin-bottom:10px">사업 개요</h3>
-      <table class="spec">
-        <tr><th>대지 위치</th><td>충청남도 공주시 신관동 608번지</td></tr>
-        <tr><th>지역·지구</th><td>도시지역, 일반상업지역, 중점경관관리구역</td></tr>
-        <tr><th>도로 현황</th><td>동측 24m · 서측 15m · 남측 6m 도로 인접</td></tr>
-        <tr><th>대지 면적</th><td>17,000.20㎡ (5,142.56평)</td></tr>
-        <tr><th>건축 면적</th><td>5,654.20㎡ · 건폐율 34.63%</td></tr>
-        <tr><th>연면적</th><td>112,271.64㎡ · 용적률 431.96%</td></tr>
-        <tr><th>규모</th><td>지하 3층 / 지상 최고 26층, 6개동</td></tr>
-        <tr><th>세대·호실</th><td>공동주택 565세대 (85㎡ 미만 515 · 초과 50) + 오피스텔 33실</td></tr>
-        <tr><th>용도</th><td>공동주택 및 부대복리시설, 업무시설(오피스텔), 근린생활시설</td></tr>
-        <tr><th>조경·공개공지</th><td>조경 4,310.74㎡ (26.40%) · 공개공지 854.31㎡ (5.23%)</td></tr>
-        <tr><th>주차</th><td>총 925대 — 공동주택 830대(세대당 1.47대), 오피스텔 80대(호당 2.42대), 근생 15대</td></tr>
-      </table>
-      <p class="srcline">출처: 건축계획서(2026.07.22) p.8 사업개요 · 계획 수치로 인허가·분양 단계에서 변경 가능</p>
+      <div class="row"><div><div class="unit" id="unit">102동 · 84A · 18층</div><div class="sub" id="unitSub"></div></div></div>
+      <div class="lab"><span>동 선택</span></div>
+      <div class="dongs" id="dongs"></div>
+      <div class="lab"><span>향 선택 (X자형 4방향 날개)</span></div>
+      <div class="wings" id="wings"></div>
+      <div class="lab"><span>층</span><b id="floorLbl">18층</b></div>
+      <input type="range" id="floor" min="1" max="25" value="18">
+      <div class="lab" style="margin-top:6px"><span>배치도 · 날개를 눌러도 선택됩니다</span><span>↑ 북측 터미널</span></div>
+      <svg class="site" id="site" viewBox="0 0 300 330"></svg>
     </div>
-    <figure class="fig zoom" onclick="lbOpen('img/siteplan.jpg','배치도(변경후) · 건축계획서 p.7')"><img src="img/siteplan.jpg" alt="배치도(변경후)"><figcaption>배치도(변경후) · 동·타입·층 구성 표기 · 클릭하면 크게 보기</figcaption></figure>
-  </div>
 
-  <div class="sec">
-    <div class="eyebrow">동별 구성</div>
-    <h2>6개동, 598호실의 배치</h2>
-    <div class="card" style="overflow-x:auto">
-      <table class="t" id="dongTable"></table>
-      <p class="srcline">배치도(변경후) 표기 기준. 105동 북측 두 날개는 1~17층 오피스텔, 18~26층 84A. 102동 24층은 게스트하우스·전망대&전시실(계획).</p>
-    </div>
-  </div>
-
-  <div class="sec grid" style="grid-template-columns:1fr 1.3fr;gap:18px;align-items:start">
-    <figure class="fig zoom" onclick="lbOpen('img/landscape.jpg','조경계획도 · Forest Town · 건축계획서 p.67')"><img src="img/landscape.jpg" alt="조경계획도"><figcaption>조경계획도 · 건축계획서 p.67</figcaption></figure>
     <div class="card">
-      <div class="eyebrow">LANDSCAPE</div>
-      <h2 style="font-size:24px">Forest Town<br><span style="font-size:17px;color:var(--mute)">지속가능한 자연 속 휴식공간</span></h2>
-      <div class="bigstat">
-        <div><b>26.4%</b><span>조경 면적 비율 (법정 10%)</span></div>
-        <div><b>4,311㎡</b><span>조경 면적</span></div>
-        <div><b>808㎡</b><span>어린이놀이터 4개소</span></div>
-        <div><b>854㎡</b><span>공개공지 2개소</span></div>
-      </div>
-      <ul class="feat">
-        <li>단지 중앙 남북축 <b>커뮤니티광장</b> — 수경시설과 산책 동선</li>
-        <li>동마다 접한 <b>어린이놀이터 1~4</b>, 동측 대로변 녹지 완충</li>
-        <li>남측 <b>공개공지-1</b>과 선큰(SUNKEN)으로 지하 커뮤니티에 빛과 바람</li>
-        <li>지상은 보행 중심 — 차량은 지하주차장 출입구(동측)로 분리</li>
-      </ul>
-      <p class="srcline">출처: 건축계획서 p.8·67·72~75</p>
+      <div class="vt" id="vt">정면 조망<small>예상</small></div>
+      <div class="why" id="why"></div>
+      <div class="lab"><span>지금 창에 보이는 것</span></div>
+      <div id="see"></div>
+      <div class="lab"><span>공산성과의 방향 차이</span><b id="gap"></b></div>
     </div>
-  </div>
 
-  <div class="sec">
-    <div class="eyebrow">부대복리시설</div>
-    <h2>단지 안에서 해결되는 일상</h2>
-    <div class="fac" id="facList"></div>
-    <p class="srcline">출처: 건축계획서 p.8 부대복리시설 계획 면적. 세부 구성은 특화계획에 따라 변경될 수 있음.</p>
-  </div>
-</section>
-
-<!-- UNITS -->
-<section class="view" id="v-units">
-  <div class="eyebrow">UNITS · 단위세대</div>
-  <h2>같은 84형, 다른 생활 — 타입별 평면</h2>
-  <p class="lede">타입을 고르면 평면, 면적, 공간 구성, 배치된 동·층을 한 번에 볼 수 있습니다. 평면 이미지는 클릭하면 크게 볼 수 있습니다.</p>
-  <div class="ttabs" id="ttabs"></div>
-  <div class="grid" style="grid-template-columns:1.45fr 1fr;gap:18px;align-items:start" id="unitGrid">
-    <div>
-      <figure class="fig zoom" id="unitFig"><img id="unitImg" alt="단위세대 평면도"><figcaption id="unitCap"></figcaption></figure>
-      <div class="grid g2" style="margin-top:12px">
-        <figure class="fig"><img id="unitInt" alt="공간 이미지"><figcaption>공간 이미지 · 특화계획에 따라 변경될 수 있음</figcaption></figure>
-        <div class="card"><h3>배치 동·층</h3><div id="unitWhere" style="font-size:13.5px;margin-top:8px"></div></div>
-      </div>
-    </div>
     <div class="card">
-      <div class="eyebrow" id="unitEyebrow"></div>
-      <h2 id="unitTitle" style="font-size:26px"></h2>
-      <p class="note" id="unitDesc" style="font-size:13.5px"></p>
-      <table class="spec" id="unitSpec" style="margin-top:10px"></table>
-      <h3 style="margin-top:18px">공간 구성</h3>
-      <ul class="feat" id="unitFeat"></ul>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" id="unitBtns"></div>
-      <p class="srcline">출처: 건축계획서 p.8 분양면적표 · p.41~44 단위세대 평면도. 평은 3.3058㎡ 환산.</p>
+      <div class="lab" style="margin-top:0"><span>조망 등급 — 광고·상담 사용 기준</span></div>
+      <div class="grades" id="grades">
+        <div data-g="v"><b>검증 시야</b>층별 드론 실촬영 확인 · 광고 사용</div>
+        <div data-g="e" class="on"><b>예상 시야</b>실촬영 기반 추정 · 상담·개인 리포트</div>
+        <div data-g="u"><b>미확정 시야</b>촬영 대기 · 조망 주장 안 함</div>
+      </div>
+      <div class="disc">본 화면은 PT 시연용입니다. 사업지 상공 드론 360° 실촬영 영상을 이어 붙인 실사 파노라마로, 날개 방향은 건축계획(2026.07) 배치 기준의 개략 방위입니다. 고층은 드론 촬영 높이 기준이며 중·저층은 층별 추가 촬영 후 ‘검증 시야’로 전환합니다. 실제 조망은 동·호수·층 및 주변 개발에 따라 다를 수 있습니다.</div>
     </div>
+
+    <div class="foot">565개의 창, 565개의 일상<small>공주신관 경남아너스빌(가칭) · 문의 1588-5656</small></div>
   </div>
-
-  <div class="sec">
-    <div class="eyebrow">COMMUNITY · 금강 클럽</div>
-    <h2>지하 1층 주민공동시설 2,497㎡, 다섯 개의 하루로</h2>
-    <p class="lede">새 공간을 늘리기보다 계획된 시설에 이름·동선·프로그램을 입혔습니다. 존 명칭과 프로그램은 제안안이며 운영 조건 확정 후 안내합니다.</p>
-    <div class="zones" style="margin-bottom:16px">
-      <div class="hl"><small>ZONE 1</small><b>파노라마 라운지</b>102동 24층 전망대·전시실 — 일몰 시간대 입주민 라운지, ‘공주의 창’ 상설 전시</div>
-      <div><small>ZONE 2</small><b>금강 웰니스 클럽</b>피트니스·G.X·골프·사우나 — 월 1회 웰니스 체크데이, AI 헬스 연계</div>
-      <div><small>ZONE 3</small><b>웅진 서재 & 스터디</b>북카페·작은도서관·독서실·키즈&맘카페 — 공주 인문 큐레이션, 방과후 독서·과제</div>
-      <div><small>ZONE 4</small><b>게스트 스테이</b>102동 24층 게스트하우스 — 명절·손님맞이 우선 예약</div>
-      <div><small>ZONE 5</small><b>금강 러닝 클럽</b>단지 밖 금강신관공원 — 주 1회 러닝·걷기 크루</div>
-    </div>
-    <div class="grid" style="grid-template-columns:1.45fr 1fr;gap:18px;align-items:start">
-      <figure class="fig zoom" onclick="lbOpen('img/comm_plan.jpg','부대시설 평면도 — 주민공동시설 · 건축계획서 p.65')"><img src="img/comm_plan.jpg" alt="주민공동시설 평면도"><figcaption>부대시설 평면도(주민공동시설) · 건축계획서 p.65 · 클릭하면 크게 보기</figcaption></figure>
-      <div>
-        <figure class="fig"><img src="img/comm_golf.jpg" alt="스크린골프장 공간 이미지"><figcaption>스크린골프장 · 공간 이미지</figcaption></figure>
-        <figure class="fig" style="margin-top:12px"><img src="img/comm_sauna.jpg" alt="사우나 공간 이미지"><figcaption>사우나 · 공간 이미지</figcaption></figure>
-      </div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <table class="t">
-        <tr><th>시설</th><th>계획 면적</th><th>구성</th></tr>
-        <tr><td>골프연습장</td><td>521.54㎡</td><td>골프연습장 · 스크린골프장 · 퍼팅존</td></tr>
-        <tr><td>사우나</td><td>575.65㎡</td><td>사우나(남·여) · 탈의실&락커룸</td></tr>
-        <tr><td>피트니스</td><td>359.04㎡</td><td>휘트니스 · G.X ROOM</td></tr>
-        <tr><td>키즈·북·맘카페</td><td>385.70㎡</td><td>키즈룸&맘카페 · 북카페</td></tr>
-        <tr><td>다목적실 1·2</td><td>443.70㎡</td><td>다목적실 · 독서실(남·여)</td></tr>
-        <tr><td>입주민회의실</td><td>126.72㎡</td><td>입주민회의실</td></tr>
-        <tr><td>전시실·전망대</td><td>84.48㎡</td><td>102동 24층 (계획)</td></tr>
-        <tr class="sum"><td>합계</td><td>2,496.82㎡</td><td></td></tr>
-      </table>
-      <p class="srcline">출처: 건축계획서 p.8 · p.65. 시설 배치와 명칭은 특화계획에 따라 변경될 수 있음.</p>
-    </div>
-    <div class="card" style="margin-top:14px;overflow-x:auto">
-      <div style="display:flex;justify-content:space-between;align-items:center"><h3>운영 프로그램 (제안)</h3><span class="tag virt">운영사·비용 확정 전</span></div>
-      <table class="t" style="margin-top:8px">
-        <tr><th>프로그램</th><th style="text-align:left">존</th><th style="text-align:left">대상</th><th style="text-align:left">운영 방식</th></tr>
-        <tr><td>금강 선셋 라운지</td><td style="text-align:left">1</td><td style="text-align:left">전 세대</td><td style="text-align:left">일몰 시간대 라운지 개방, 계절별 소규모 음악·차 모임</td></tr>
-        <tr><td>웰니스 체크데이</td><td style="text-align:left">2</td><td style="text-align:left">50~60대</td><td style="text-align:left">월 1회 체성분·혈압 측정, AI 헬스 서비스 안내</td></tr>
-        <tr><td>웅진 인문 서재</td><td style="text-align:left">3</td><td style="text-align:left">전 세대</td><td style="text-align:left">공주 역사·금강 큐레이션 서가, 지역 문화기관 연계 강좌(협의)</td></tr>
-        <tr><td>방과후 서재 + 통학 셔틀</td><td style="text-align:left">3</td><td style="text-align:left">초등 가구</td><td style="text-align:left">등교 셔틀, 하교 후 독서·과제 지도 주 1~2회부터</td></tr>
-        <tr><td>게스트 스테이 명절 패키지</td><td style="text-align:left">4</td><td style="text-align:left">중장년</td><td style="text-align:left">명절·가족 행사 우선 예약</td></tr>
-        <tr><td>금강 러닝 클럽</td><td style="text-align:left">5</td><td style="text-align:left">2040</td><td style="text-align:left">주 1회 금강신관공원 러닝·걷기, 앱으로 기록 공유</td></tr>
-      </table>
-      <p class="srcline">입주 초기 1년 전문 운영사 시범 운영 → 입주자대표회의 이관 제안. 셔틀·강좌·의료 연계는 관계기관·운영사 협의와 비용 확정 후 안내하며 학교 배정·운행을 보장하지 않습니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- LIFE -->
-<section class="view" id="v-life">
-  <div class="eyebrow">AI APARTMENT · 공주형 AI 라이프</div>
-  <h2>‘AI아파트’를 기능 목록이 아닌, 공주의 하루로</h2>
-  <p class="lede">SM그룹 건설부문이 다른 아너스빌 현장에 적용 중인 AI 서비스 중 공주 고객에게 체감이 큰 세 가지를 골랐습니다. 오른쪽 단지 앱 화면을 눌러 보세요.</p>
-  <div class="grid" style="grid-template-columns:1fr 340px;gap:22px;align-items:start" id="lifeGrid">
-    <div>
-      <div class="grid g3">
-        <div class="pk on" data-p="health" onclick="lifeTab('health')"><h3>AI 헬스</h3><div class="s">병원 가는 길보다 가까운 건강관리</div><ul class="feat"><li>비대면 진료·AI 복약지도</li><li>웰니스 클럽 측정 기록 연동 <span class="tag">제안</span></li><li>자녀가 부모 건강 일정 확인 <span class="tag">제안</span></li></ul><p class="note">타깃 · 50~60대 교체수요와 자녀 세대</p></div>
-        <div class="pk" data-p="safe" onclick="lifeTab('safe')"><h3>AI 안심</h3><div class="s">손이 없어도, 걱정이 없어도</div><ul class="feat"><li>안면인식 공동·세대 현관 출입</li><li>AI 주차 빈자리 안내</li><li>통학 셔틀 위치 알림 <span class="tag">검토</span></li></ul><p class="note">타깃 · 초등 자녀 가구, 맞벌이</p></div>
-        <div class="pk" data-p="club" onclick="lifeTab('club')"><h3>AI 커뮤니티</h3><div class="s">앱 하나로 여는 금강 클럽</div><ul class="feat"><li>라운지·게스트하우스·골프 예약</li><li>프로그램 신청·관리비 확인</li><li>에너지 사용 관리</li></ul><p class="note">타깃 · 전 세대, 커뮤니티 운영 효율</p></div>
-      </div>
-      <div class="card" style="margin-top:16px;overflow-x:auto">
-        <h3>SM 적용 사례 → 공주 적용 판단</h3>
-        <table class="t" style="margin-top:8px">
-          <tr><th>AI 기능</th><th style="text-align:left">적용 사례</th><th style="text-align:left">공주 관점</th><th>제안</th></tr>
-          <tr><td>AI 헬스케어 (비대면 진료·복약지도)</td><td style="text-align:left">대전 경남아너스빌 센텀스카이</td><td style="text-align:left">공주시 평균연령 51.7세, 중장년 교체수요</td><td><b>핵심 메시지</b></td></tr>
-          <tr><td>안면인식 출입</td><td style="text-align:left">화서역 호수공원 아너스빌</td><td style="text-align:left">장바구니·손주 동반, 체감 즉각적</td><td><b>체험존 시연</b></td></tr>
-          <tr><td>단지 생활 앱 (IoT·관리비·커뮤니티 예약)</td><td style="text-align:left">홈 플랫폼 협약(2026.02)</td><td style="text-align:left">금강 클럽·셔틀 예약을 한 곳에서</td><td><b>커뮤니티 연계</b></td></tr>
-          <tr><td>음성 AI 생활서비스</td><td style="text-align:left">대전 경남아너스빌 센텀스카이</td><td style="text-align:left">시연 효과 큼, 결정 요인은 아님</td><td>모델하우스 데모</td></tr>
-          <tr><td>AI 주차관제</td><td style="text-align:left">화서역 호수공원 아너스빌</td><td style="text-align:left">세대당 1.47대 계획, 불편 해소</td><td>상품 설명</td></tr>
-        </table>
-        <p class="srcline">출처: 스마트투데이·인포스탁데일리 2026.10.16 / 스마트투데이 2026.09.11 / 한국경제 2026.02.12 / 평균연령 행안부 주민등록(2026.06, 재인용). 공주 현장 적용 사양은 SM 확인 후 확정 — 확정 전 광고에 쓰지 않습니다.</p>
-      </div>
-      <div class="disc">메시지 원칙 — “공주 최초 AI 아파트”가 아니라 “공주에서 더 편하고 안전하게 사는 법”. 가격 부담이 큰 시장이므로 분양가를 올리는 신규 설비보다 이미 확보된 서비스를 앞세웁니다. 모델하우스 ‘AI 라이프 체험존’과 ‘부모님과 함께 체험’ 주말 이벤트로 보여줍니다.</div>
-    </div>
-    <div>
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
-        <div class="ah"><b>신관 파노라마</b><small>단지 생활 앱 · 화면 예시</small></div>
-        <div class="ab" id="appBody"></div>
-        <div class="nav" id="appNav"><button data-a="home" class="on">홈</button><button data-a="club">금강 클럽</button><button data-a="bus">셔틀</button><button data-a="health">건강</button></div>
-      </div></div>
-      <p class="note" style="text-align:center;margin-top:10px">앱 명칭·화면은 가상 예시이며 실제 플랫폼과 다릅니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FIND -->
-<section class="view" id="v-find">
-  <div class="eyebrow">MY PANORAMA LIVE · 체험 시연</div>
-  <h2>고객이 3분 안에 ‘내 집’을 고른다</h2>
-  <p class="lede">가족 구성·현재 집·예산·중요 조건을 고르면, 6개동·4개 날개·층 구간 조합 중 조건에 맞는 세대 3개로 압축합니다.</p>
-  <div class="steps" id="steps">
-    <div class="on"><b>STEP 1</b>조건 입력</div><div><b>STEP 2</b>추천 세대 3</div><div><b>STEP 3</b>선택 근거</div><div><b>STEP 4</b>방문 예약</div>
-  </div>
-  <div class="split">
-    <div class="card">
-      <h3>나의 조건</h3>
-      <label class="f">가족 구성</label>
-      <div class="chips" data-k="family">
-        <span class="chip" data-v="2">1~2인</span><span class="chip" data-v="3">3인</span><span class="chip on" data-v="4">4인 · 초등 자녀</span><span class="chip" data-v="5">5인 이상 · 다자녀</span>
-      </div>
-      <label class="f">현재 거주</label>
-      <div class="chips" data-k="home">
-        <span class="chip on" data-v="sg">신관동 84㎡</span><span class="chip" data-v="ws">월송동</span><span class="chip" data-v="old">원도심(옥룡·중학동)</span><span class="chip" data-v="sj">세종·외부</span>
-      </div>
-      <label class="f">예산 (분양 총액 기준)</label>
-      <div class="chips" data-k="budget">
-        <span class="chip" data-v="3.9">3.9억 이하</span><span class="chip on" data-v="4.3">4억 내외</span><span class="chip" data-v="5.5">4.5억 이상</span>
-      </div>
-      <label class="f">가장 중요한 조건</label>
-      <div class="chips" data-k="pri">
-        <span class="chip on" data-v="view">조망</span><span class="chip" data-v="move">생활 동선</span><span class="chip" data-v="size">넓은 면적</span><span class="chip" data-v="price">가격</span>
-      </div>
-      <label class="f">두 번째 조건</label>
-      <div class="chips" data-k="pri2">
-        <span class="chip" data-v="view">조망</span><span class="chip on" data-v="move">생활 동선</span><span class="chip" data-v="size">넓은 면적</span><span class="chip" data-v="price">가격</span>
-      </div>
-      <div style="margin-top:20px"><button class="btn gold" style="width:100%;justify-content:center" onclick="recommend()">AI 추천 받기</button></div>
-      <p class="note" style="margin-top:10px">개인정보는 받지 않습니다. 실제 서비스는 동의 범위 안에서 최소 수집.</p>
-    </div>
-    <div>
-      <div class="card" style="padding:14px;margin-bottom:16px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>단지 지도 · 추천 동 표시</b><span class="note" id="pinNote">조건을 고르고 ‘AI 추천 받기’를 눌러 주세요</span></div>
-        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px" id="pinGrid">
-          <div class="pinmap" id="pinmap"><img src="img/siteplan.jpg" alt="배치도(변경후)"></div>
-          <div>
-            <figure class="fig zoom" onclick="lbOpen('img/site_aerial.jpg','대상지 항공 분석 · 건축계획서 p.17')"><img src="img/site_aerial.jpg" alt="대상지 항공사진"><figcaption>실제 항공사진 · 대상지(적색)</figcaption></figure>
-            <div class="gml">
-              <a class="btn sm" href="https://www.google.com/maps/search/?api=1&query=%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84+%EA%B3%B5%EC%A3%BC%EC%8B%9C+%EC%8B%A0%EA%B4%80%EB%8F%99+608" target="_blank" rel="noopener" style="text-decoration:none">Google 지도에서 위치 보기 ↗</a>
-            </div>
-            <p class="note" style="margin-top:8px">실시간 구글 지도(위성·주변 학교·병원·마트 검색·시야 부채꼴)를 쓰는 버전은 별도 HTML로 제공합니다. 홈페이지·자체 서버에 올려 API 키로 작동합니다.</p>
-          </div>
-        </div>
-      </div>
-      <div id="recEmpty" class="hide"></div>
-      <div id="recList" class="grid hide"></div>
-    </div>
-  </div>
-</section>
-
-<!-- SEE -->
-<section class="view" id="v-see">
-  <div class="eyebrow">AI SOLUTION 1 · SEE</div>
-  <h2>내 창의 파노라마 — AI 조망 시뮬레이터</h2>
-  <p class="lede">배치도에서 동과 날개(향)를 고르고 층·계절·시간대를 바꿔 보세요. X자형 4방향 타워라 같은 84A도 날개마다 보이는 공주가 다릅니다. 2026.11 현장 답사로 확인한 공산성 방향(남서)과 조망 유형 3분류, 실사 참고 사진을 함께 보여줍니다.</p>
-  <div class="split">
-    <div>
-      <div class="card plan" style="padding:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:13px">배치도 (변경후) · 날개 선택</b><span class="note">↑ 북측 공주종합버스터미널</span></div>
-        <svg id="siteSvg" viewBox="0 0 300 330"></svg>
-        <div class="note" style="margin-top:6px">색: <span style="color:#e2a72e">■</span>84A <span style="color:#ef8a3c">■</span>84B <span style="color:#e9d76b">■</span>102A <span style="color:#7fb8de">■</span>오피스텔</div>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <div id="seeUnit" style="font-family:var(--serif);font-size:20px">102동 · 84A · 18층</div>
-        <div class="note" id="seeUnitSub"></div>
-        <label class="f">층 <b id="floorLbl"></b></label>
-        <input type="range" id="floor" min="1" max="25" value="18">
-        <label class="f">계절</label>
-        <div class="chips" data-k="season"><span class="chip on" data-v="sp">봄</span><span class="chip" data-v="su">여름</span><span class="chip" data-v="au">가을</span><span class="chip" data-v="wi">겨울</span></div>
-        <label class="f">시간대</label>
-        <div class="chips" data-k="time"><span class="chip" data-v="am">아침</span><span class="chip on" data-v="pm">낮</span><span class="chip" data-v="ev">해질녘</span><span class="chip" data-v="nt">밤</span></div>
-      </div>
-    </div>
-    <div>
-      <div class="mode" id="seeMode"><button class="on" data-m="sim">시뮬레이션</button><button data-m="real">현장 실사 참고</button></div>
-      <div class="pano" id="panoBox"><svg id="pano" viewBox="0 0 1000 400"></svg>
-        <span class="wm">시뮬레이션 · 예상 시야</span><span class="wm2" id="panoDir"></span></div>
-      <div class="real hide" id="realBox"><img id="realImg" alt="현장 실사 참고"><div class="none hide" id="realNone"></div><div class="frame"></div><div class="tagbox" id="realTag"></div></div>
-      <div class="card" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px"><h3>조망 유형 — 현장 답사 기준 3분류</h3><span class="tag est" id="vtypeTag"></span></div>
-        <div class="vtype" id="vtype">
-          <div data-t="front"><b>정면 조망 · 강변 앞동</b>공원·강·공산성이 한 화면에 들어오는 범위</div>
-          <div data-t="part"><b>부분 조망 · 측면·뒤쪽 동</b>전면 동을 지나 강이 열리는 각도와 가림 범위</div>
-          <div data-t="limit"><b>제한 조망 · 저층·반대 방향</b>전면 도로·가로수·주차장까지 포함한 실제 시야</div>
-        </div>
-        <p class="note" id="vtypeWhy" style="margin-top:8px"></p>
-      </div>
-      <div class="grid g2" style="margin-top:14px">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:baseline"><h3>조망 지수</h3><span class="tag virt">가상 산출</span></div>
-          <div class="money" id="viewScore">--<small> / 100</small></div>
-          <div class="meter" style="margin:8px 0 12px"><i id="viewMeter"></i></div>
-          <div class="note" id="viewWhy"></div>
-        </div>
-        <div class="card">
-          <h3>이 창에서 보이는 것</h3>
-          <div id="viewSee" style="margin-top:10px;font-size:13.5px"></div>
-          <div id="viewAlt" class="note" style="margin-top:10px"></div>
-        </div>
-      </div>
-      <div class="legend3" id="grades">
-        <div data-g="v"><b>검증 시야</b>드론 실촬영·측량 확인 · 광고·상담 사용</div>
-        <div data-g="e" class="on"><b>예상 시야</b>BIM·수치지형 시뮬레이션 · 상담·개인 리포트만</div>
-        <div data-g="u"><b>미확정 시야</b>주변 개발 예정·데이터 부족 · 조망 주장 금지</div>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-        <button class="btn" onclick="pinUnit()">이 세대를 내 집 카드에 담기</button>
-        <button class="btn ghost" onclick="go('plan')">이 세대로 자금 진단 →</button>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3>역방향 근거 — 밖에서 본 단지</h3><span class="tag ok">실사 합성 · 건축계획서</span></div>
-        <p class="note">건축계획서 경관 시뮬레이션(최고 26층 반영). 이 지점들에서 단지 고층부가 보이므로, 해당 방향 세대는 시야가 열릴 가능성이 있습니다. 세대별 확정은 드론 실촬영 후 ‘검증 시야’로 올립니다.</p>
-        <div class="photo3" id="seeViews" style="margin-top:10px"></div>
-        <h3 style="margin-top:16px">현장 답사 실사 — 2026.11</h3>
-        <div class="photo3" id="seeField" style="margin-top:10px"></div>
-      </div>
-      <div class="grid g2" style="margin-top:14px">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center"><h3>공산성은 어느 쪽인가</h3><span class="tag ok">답사 · 위성</span></div>
-          <div class="bear" style="margin-top:10px"><img src="img/field_bearing.jpg" alt="사업지에서 공산성 방향 위성 지도"><svg id="bearSvg" viewBox="0 0 940 650"></svg></div>
-          <p class="note" id="bearTxt" style="margin-top:8px"></p>
-          <p class="srcline">현장 브리프 p.8 · 화살표는 사업지에서 공산성을 바라보는 대략적 방향(남서). 날개 방위는 확정 도면 기준으로 보정합니다. 위성영상 © Esri World Imagery</p>
-        </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center"><h3>조망은 공주에서 가격이 붙는다</h3><span class="tag">상담 참고용</span></div>
-          <p class="note" style="margin-top:6px">공주현대 1·2차 84.98㎡, 2025.01~2026.05 중고층 매매 6건</p>
-          <div class="pbar"><span>강변 전면 201동</span><div><div class="b" style="width:100%"></div></div><b>2억 4,700만</b></div>
-          <div class="pbar"><span>안쪽 102·103동</span><div><div class="b mute" style="width:87.4%"></div></div><b>2억 1,600만</b></div>
-          <div style="font-family:var(--serif);font-size:22px;color:var(--river);margin:8px 0 4px">약 +3,100만원 <small style="font-size:12px;color:var(--mute);font-family:var(--sans)">(같은 달 2026.05 기준 +2,800만)</small></div>
-          <table class="t" style="margin-top:8px">
-            <tr><th>사내 조사 표본</th><th>조망 − 비조망</th></tr>
-            <tr><td>공주현대 1·2차 84㎡대</td><td>+2,860만</td></tr>
-            <tr><td>코아루센트럴파크 110㎡</td><td>+2,470만 (6.7%)</td></tr>
-            <tr><td>코아루센트럴파크 79㎡</td><td>+2,270만 (8.3%)</td></tr>
-          </table>
-          <figure class="fig zoom" style="margin-top:10px" onclick="lbOpen('img/field_hyundai.jpg','공주현대 1·2차 — 강변 전면 201동과 안쪽 102·103동 · 현장 브리프 p.10')"><img src="img/field_hyundai.jpg" alt="공주현대 동 배치와 금강 방향"><figcaption>동 배치와 금강 방향 · 클릭하면 크게 보기</figcaption></figure>
-          <p class="srcline">층·향·수리 상태가 함께 반영된 표본입니다. 금액은 상담 참고 자료로만 쓰고 광고 문구에는 쓰지 않습니다. 출처: 국토부 실거래 재인용, 사내 조사 「광고 및 금강뷰 시세차이 조사」.</p>
-        </div>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3>‘예상 시야’를 ‘검증 시야’로 — 진행 단계</h3><span class="tag est">2026.11 현재</span></div>
-        <div class="vroad">
-          <div class="done"><b>① 완료</b>현장 답사 · 조망 강점 확인</div>
-          <div class="done"><b>② 완료</b>촬영 높이·방향 기록 사진 선별</div>
-          <div class="now"><b>③ 대기</b>확정 도면·동호 배치 수령</div>
-          <div><b>④</b>기준 동·층·향 선정</div>
-          <div><b>⑤</b>층고별 드론 실촬영</div>
-          <div><b>⑥</b>세대별 등급 부여 · 광고 반영</div>
-        </div>
-        <p class="note" style="margin-top:8px">촬영 높이와 방향이 확인되는 자료만 세대 시뮬레이션 제작에 씁니다. 광고에는 ‘검증 시야’만, ‘전 세대 조망’처럼 일괄 보장하는 표현은 쓰지 않습니다.</p>
-      </div>
-      <div class="disc">본 화면은 2026.07 건축계획 기준 시뮬레이션 <b>목업</b>으로, 방위별 경관 요소와 가림 정도는 시연용 가정입니다. 실제 서비스는 BIM·수치지형·주변 건물 3D와 층고별 드론 실촬영으로 보정한 뒤 등급을 부여하며, 실제 조망과 다를 수 있습니다.</div>
-    </div>
-  </div>
-</section>
-
-<!-- MAP -->
-<section class="view" id="v-map">
-  <div class="eyebrow">AI SOLUTION 3 · LIVE</div>
-  <h2>신관 생활 지도 — 이사해도 생활은 그대로</h2>
-  <p class="lede">자주 가는 곳을 고르면 지금 집 기준과 새집 기준 이동을 나란히 비교합니다. 신관·월송 생활권에 공주 인구의 36.2%가 살고 있습니다.</p>
-  <div class="split">
-    <div class="card">
-      <h3>지금 사는 곳</h3>
-      <div class="chips" data-k="mhome" style="margin-top:10px">
-        <span class="chip on" data-v="sg">신관동 구축</span><span class="chip" data-v="ws">월송동</span><span class="chip" data-v="old">원도심</span>
-      </div>
-      <label class="f">자주 가는 곳 (복수 선택)</label>
-      <div class="chips" id="placeChips"></div>
-      <label class="f">이동 수단</label>
-      <div class="chips" data-k="mode"><span class="chip on" data-v="walk">도보</span><span class="chip" data-v="car">자가용</span></div>
-      <label style="display:flex;gap:8px;align-items:center;margin-top:16px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="brt"> 공주~세종 BRT 시나리오 보기</label>
-      <p class="note">BRT는 공주 종합터미널~세종 18.5㎞ 추진 중이며 운행 시기는 공식 발표 후 반영합니다.</p>
-    </div>
-    <div>
-      <div class="mapbox"><svg id="mapSvg" viewBox="0 0 800 520"></svg></div>
-      <figure class="fig zoom" style="margin-top:14px" onclick="lbOpen('img/site_aerial.jpg','항공 분석 — 대상지(적색)와 금강 · 건축계획서 p.17')"><img src="img/site_aerial.jpg" alt="신관동 항공사진"><figcaption>실제 항공사진 · 대상지(적색) 남측으로 금강신관공원과 금강 · 건축계획서 p.17</figcaption></figure>
-      <div class="card" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3>이동 비교</h3><span class="tag virt">가상 산출 · 실측 예정</span></div>
-        <div class="place-row h"><span>장소</span><span>지금 집</span><span>새집</span><span>차이</span></div>
-        <div id="mapRows"></div>
-        <div id="mapSum" style="margin-top:12px;font-size:14px"></div>
-        <div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm" onclick="shortForm()">30초 숏폼으로 받기</button><button class="btn sm ghost" onclick="pinMap()">내 집 카드에 담기</button></div>
-      </div>
-      <div class="disc">지도는 위치 관계를 설명하기 위한 개략도(축척 아님)이며, 장소 위치와 이동 시간은 <b>가상 값</b>입니다. 실제 서비스는 단지 출입구 기준 실측 보행·대중교통 데이터로 산출합니다.</div>
-    </div>
-  </div>
-</section>
-
-<!-- PLAN -->
-<section class="view" id="v-plan">
-  <div class="eyebrow">AI SOLUTION 2 · PLAN</div>
-  <h2>다음 집 계산기 — AI 갈아타기 플래너</h2>
-  <p class="lede">‘비싸다’는 막연한 걱정을 ‘얼마가 필요한지’라는 구체적인 상담으로 바꿉니다.</p>
-  <div class="split">
-    <div class="card">
-      <h3>고객 입력</h3>
-      <label class="f">지금 사는 단지·평형</label>
-      <select id="pHome">
-        <option value="2.18">신관동 구축 84㎡ (거래 사례 2.18억 · 2026.10)</option>
-        <option value="2.6">월송동 준신축 84㎡ (가정 2.6억)</option>
-        <option value="1.7">원도심 구축 59㎡ (가정 1.7억)</option>
-        <option value="0">무주택 · 전세 거주</option>
-      </select>
-      <label class="f">예상 매도가 <b id="pSaleLbl"></b></label>
-      <input type="range" id="pSale" min="0" max="4" step="0.01" value="2.18">
-      <label class="f">기존 대출 잔액 <b id="pLoanLbl"></b></label>
-      <input type="range" id="pLoan" min="0" max="2" step="0.05" value="0.6">
-      <label class="f">관심 타입</label>
-      <div class="chips" data-k="ptype"><span class="chip on" data-v="84A">84A</span><span class="chip" data-v="84B">84B</span><span class="chip" data-v="102A">102A</span></div>
-      <label class="f">층 구간</label>
-      <div class="chips" data-k="pfl"><span class="chip" data-v="lo">저층</span><span class="chip" data-v="mid">중층</span><span class="chip on" data-v="hi">고층</span></div>
-      <label class="f">가정 분양가 (억원) <span class="tag virt">본 사업지 분양가 미정</span></label>
-      <input type="number" id="pPrice" step="0.01" value="4.33">
-      <label class="f">납부 방식</label>
-      <div class="chips" data-k="pay"><span class="chip on" data-v="loan">중도금 대출 60% (이자후불 가정)</span><span class="chip" data-v="cash">자납</span></div>
-      <label class="f">희망 입주 시점</label>
-      <select id="pWhen"><option>입주 시 (예정일 미정)</option><option>입주 후 6개월 이내</option><option>입주 후 1년 이내</option></select>
-    </div>
-    <div>
-      <div class="grid g2">
-        <div class="card"><div class="note">부족 자금 범위</div><div class="money" id="gapRange">-</div><div class="note" id="gapNote"></div></div>
-        <div class="card"><div class="note">기존 집 정리 후 순현금</div><div class="money" id="netCash">-</div><div class="note">예상 매도가 범위 − 대출 상환 − 매각 비용</div></div>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3>한 화면 비교</h3>
-        <svg id="planChart" viewBox="0 0 700 170" style="width:100%;height:auto;margin-top:8px"></svg>
-        <table class="t" style="margin-top:8px" id="planTable"></table>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3>납부 시나리오</h3><span class="tag virt">가정 비율</span></div>
-        <table class="t" style="margin-top:8px" id="payTable"></table>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-        <button class="btn gold" onclick="planDone()">진단 결과로 상담 예약</button>
-        <button class="btn ghost" onclick="pinPlan()">내 집 카드에 담기</button>
-      </div>
-      <div class="disc">플래너 결과는 참고용 시뮬레이션입니다. 분양가·계약금 비율·중도금 대출 조건은 모집공고 확정 후 실제 값으로 교체하며, 대출·세금(일시적 2주택 등) 판단은 상담사와 전문가 확인 후 안내합니다. 취득세는 1주택 기준 단순 가정(6억 이하 1% + 지방교육세, 85㎡ 초과 농특세 포함).</div>
-    </div>
-  </div>
-</section>
-
-<!-- TALK -->
-<section class="view" id="v-talk">
-  <div class="eyebrow">AI SOLUTION 4 · TALK</div>
-  <h2>24시간 분양 컨시어지 — 상담은 AI가 받고, 계약은 사람이 만든다</h2>
-  <div class="flow" id="flow"><span class="on">① 고객 질문</span><span>② 근거 있는 답변</span><span>③ 민감 질문 분기</span><span>④ 리드 점수</span><span>⑤ 사람이 연결</span></div>
-  <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:18px" id="talkGrid">
-    <div class="chat">
-      <div class="hd"><span class="dot"></span><b>경남아너스빌(가칭) 분양 컨시어지</b><span class="spacer"></span><span style="font-size:11px;color:#b9b2a3">확정 자료 범위에서만 답변</span></div>
-      <div class="body" id="chatBody"></div>
-      <div class="qr" id="qr"></div>
-      <form id="chatForm"><input type="text" id="chatIn" placeholder="예) 주차는 몇 대예요? / 102A는 어느 동이에요?" autocomplete="off"><button class="btn sm">전송</button></form>
-    </div>
-    <div>
-      <div class="card">
-        <h3>상담사 화면 · 리드 현황</h3>
-        <div class="kv" style="grid-template-columns:100px 1fr">
-          <dt>리드 점수</dt><dd><b id="leadNum2">0</b> / 100 <span id="leadTier" class="tag">관심</span></dd>
-          <dt>관심 타입</dt><dd id="lType">-</dd>
-          <dt>방문 의향</dt><dd id="lVisit">-</dd>
-          <dt>자금 시나리오</dt><dd id="lFund">-</dd>
-          <dt>민감 질문</dt><dd id="lSens">0건</dd>
-        </div>
-        <div class="note" style="margin-bottom:6px">행동 기록</div>
-        <div class="log" id="leadLog"></div>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3>고객이 얻는 것 / 현장이 얻는 것</h3>
-        <p class="note" style="margin-top:8px">밤 11시에도 확인된 범위 안에서 답변 · 같은 질문을 반복하지 않는 상담<br>상담사는 계약 가능성이 높은 고객에 집중 · 자주 묻는 질문이 다음 주 광고 메시지로</p>
-      </div>
-    </div>
-  </div>
-  <div class="disc">시연용 규칙 기반 응답입니다. 실제 서비스는 모집공고·확정 자료만 학습한 생성형 AI가 사실 안내 범위에서 답하고, 분양가·대출·세금·계약 조건은 상담사가 확인 후 안내합니다. 대화 기록은 동의 범위 안에서만 활용합니다.</div>
-</section>
-
-
-<!-- PRE -->
-<section class="view" id="v-pre">
-  <div class="eyebrow">PRE-LAUNCH · 일반형 청약 전 사전 붐업</div>
-  <h2>모집공고 전, ‘기다리는 사람’을 먼저 만든다</h2>
-  <p class="lede">공고 전에는 확정된 사실(위치·브랜드·풍경)만 말하고, 분양가·세대 구성·조건은 공고 후 공개합니다. 대신 선호를 미리 받아 오픈 첫날 ‘확인하러 온 고객’을 만듭니다.</p>
-  <div class="road">
-    <div><b>STEP 1 · D-120~D-90</b><strong>듣기</strong>중개업소 파트너 간담회 · 관심 조사 · AI 검색 진단</div>
-    <div><b>STEP 2 · D-90~D-60</b><strong>티징</strong>브랜드 필름 ‘천년의 창’ · #공주의창 · 월송 입주민 초청</div>
-    <div class="on"><b>STEP 3 · D-60~D-30</b><strong>내 창 예약</strong>관심고객 사전 등록 · 신관 생활권 팝업 · 층별 파노라마 공개</div>
-    <div><b>STEP 4 · D-30~청약</b><strong>전환</strong>견본주택 오픈 · 우선 상담 · 청약 자격 진단</div>
-  </div>
-  <div class="grid g2">
-    <div class="card">
-      <h3>관심고객 사전 등록 (웨이팅 리스트)</h3>
-      <p class="note">이름·연락처는 받지 않는 시연입니다. 실제 서비스는 수집 목적·보유기간 동의 후 최소 수집합니다.</p>
-      <label class="f">관심 타입</label>
-      <div class="chips" data-k="rtype"><span class="chip on" data-v="84A">84A</span><span class="chip" data-v="84B">84B</span><span class="chip" data-v="102A">102A</span><span class="chip" data-v="미정">아직 모름</span></div>
-      <label class="f">선호 방향</label>
-      <div class="chips" data-k="rdir"><span class="chip on" data-v="남측 금강·공산성">남측 금강·공산성</span><span class="chip" data-v="동측 대로·상권">동측 대로·상권</span><span class="chip" data-v="북측 터미널">북측 터미널</span><span class="chip" data-v="상관없음">상관없음</span></div>
-      <label class="f">층 구간</label>
-      <div class="chips" data-k="rfl"><span class="chip" data-v="저층">저층</span><span class="chip" data-v="중층">중층</span><span class="chip on" data-v="고층">고층</span></div>
-      <label class="f">예산 (분양 총액)</label>
-      <div class="chips" data-k="rbud"><span class="chip" data-v="3억대">3억대</span><span class="chip on" data-v="4억 내외">4억 내외</span><span class="chip" data-v="4.5억 이상">4.5억 이상</span></div>
-      <label class="f">필요한 것 (복수)</label>
-      <div class="chips" id="rneed"><span class="chip" data-v="통학 셔틀">통학 셔틀</span><span class="chip" data-v="방과후 서재">방과후 서재</span><span class="chip on" data-v="AI 헬스">AI 헬스</span><span class="chip" data-v="게스트하우스">게스트하우스</span><span class="chip" data-v="갈아타기 자금 상담">갈아타기 자금 상담</span></div>
-      <label class="f">어떻게 알게 되셨나요?</label>
-      <select id="rsrc"><option>월송 경남아너스빌 입주민 추천</option><option>신관·월송 중개업소</option><option>#공주의창 / SNS</option><option>AI 검색·네이버</option><option>현장 가설울타리·팝업</option></select>
-      <button class="btn gold" style="width:100%;justify-content:center;margin-top:18px" onclick="preSubmit()">사전 등록하기</button>
-      <div id="ticket"></div>
-    </div>
-    <div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3>#공주의창 — 내 창밖의 공주</h3><span class="tag ok">시민 참여</span></div>
-        <p class="note">시민이 찍은 금강·공산성 사진을 모아 팝업·견본주택 ‘파노라마 월’에 전시하고, 수상작은 브랜드 필름 엔딩에 씁니다. 사진을 골라 미리 걸어 보세요(기기 밖으로 전송되지 않음).</p>
-        <input type="file" id="wallIn" accept="image/*" style="margin:8px 0 12px">
-        <div class="wall" id="wall"></div>
-        <p class="srcline">응모 사진은 저작권·초상권 동의 후 사용 · 기본 사진은 건축계획서 경관 시뮬레이션 자료</p>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3>월송 경남아너스빌 입주민 앰배서더</h3>
-        <p class="note" style="font-size:13.5px;color:var(--ink2)">2026.11 입주하는 월송 경남아너스빌 366세대에 입주 축하와 함께 신관 사전 등록을 초대합니다. 이미 아너스빌을 경험한 이웃이 가장 믿을 만한 추천인입니다.</p>
-        <p class="note">추천 보상 제공 시 ‘경제적 대가 제공’ 표시 · 공정위 추천·보증 심사지침(2026.06.01 시행) 준수 · 가상인물 추천 광고는 쓰지 않습니다. 입주민 대상 행사는 사업주체 동의 후 진행.</p>
-      </div>
-      <div class="card faq" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h3>공식 FAQ — AI 검색이 인용하는 답</h3><span class="tag est">AIEO</span></div>
-        <p class="note">고객은 이제 AI에게 “공주 새 아파트”를 묻습니다. 확정 사실만 정의형 문장으로 정리하고 구조화 데이터(FAQPage)로 올려, AI 답변에 정확한 공식 정보가 인용되게 합니다. 이 페이지에도 예시 구조화 데이터가 들어 있습니다.</p>
-        <details open><summary>공주 신관동 경남아너스빌(가칭)은 어디에 있나요?</summary><p>충청남도 공주시 신관동 608번지 일원으로, 북측은 공주종합버스터미널, 남측은 금강신관공원과 금강에 접합니다. (건축계획서 2026.07.22 기준)</p></details>
-        <details><summary>몇 세대 규모인가요?</summary><p>지하 3층~지상 최고 26층 6개동, 공동주택 565세대와 오피스텔 33실로 계획되어 있습니다. (계획 수치, 변경 가능)</p></details>
-        <details><summary>분양가와 청약 일정은?</summary><p>입주자모집공고에서 확정·공개됩니다. 공고 전에는 관심고객 사전 등록으로 안내를 받을 수 있습니다.</p></details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CARD -->
-<section class="view" id="v-card">
-  <div class="eyebrow">결과물 = 상담의 출발점</div>
-  <h2>1페이지 내 집 카드 · 방문 예약</h2>
-  <p class="lede">조망·생활·자금 진단 결과가 한 장에 모입니다. 고객은 카카오로 받아 가족과 공유하고, 상담사는 같은 카드를 보고 상담을 시작합니다.</p>
-  <div class="grid g2">
-    <div>
-      <div class="hcard" id="hcard"></div>
-      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-        <button class="btn gold" onclick="sendKakao()">카카오로 받기</button>
-        <button class="btn ghost" onclick="copyCard()">카드 내용 복사</button>
-      </div>
-    </div>
-    <div class="card">
-      <h3>견본주택 방문 예약</h3>
-      <label class="f">날짜</label>
-      <div class="chips" data-k="day" id="dayChips"></div>
-      <label class="f">시간</label>
-      <div class="slots" id="slots"></div>
-      <label class="f">상담사 사전 배정</label>
-      <div id="agent" class="note" style="font-size:13.5px;color:var(--ink)">카드 내용을 기준으로 자동 배정됩니다.</div>
-      <button class="btn" style="width:100%;justify-content:center;margin-top:18px" onclick="book()">방문 예약하기</button>
-      <div id="booked" class="disc hide"></div>
-      <p class="note" style="margin-top:12px">목업: 실제 예약·전송은 이루어지지 않습니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- OPS -->
-<section class="view" id="v-ops">
-  <div class="eyebrow">운영 엔진 · 시행사/대행사 화면</div>
-  <h2>광고비가 계약으로 이어지는지, 매주 숫자로</h2>
-  <p class="lede">아래 수치는 대시보드 산식을 설명하기 위한 <b>가상 예시</b>이며 목표·전망치가 아닙니다. 단계별 목표치는 예산 확정 후 시행사와 합의합니다.</p>
-  <div class="grid g2">
-    <div class="card funnel">
-      <div style="display:flex;justify-content:space-between"><h3>계약 퍼널 (가상)</h3><span class="tag virt">샘플 데이터</span></div>
-      <div id="funnel" style="margin-top:12px"></div>
-      <table class="t" style="margin-top:12px">
-        <tr><th>KPI</th><th>산식 (분모 먼저 합의)</th><th>값</th></tr>
-        <tr><td>CPL</td><td>광고비 ÷ 유효리드</td><td id="kCpl"></td></tr>
-        <tr><td>예약률</td><td>방문 예약 ÷ 유효리드</td><td>30%</td></tr>
-        <tr><td>방문 이행률</td><td>실제 방문 ÷ 방문 예약</td><td>70%</td></tr>
-        <tr><td>청약 전환율</td><td>청약 ÷ 방문 상담</td><td>30%</td></tr>
-        <tr><td>계약 전환율</td><td>계약 ÷ 청약</td><td>39%</td></tr>
-        <tr><td>CAC</td><td>합의 비용 ÷ 광고 기여 계약</td><td id="kCac"></td></tr>
-      </table>
-      <label class="f">주간 광고비 가정 <b id="spendLbl"></b></label>
-      <input type="range" id="spend" min="1000" max="6000" step="100" value="2500">
-    </div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between"><h3>크리에이티브 팩토리 · 36개 조합</h3><span class="tag virt">이번 주(가상)</span></div>
-      <p class="note">3 타깃 × 3 메시지 × 4 포맷. 주당 6~12개 집중 테스트 — 칸을 눌러 상태를 바꿔 보세요.</p>
-      <div style="display:flex;gap:6px;margin:8px 0" class="chips" data-k="msg">
-        <span class="chip on" data-v="0">풍경 — 나의 창</span><span class="chip" data-v="1">생활 — 그대로</span><span class="chip" data-v="2">자금 — 나의 숫자</span>
-      </div>
-      <div class="matrix" id="matrix"></div>
-      <div class="note" style="margin-top:8px"><span class="tag">대기</span><span class="tag est">테스트 중</span><span class="tag" style="background:var(--river);color:#fff">확대 집행</span><span class="tag virt">교체</span> · 집행 중 <b id="mCount"></b>개</div>
-      <h3 style="margin-top:18px">AI 검색 노출 모니터링 (예시)</h3>
-      <div class="aieo" style="margin-top:6px">
-        <div class="r"><span>“공주 신축 아파트 분양” — 공식 정보 인용</span><span class="tag ok">인용됨</span></div>
-        <div class="r"><span>“금강 보이는 공주 아파트” — 경쟁 단지만 언급</span><span class="tag virt">미노출</span></div>
-        <div class="r"><span>“신관동 아파트 주차” — 계획 수치 인용</span><span class="tag ok">인용됨</span></div>
-        <div class="r"><span>“월송 신관 생활 비교” — 오래된 정보</span><span class="tag est">개선 필요</span></div>
-      </div>
-      <p class="note">EZEAI 등 진단 도구로 주간 점검 · 공고 시 즉시 갱신 · 인용 효과는 사전 보장하지 않음</p>
-      <h3 style="margin-top:18px">주간 AI 리포트 (예시)</h3>
-      <ul style="font-size:13.5px;padding-left:18px;margin:8px 0">
-        <li>이탈 구간: <b>방문 예약 → 실제 방문</b> 이행률 70% — 전날 리마인드·주차 안내 추가 제안</li>
-        <li>컨시어지 상위 질문: 주차 · 102A 위치 · 분양가 → 다음 주 ‘생활 — 그대로’ 소재에 주차 1.47대 반영</li>
-        <li>신관권 교체수요 × 자금 메시지 숏폼의 예약 기여 우세 → 예산 10%p 재배분안</li>
-        <li>사전 등록 유입 1위: 월송 경남아너스빌 입주민 추천 → 입주민 초청 회차 추가 제안</li>
-      </ul>
-      <p class="note">AI는 변형·예측·리포트를, 사람은 콘셉트·사실 검증·최종 승인을 맡습니다.</p>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer><div class="wrap">
-  COMMUNICATIONS OFCOURSE · 경남아너스빌 신관 파노라마(가칭) 광고·마케팅 제안 v5 · MY PANORAMA LIVE 웹 샘플 (PT 시연용 목업) · 010-2860-7955 · karl6806@gmail.com<br>
-  명칭·브랜드 사용은 사업주체 승인 전 예시입니다. 현장 답사·조망 시세 차이는 오브코스 사내 조사(2026.11, 국토부 실거래 재인용) 기준이며 개별 세대 조망은 별도 확인이 필요합니다.<br>
-  이미지·자료 기준: 공주시 신관동 주상복합 건설공사 건축계획서 2026.07.22 (변경후, 계획 수치 · 조감도·평면·공간 이미지는 특화계획에 따라 변경 가능) · 경쟁 단지 2026.04.30 모집공고 · 실거래 단일 사례(2026.10.21). 화면 속 세대 추천·조망·이동시간·가격·퍼널 수치는 가상 예시이며, 툴 명칭은 작업용입니다.
-</div></footer>
-
-<div class="qm" id="qm" onclick="if(event.target===this)this.classList.remove('on')"><div class="in"><button class="x" onclick="document.getElementById('qm').classList.remove('on')">×</button>
-<div class="eyebrow">MOBILE DEMO</div><h2 style="font-size:24px">휴대폰 카메라로 찍으면 바로 체험합니다</h2>
-<p class="note" style="font-size:13.5px">PT 화면에 이 창을 띄우고 참석자가 QR을 찍으면 각자 휴대폰에서 같은 웹 샘플이 열립니다. 원하는 화면으로 바로 들어가는 QR도 함께 준비했습니다.</p>
-<div class="qgrid"><div><svg viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM16,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM25,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM31,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM25,3h1v1h-1zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM15,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM20,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM11,6h1v1h-1zM13,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM13,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM28,10h1v1h-1zM31,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM25,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM12,12h1v1h-1zM15,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM34,12h1v1h-1zM2,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM13,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM24,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM29,13h1v1h-1zM31,13h1v1h-1zM33,13h1v1h-1zM4,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM34,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM10,15h1v1h-1zM11,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM19,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM26,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM31,16h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM7,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM20,17h1v1h-1zM23,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM8,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM18,18h1v1h-1zM20,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM32,18h1v1h-1zM3,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM12,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM22,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM33,19h1v1h-1zM34,19h1v1h-1zM4,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM2,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM22,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM33,21h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM21,22h1v1h-1zM23,22h1v1h-1zM26,22h1v1h-1zM29,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM34,22h1v1h-1zM2,23h1v1h-1zM3,23h1v1h-1zM7,23h1v1h-1zM10,23h1v1h-1zM12,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM29,23h1v1h-1zM32,23h1v1h-1zM34,23h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM13,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM11,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM32,26h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM21,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM18,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM15,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM16,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM23,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM2,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM8,31h1v1h-1zM10,31h1v1h-1zM16,31h1v1h-1zM18,31h1v1h-1zM21,31h1v1h-1zM23,31h1v1h-1zM29,31h1v1h-1zM32,31h1v1h-1zM34,31h1v1h-1zM2,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM10,32h1v1h-1zM11,32h1v1h-1zM12,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM23,32h1v1h-1zM25,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM14,33h1v1h-1zM16,33h1v1h-1zM19,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM24,33h1v1h-1zM26,33h1v1h-1zM27,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM34,33h1v1h-1zM2,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM7,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM13,34h1v1h-1zM14,34h1v1h-1zM15,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM21,34h1v1h-1zM23,34h1v1h-1zM24,34h1v1h-1zM27,34h1v1h-1zM30,34h1v1h-1z" fill="#13202b"/></svg><b>홈 · 전체 체험</b><span class="note"></span></div><div><svg viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM14,2h1v1h-1zM16,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM25,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM31,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM25,3h1v1h-1zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM11,4h1v1h-1zM15,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM20,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM12,6h1v1h-1zM18,6h1v1h-1zM21,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM10,9h1v1h-1zM14,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM28,10h1v1h-1zM31,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM4,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM11,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM25,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM3,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM34,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM24,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM29,13h1v1h-1zM31,13h1v1h-1zM33,13h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM10,14h1v1h-1zM14,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM24,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM34,14h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM16,15h1v1h-1zM19,15h1v1h-1zM21,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM26,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM31,16h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM23,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM12,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM18,18h1v1h-1zM20,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM32,18h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM15,19h1v1h-1zM22,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM33,19h1v1h-1zM34,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM7,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM22,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM33,21h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM26,22h1v1h-1zM29,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM34,22h1v1h-1zM2,23h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM7,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM29,23h1v1h-1zM32,23h1v1h-1zM34,23h1v1h-1zM4,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM14,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM20,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM2,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM19,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM32,26h1v1h-1zM33,26h1v1h-1zM10,27h1v1h-1zM12,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM21,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM18,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM11,29h1v1h-1zM13,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM11,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM23,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM2,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM8,31h1v1h-1zM10,31h1v1h-1zM11,31h1v1h-1zM16,31h1v1h-1zM18,31h1v1h-1zM23,31h1v1h-1zM29,31h1v1h-1zM32,31h1v1h-1zM34,31h1v1h-1zM2,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM10,32h1v1h-1zM11,32h1v1h-1zM14,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM23,32h1v1h-1zM25,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM13,33h1v1h-1zM14,33h1v1h-1zM15,33h1v1h-1zM19,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM24,33h1v1h-1zM26,33h1v1h-1zM27,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM34,33h1v1h-1zM2,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM7,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM11,34h1v1h-1zM13,34h1v1h-1zM16,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM21,34h1v1h-1zM23,34h1v1h-1zM24,34h1v1h-1zM27,34h1v1h-1zM30,34h1v1h-1z" fill="#13202b"/></svg><b>조망 시뮬레이터</b><span class="note">#see</span></div><div><svg viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM18,2h1v1h-1zM20,2h1v1h-1zM24,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM31,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM14,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM11,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM17,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM26,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM25,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM22,7h1v1h-1zM25,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM12,9h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM24,9h1v1h-1zM26,9h1v1h-1zM2,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM13,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM30,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM16,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM32,12h1v1h-1zM34,12h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM13,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM28,13h1v1h-1zM29,13h1v1h-1zM32,13h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM15,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM25,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM33,14h1v1h-1zM2,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM18,15h1v1h-1zM20,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM4,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM21,16h1v1h-1zM28,16h1v1h-1zM30,16h1v1h-1zM31,16h1v1h-1zM32,16h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM34,17h1v1h-1zM4,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM18,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM9,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM24,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM32,19h1v1h-1zM34,19h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM8,20h1v1h-1zM11,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM17,20h1v1h-1zM21,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM32,20h1v1h-1zM34,20h1v1h-1zM2,21h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM9,21h1v1h-1zM12,21h1v1h-1zM14,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM26,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM32,21h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM13,22h1v1h-1zM21,22h1v1h-1zM31,22h1v1h-1zM34,22h1v1h-1zM2,23h1v1h-1zM3,23h1v1h-1zM6,23h1v1h-1zM9,23h1v1h-1zM10,23h1v1h-1zM13,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM25,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM32,23h1v1h-1zM2,24h1v1h-1zM5,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM23,24h1v1h-1zM25,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM2,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM21,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM34,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM11,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM32,26h1v1h-1zM34,26h1v1h-1zM10,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM17,27h1v1h-1zM20,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM33,27h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM17,28h1v1h-1zM18,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM32,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM21,29h1v1h-1zM24,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM14,30h1v1h-1zM17,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM2,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM8,31h1v1h-1zM10,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM15,31h1v1h-1zM16,31h1v1h-1zM19,31h1v1h-1zM21,31h1v1h-1zM23,31h1v1h-1zM25,31h1v1h-1zM26,31h1v1h-1zM27,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM34,31h1v1h-1zM2,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM11,32h1v1h-1zM12,32h1v1h-1zM14,32h1v1h-1zM18,32h1v1h-1zM20,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM24,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM30,32h1v1h-1zM32,32h1v1h-1zM33,32h1v1h-1zM34,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM12,33h1v1h-1zM14,33h1v1h-1zM17,33h1v1h-1zM18,33h1v1h-1zM24,33h1v1h-1zM25,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM33,33h1v1h-1zM34,33h1v1h-1zM2,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM7,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM11,34h1v1h-1zM12,34h1v1h-1zM15,34h1v1h-1zM19,34h1v1h-1zM21,34h1v1h-1zM24,34h1v1h-1zM26,34h1v1h-1zM27,34h1v1h-1zM29,34h1v1h-1zM30,34h1v1h-1zM32,34h1v1h-1z" fill="#13202b"/></svg><b>브랜드 필름 천년의 창</b><span class="note">#film</span></div><div><svg viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM24,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM31,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM23,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM26,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM11,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM12,7h1v1h-1zM14,7h1v1h-1zM17,7h1v1h-1zM20,7h1v1h-1zM24,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM10,9h1v1h-1zM14,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM21,9h1v1h-1zM24,9h1v1h-1zM26,9h1v1h-1zM2,10h1v1h-1zM8,10h1v1h-1zM10,10h1v1h-1zM13,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM2,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM24,12h1v1h-1zM28,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM10,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM17,13h1v1h-1zM19,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM28,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM15,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM25,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM33,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM5,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM29,15h1v1h-1zM33,15h1v1h-1zM34,15h1v1h-1zM5,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM24,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM31,16h1v1h-1zM32,16h1v1h-1zM33,16h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM11,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM18,17h1v1h-1zM20,17h1v1h-1zM22,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM34,17h1v1h-1zM2,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM34,18h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM18,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM28,19h1v1h-1zM31,19h1v1h-1zM32,19h1v1h-1zM34,19h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM32,20h1v1h-1zM34,20h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM32,21h1v1h-1zM33,21h1v1h-1zM34,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM8,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM27,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM33,22h1v1h-1zM34,22h1v1h-1zM2,23h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM21,23h1v1h-1zM25,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM32,23h1v1h-1zM2,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM16,24h1v1h-1zM20,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM2,25h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM21,25h1v1h-1zM24,25h1v1h-1zM25,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM18,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM32,26h1v1h-1zM34,26h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM17,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM34,27h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM11,28h1v1h-1zM13,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM19,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM32,28h1v1h-1zM33,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM24,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM11,30h1v1h-1zM14,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM21,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM33,30h1v1h-1zM2,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM8,31h1v1h-1zM11,31h1v1h-1zM15,31h1v1h-1zM16,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM26,31h1v1h-1zM27,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM33,31h1v1h-1zM34,31h1v1h-1zM2,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM11,32h1v1h-1zM12,32h1v1h-1zM13,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM20,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM24,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM30,32h1v1h-1zM32,32h1v1h-1zM33,32h1v1h-1zM34,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM14,33h1v1h-1zM15,33h1v1h-1zM16,33h1v1h-1zM21,33h1v1h-1zM22,33h1v1h-1zM24,33h1v1h-1zM25,33h1v1h-1zM27,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM2,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM7,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM12,34h1v1h-1zM13,34h1v1h-1zM14,34h1v1h-1zM15,34h1v1h-1zM16,34h1v1h-1zM17,34h1v1h-1zM18,34h1v1h-1zM19,34h1v1h-1zM26,34h1v1h-1zM29,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1z" fill="#13202b"/></svg><b>관심고객 사전 등록</b><span class="note">#pre</span></div></div>
-<div class="disc">링크는 게시자가 공유 설정을 ‘링크가 있는 사람’으로 켜야 다른 사람의 휴대폰에서 열립니다. 자체 서버에 올린 경우 그 주소로 QR을 다시 만듭니다.</div></div></div>
-<div class="toast" id="toast"></div>
-<div class="lb" id="lb" onclick="this.classList.remove('on')"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+</div>
 
 <script>
-/* ================= DATA (건축계획서 배치도 변경후 기준) ================= */
-const DONGS = {
-  105:{x:0,y:0, note:'북서측 · 터미널 인접 · 오피스텔 1~17층', near:'공주종합버스터미널 인접, 서측 도로', wings:{
-    NW:{t:'84A',f:[18,26],alt:{t:'122OA',f:[1,17]}}, NE:{t:'84A',f:[18,26],alt:{t:'122OA',f:[2,17]}}, SW:{t:'84B',f:[1,26]}, SE:{t:'84A',f:[2,26]} }},
-  106:{x:1,y:0, note:'북동측 · 터미널 인접 · 동측 24m 대로', near:'공주종합버스터미널 바로 앞', wings:{
-    NW:{t:'84A',f:[2,26]}, NE:{t:'84A',f:[2,26]}, SW:{t:'84A',f:[2,26]}, SE:{t:'84B',f:[2,26]} }},
-  104:{x:0,y:1, note:'서측 · 커뮤니티광장 인접', near:'커뮤니티광장·어린이놀이터 인접', wings:{
-    NW:{t:'84A',f:[1,26]}, NE:{t:'84A',f:[1,26]}, SW:{t:'84B',f:[2,26]}, SE:{t:'84A',f:[2,26]} }},
-  103:{x:1,y:1, note:'동측 24m 대로 · 커뮤니티광장 인접', near:'동측 대로·커뮤니티광장 인접', wings:{
-    NW:{t:'84A',f:[2,26]}, NE:{t:'84A',f:[2,26]}, SW:{t:'84A',f:[2,26]}, SE:{t:'84B',f:[2,26]} }},
-  101:{x:0,y:2, note:'남측 전면 · 102A 25세대', near:'남측 전면·공개공지 인접', wings:{
-    NW:{t:'84A',f:[1,25]}, NE:{t:'84A',f:[2,25]}, SW:{t:'102A',f:[1,25]}, SE:{t:'84A',f:[1,25]} }},
-  102:{x:1,y:2, note:'남측 전면 · 102A 25세대 · 24층 전망대(계획)', near:'남측 전면·24층 전망대·게스트하우스(계획)', wings:{
-    NW:{t:'84A',f:[2,25]}, NE:{t:'84A',f:[1,23]}, SW:{t:'102A',f:[1,25]}, SE:{t:'84A',f:[1,23]} }},
+const $=s=>document.querySelector(s);
+/* ---------- 단지 데이터 (건축계획 2026.07 기준) ---------- */
+const DONGS={
+ 105:{x:0,y:0,wings:{NW:{t:'84A',f:[18,26],alt:{t:'오피스텔',f:[1,17]}},NE:{t:'84A',f:[18,26],alt:{t:'오피스텔',f:[2,17]}},SW:{t:'84B',f:[1,26]},SE:{t:'84A',f:[2,26]}}},
+ 106:{x:1,y:0,wings:{NW:{t:'84A',f:[2,26]},NE:{t:'84A',f:[2,26]},SW:{t:'84A',f:[2,26]},SE:{t:'84B',f:[2,26]}}},
+ 104:{x:0,y:1,wings:{NW:{t:'84A',f:[1,26]},NE:{t:'84A',f:[1,26]},SW:{t:'84B',f:[2,26]},SE:{t:'84A',f:[2,26]}}},
+ 103:{x:1,y:1,wings:{NW:{t:'84A',f:[2,26]},NE:{t:'84A',f:[2,26]},SW:{t:'84A',f:[2,26]},SE:{t:'84B',f:[2,26]}}},
+ 101:{x:0,y:2,wings:{NW:{t:'84A',f:[1,25]},NE:{t:'84A',f:[2,25]},SW:{t:'102A',f:[1,25]},SE:{t:'84A',f:[1,25]}}},
+ 102:{x:1,y:2,wings:{NW:{t:'84A',f:[2,25]},NE:{t:'84A',f:[1,23]},SW:{t:'102A',f:[1,25]},SE:{t:'84A',f:[1,23]}}}
 };
-// 방위별 가림 정도(0=트임, 1=막힘) — 시연용 가정
-const OBST = {
-  105:{N:.2,W:.15,S:.62,E:.35}, 106:{N:.2,E:.15,S:.62,W:.35},
-  104:{W:.15,S:.6,N:.55,E:.35}, 103:{E:.15,S:.58,N:.6,W:.35},
-  101:{S:.08,W:.2,N:.6,E:.5},  102:{S:.08,E:.2,N:.62,W:.5}
-};
-const DIRW = {S:1, W:.82, E:.7, N:.64};
-const DIRNAME = {N:'북',S:'남',E:'동',W:'서'};
-const SEEMAP = {
-  S:['금강 수변','공산성 능선(원경)','금강신관공원'],
-  W:['금강 상류 방면','신관동 저층 시가지','서측 산 능선'],
-  N:['공주종합버스터미널','월송 방면 시가지','북측 산 능선'],
-  E:['24m 대로 가로수','신관동 생활 상권','동측 산 능선']
-};
-const TYPE = {
-  '84A':{name:'84A',py:'공급 33.16평',price:4.20,area:84,desc:'단지의 중심 평면 (414세대)',
-    ex:'84.9819',exp:'25.71',sup:'109.6262',supp:'33.16',con:'175.3825',conp:'53.05',n:'414세대',ratio:'73.37%',img:'plan_84A',int:'int_bed',
-    lead:'단지의 중심 평면. 거실·주방을 한가운데 두고 침실을 양쪽으로 나눈 판상형 구성입니다.',
-    feat:['침실 3 · 욕실 2 (부부욕실·가족욕실)','부부 침실 드레스룸 + 부부욕실','주방 옆 펜트리, 현관창고','거실-주방 일체형 LDK, 아일랜드 식탁 배치','발코니 1·2, 실외기실, 하향식 피난구'],
-    where:'101동 74 · 102동 70 · 103동 75 · 104동 77 · 105동 43(18~26층) · 106동 75'},
-  '84B':{name:'84B',py:'공급 33.34평',price:4.15,area:84,desc:'같은 84형, 다른 생활 동선 (101세대)',
-    ex:'84.9771',exp:'25.71',sup:'110.2031',supp:'33.34',con:'175.9557',conp:'53.23',n:'101세대',ratio:'17.81%',img:'plan_84B',int:'int_living',
-    lead:'거실을 넓게 열고 침실 3개를 한쪽에 나란히 모은 구성. 알파룸을 더해 서재·놀이방으로 쓸 수 있습니다.',
-    feat:['침실 3 + 알파룸 · 욕실 2','거실 2면 창 — 코너형 개방감','침실 3실 일렬 배치, 부부욕실·드레스룸','현관창고, 실외기실, 발코니 1·2','주방-거실 일체형 동선'],
-    where:'103동 25 · 104동 25 · 105동 26 · 106동 25'},
-  '102A':{name:'102A',py:'공급 39.99평',price:5.10,area:102,desc:'넓게 사는 공주의 다음 기준 (50세대)',
-    ex:'102.9753',exp:'31.15',sup:'132.1863',supp:'39.99',con:'211.8651',conp:'66.09',n:'50세대',ratio:'8.82%',img:'plan_102A',int:'int_living',
-    lead:'남측 전면 101·102동에만 있는 대형 평면. 침실 4개와 넓은 LDK로 다자녀·3세대 가족에 맞습니다.',
-    feat:['침실 4 · 욕실 2','부부 침실 드레스룸 + 부부욕실','주방 펜트리, 현관창고','넓은 거실·주방 일체형 LDK','남측 전면 동(101·102동) 배치'],
-    where:'101동 25 · 102동 25 (남서측 날개, 1~25층)'},
-  '122OA':{name:'오피스텔 122OA',py:'오피스텔',price:null,area:122,desc:'주거와 분리된 독립 상품 (33실)',
-    ex:'122.8363',exp:'37.16',sup:'155.5123',supp:'47.04',con:'266.7165',conp:'80.68',n:'33실',ratio:'—',img:'plan_122OA',int:'int_bed',
-    lead:'105동 저층부(1~17층)의 주거형 오피스텔. 아파트와 같은 3룸 구성이지만 청약·세금·대출 조건이 다릅니다.',
-    feat:['침실 3 · 욕실 2, 드레스룸','펜트리, 현관창고','아파트형 LDK 구성','105동 북측 두 날개 1~17층','아파트 청약 대상 아님 — 조건별 상담'],
-    where:'105동 33실 (북측 두 날개, 1~17층)'}
-};
-const VIEWSHOT2=[
-  {img:'field_gongsan',t:'신관동 금강변에서',d:'답사 촬영 — 금강 너머 공산성 성곽과 누각'},
-  {img:'field_fromgongsan',t:'공산성에서 신관 쪽으로',d:'답사 촬영 — 금강 건너 신관동 스카이라인'},
-  {img:'field_rooftop',t:'신관동 현대아파트 옥상',d:'답사 촬영 — 고층에서 본 금강 방향'}
+const DN={N:'북',S:'남',E:'동',W:'서'};
+const WNAME={NW:'북서',NE:'북동',SE:'남동',SW:'남서'};
+const WBEAR={NW:315,NE:45,SE:135,SW:224};
+const GONGSAN=224;
+/* ---------- 파노라마 (드론 100m 360°, 9068×900) ---------- */
+const PANO={src:'img/pano_day.jpg',w:9068,h:900,anchorX:2208,anchorB:224,ppd:22.67};
+const MARKS=[
+ {x:917,y:.50,t:'금강'},
+ {x:1917,y:.60,t:'미르섬'},
+ {x:2208,y:.31,t:'공산성',key:1},
+ {x:2950,y:.58,t:'금강'},
+ {x:3750,y:.70,t:'금강신관공원'},
+ {x:4250,y:.50,t:'금강 다리'},
+ {x:5333,y:.52,t:'신관동 시가지'},
+ {x:6311,y:.50,t:'신관동 생활권'},
+ {x:7166,y:.48,t:'신관동 아파트'}
 ];
-const VIEWSHOT=[
-  {img:'view_park',t:'금강신관공원에서',d:'대상지 남서측 금강신관공원 진입부 — 공원 수목 너머로 단지 고층부'},
-  {img:'view_bridge',t:'금강 건너 다리 위에서',d:'대상지 남서측 금강 위 — 강 너머 신관동 스카이라인 속 단지'},
-  {img:'view_gongsan',t:'공산성 만하루·연지에서',d:'대상지 남서측 공산성 — 금강 너머 정면에 단지 최고 26층'}
-];
-const FLB = {lo:{n:'저층',f:5,adj:-.04}, mid:{n:'중층',f:13,adj:0}, hi:{n:'고층',f:21,adj:.03}};
+const STILL={dusk:{src:'img/sw_dusk.jpg',name:'해질녘 실촬영 · 남서측 금강'},night:{src:'img/sw_night.jpg',name:'야간 실촬영 · 공산성 성곽 조명'}};
+const LOW={src:'img/low_south.jpg'};
 
-/* ================= STATE ================= */
-const S = {
-  sel:{dong:102,wing:'SE',floor:18,alt:false}, season:'sp', time:'pm',
-  pin:null, map:null, plan:null, lead:0, leadEv:{}, sens:0, visit:false, booking:null,
-  find:{family:'4',home:'sg',budget:'4.3',pri:'view',pri2:'move'},
-  mhome:'sg', mode:'walk', places:new Set(['school','hosp','mart','park']),
-  ptype:'84A', pfl:'hi', pay:'loan', msg:'0', day:null, slot:null,
-  cut:30, tgt:'a', app:'home', reg:{rtype:'84A',rdir:'남측 금강·공산성',rfl:'고층',rbud:'4억 내외'}, wall:[], regNo:null
-};
+const S={dong:102,wing:'SW',floor:18,tod:'day',off:0};
 
+function unitAt(d,w,f){const g=DONGS[d].wings[w]; if(g.alt&&f>=g.alt.f[0]&&f<=g.alt.f[1]) return g.alt.t; return g.t;}
+function range(d,w){const g=DONGS[d].wings[w]; return [g.alt?g.alt.f[0]:g.f[0], g.f[1]];}
+function neighbor(d,dir){const o=DONGS[d]; const nx=o.x+(dir==='E'?1:dir==='W'?-1:0), ny=o.y+(dir==='S'?1:dir==='N'?-1:0);
+  return Object.keys(DONGS).find(k=>DONGS[k].x===nx&&DONGS[k].y===ny);}
+function blocker(d,w){ // 날개 앞(남·북)에 있는 단지 내 동
+  const n=neighbor(d,w[0]); return n||null;}
+function angDiff(a,b){let d=Math.abs(a-b)%360; return d>180?360-d:d;}
+function band(f){return f>=18?'hi':f>=9?'mid':'lo';}
 
-/* ================= UTIL ================= */
-const $ = s=>document.querySelector(s);
-const fmt = v=> (Math.round(v*100)/100).toFixed(2)+'억';
-const won = v=> { const man=Math.round(v*10000); return man>=10000? (Math.floor(man/10000)+'억 '+(man%10000? (man%10000).toLocaleString()+'만':'')).trim() : man.toLocaleString()+'만'; };
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600);}
-function lead(key,pts,label){
-  if(S.leadEv[key]) return; S.leadEv[key]={pts,label,t:new Date()};
-  S.lead=Math.min(100,S.lead+pts); renderLead();
+/* ---------- 뷰 렌더 ---------- */
+let VW=0,VH=0;
+function geom(){const v=$('#view'); VW=v.clientWidth; VH=v.clientHeight;}
+function centerX(){ // 날개 방위 → 파노라마 x
+  let b=WBEAR[S.wing]; let x=PANO.anchorX+((b-PANO.anchorB+540)%360-180)*PANO.ppd;
+  if(S.wing==='NE') x=PANO.anchorX+(b+360-PANO.anchorB)*PANO.ppd;
+  return x;}
+function render(){
+  geom();
+  const fl=S.floor, bd=band(fl), u=unitAt(S.dong,S.wing,fl);
+  const zoom = bd==='hi'?1:bd==='mid'?1.12:1.2;
+  const sc = VH/PANO.h*zoom;                 // 화면 px / 파노라마 px
+  const halfW = VW/2/sc;
+  let cx=centerX()+S.off; cx=Math.max(halfW,Math.min(PANO.w-halfW,cx));
+  const lastCx=cx;
+  const yShift = bd==='hi'?0:bd==='mid'?-VH*0.06:-VH*0.1; // 낮은 층일수록 시선이 덜 내려다봄
+  const p=$('#pano');
+  p.style.backgroundImage=`url(${PANO.src})`;
+  p.style.backgroundSize=`${PANO.w*sc}px ${PANO.h*sc}px`;
+  p.style.backgroundPosition=`${-(cx*sc-VW/2)}px ${yShift - (PANO.h*sc-VH)/2}px`;
+  // bearing shown
+  const bear=((PANO.anchorB+(cx-PANO.anchorX)/PANO.ppd)%360+360)%360;
+  const dirs=['북','북동','동','남동','남','남서','서','북서']; $('#dirName').textContent=dirs[Math.round(bear/45)%8]+'측'; $('#deg').textContent=Math.round(bear)+'°';
+  // labels
+  let lh=''; const vis=[];
+  if(S.tod==='day' && !(bd==='lo' && isSouth())){
+    MARKS.forEach(m=>{ const sx=(m.x-cx)*sc+VW/2; const sy=m.y*PANO.h*sc + yShift - (PANO.h*sc-VH)/2;
+      if(sx>14&&sx<VW-14&&sy>24&&sy<VH){ lh+=`<div class="lbl" style="left:${sx}px;top:${sy}px"><b class="${m.key?'key':''}">${m.t}</b></div>`; vis.push(m.t);} });
+  }
+  $('#labels').innerHTML=lh;
+  // still (해질녘/밤 · 저층)
+  const st=$('#still'); let stillOn=false;
+  if(S.tod!=='day'){ st.style.backgroundImage=`url(${STILL[S.tod].src})`; stillOn=true; }
+  else if(bd==='lo' && isSouth()){ st.style.backgroundImage=`url(${LOW.src})`; stillOn=true; }
+  st.classList.toggle('on',stillOn);
+  // veil
+  const veil=$('#veil'); let vtxt='';
+  if(bd==='lo' && !isSouth() && S.tod==='day') vtxt=`<b>저층 실사 촬영 예정</b>${fl}층 ${WNAME[S.wing]}향은 층별 드론 촬영 후 공개합니다.<br>지금은 상담에서 평면·생활 동선으로 안내합니다.`;
+  veil.classList.toggle('on',!!vtxt); $('#veilTxt').innerHTML=vtxt;
+  // block (단지 내 앞동)
+  const bl=blocker(S.dong,S.wing); const blk=$('#block');
+  if(bl && S.tod==='day' && !vtxt && !(bd==='lo'&&isSouth())){ const r=(fl-1)/25; const h=Math.max(14, 70-62*r);
+    blk.style.height=h+'%'; blk.style.opacity=1; $('#blockTxt').textContent=`${bl}동 (단지 내 앞동) 가림 예상`;
+    const bx=(centerX()-cx)*sc+VW/2; blk.style.left=(bx-VW*0.22)+'px'; blk.style.right=(VW-(bx+VW*0.22))+'px'; }
+  else blk.style.opacity=0;
+  // badge
+  $('#badge').textContent = S.tod!=='day'? STILL[S.tod].name : (bd==='lo'? (isSouth()?'지상 눈높이 실사 · 저층 참고':'저층 · 촬영 예정') : bd==='hi'? '드론 360° 실촬영 · 고층 예상 시야' : '드론 실촬영 · 중층 보정 참고');
+  // info
+  $('#unit').textContent=`${S.dong}동 · ${u} · ${fl}층`;
+  $('#unitSub').textContent=`${WNAME[S.wing]}향 날개 · ${['','저층','중층','고층'][{lo:1,mid:2,hi:3}[bd]]}`;
+  $('#floorLbl').textContent=fl+'층';
+  const vt=viewType(); $('#vt').innerHTML=`${vt.n}<small>${vt.g==='u'?'미확정':'예상'}</small>`; $('#why').textContent=vt.why;
+  document.querySelectorAll('#grades div').forEach(x=>x.classList.toggle('on',x.dataset.g===vt.g));
+  const seeList = S.tod==='day'? [...new Set(vis)] : (S.tod==='dusk'?['금강 노을','서측 산 능선','금강 다리']:['공산성 성곽 조명','금강 다리 야경','신관동 야경']);
+  $('#see').innerHTML = seeList.length? seeList.map(t=>`<span class="tag ${t.includes('공산성')?'g':''}">${t}</span>`).join('') : '<span class="why">좌우로 밀어 다른 방향을 확인해 보세요.</span>';
+  const g=Math.round(angDiff(WBEAR[S.wing],GONGSAN)); $('#gap').textContent = g<=30?`${g}° · 정면에 가까움`: g<=75?`${g}° · 시야 측면`:`${g}° · 반대 방향`;
+  // 시간대 버튼
+  document.querySelectorAll('#tod button').forEach(b=>{ const t=b.dataset.t; b.disabled = (t!=='day' && S.wing!=='SW'); b.classList.toggle('on',t===S.tod); });
 }
-function renderLead(){
-  $('#leadBar').style.width=S.lead+'%'; $('#leadNum').textContent=S.lead; $('#leadNum2').textContent=S.lead;
-  const tier=$('#leadTier');
-  if(S.lead>=60){tier.textContent='즉시 콜백';tier.className='tag ok';}
-  else if(S.lead>=30){tier.textContent='관심 높음';tier.className='tag est';}
-  else {tier.textContent='관심';tier.className='tag';}
-  $('#leadLog').innerHTML = Object.values(S.leadEv).reverse().map(e=>`<div><span>${e.label}</span><b>+${e.pts}</b></div>`).join('') || '<div class="note">아직 기록이 없습니다.</div>';
-  $('#lType').textContent = S.pin? `${S.pin.dong}동 ${S.pin.type} · ${S.pin.floor}층` : (S.ptypeTouched? S.ptype : '-');
-  $('#lVisit').textContent = S.booking? `예약 완료 (${S.booking})` : (S.visit? '방문 의향 있음':'-');
-  $('#lFund').textContent = S.plan? `부족 자금 ${S.plan.lo}~${S.plan.hi}` : '-';
-  $('#lSens').textContent = S.sens+'건';
+function isSouth(){return S.wing==='SW'||S.wing==='SE';}
+function viewType(){
+  const f=S.floor, d=S.dong, w=S.wing, gap=angDiff(WBEAR[w],GONGSAN), bl=blocker(d,w), bd=band(f);
+  if(bd==='lo') return {n:'제한 조망',g:isSouth()?'e':'u',why:`${f}층 저층 — 전면 도로·가로수·주차장이 함께 보이는 높이입니다. 층별 드론 촬영 후 등급을 확정합니다.`};
+  if((d==101||d==102) && isSouth()) return {n:'정면 조망',g:'e',why:`남측 전면 ${d}동 ${WNAME[w]}향 — 앞을 가리는 단지 내 동 없이 금강신관공원·금강·공산성이 한 화면에 들어오는 범위입니다.`};
+  if(gap<=75 && bl) return {n:'부분 조망',g:'e',why:`공산성 방향과 ${gap}° 차이 — ${bl}동 사이로 강이 열리는 각도이나, 층이 낮을수록 앞동 가림이 커집니다.`};
+  if(gap<=75) return {n:'부분 조망',g:'e',why:`공산성 방향과 ${gap}° 차이 — 시야 측면으로 금강·공산성이 걸리는 범위입니다.`};
+  return {n:'생활권 조망',g:'e',why:`${WNAME[w]}향은 금강 반대편 — 신관동 시가지와 산 능선이 펼쳐지는 방향입니다. 터미널·생활권 접근성으로 안내합니다.`};
 }
 
-/* chips */
-function bindChips(root=document){
-  root.querySelectorAll('.chips[data-k]').forEach(g=>{
-    if(g._b) return; g._b=1;
-    g.addEventListener('click',e=>{
-      const c=e.target.closest('.chip'); if(!c||c.classList.contains('full')) return;
-      const k=g.dataset.k;
-      if(g.dataset.multi){ c.classList.toggle('on'); }
-      else { g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); }
-      onChip(k,c.dataset.v,c);
-    });
-  });
+/* ---------- 선택 UI ---------- */
+function buildButtons(){
+  $('#dongs').innerHTML=[101,102,103,104,105,106].map(d=>`<button data-d="${d}" class="${S.dong==d?'on':''}">${d}</button>`).join('');
+  $('#wings').innerHTML=['NW','NE','SW','SE'].map(w=>`<button data-w="${w}" class="${S.wing==w?'on':''}">${WNAME[w]}</button>`).join('');
+  document.querySelectorAll('#dongs button').forEach(b=>b.onclick=()=>{S.dong=+b.dataset.d; afterSel();});
+  document.querySelectorAll('#wings button').forEach(b=>b.onclick=()=>{S.wing=b.dataset.w; afterSel();});
 }
-function onChip(k,v,c){
-  if(['family','home','budget','pri','pri2'].includes(k)){ S.find[k]=v; }
-  else if(k==='season'||k==='time'){ S[k]=v; renderPano(); }
-  else if(k==='mhome'||k==='mode'){ S[k]=v; renderMap(); }
-  else if(k==='place'){ S.places.has(v)?S.places.delete(v):S.places.add(v); renderMap(); }
-  else if(k==='ptype'){ S.ptype=v; S.ptypeTouched=1; autoPrice(); }
-  else if(k==='pfl'){ S.pfl=v; autoPrice(); }
-  else if(k==='pay'){ S.pay=v; renderPlan(); }
-  else if(k==='msg'){ S.msg=v; renderMatrix(); }
-  else if(k==='day'){ S.day=v; renderSlots(); }
-  else if(k==='cut'){ S.cut=+v; filmGo(0,true); }
-  else if(k==='tgt'){ S.tgt=v; renderVariants(); }
-  else if(['rtype','rdir','rfl','rbud'].includes(k)){ S.reg[k]=v; }
-  else if(k==='rneed'){ }
-}
+function afterSel(){ const [lo,hi]=range(S.dong,S.wing); S.floor=Math.min(hi,Math.max(lo,S.floor)); S.off=0;
+  if(S.wing!=='SW') S.tod='day';
+  const fl=$('#floor'); fl.min=lo; fl.max=hi; fl.value=S.floor; buildButtons(); renderSite(); render(); }
+$('#floor').addEventListener('input',e=>{S.floor=+e.target.value; render(); renderSite();});
+document.querySelectorAll('#tod button').forEach(b=>b.onclick=()=>{ if(b.disabled) return; S.tod=b.dataset.t; render(); });
 
-/* ================= ROUTING ================= */
-const VIEWS=['home','film','about','units','life','find','see','map','plan','talk','pre','card','ops'];
-function go(v){ location.hash=v; }
-function route(){
-  let v=(location.hash||'#home').slice(1); if(!VIEWS.includes(v)) v='home';
-  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
-  const tab=document.querySelector(`#tabs a[data-v="${v}"]`); if(tab) tab.scrollIntoView({block:'nearest',inline:'center'});
-  window.scrollTo({top:0});
-  if(v==='about'){renderAbout();}
-  if(v==='units'){renderUnit();lead('units',5,'평면 정보 확인');}
-  if(v==='see'){renderSite();renderPano();lead('see',10,'조망 시뮬레이터 이용');}
-  if(v==='map'){renderMap();lead('map',8,'생활권 지도 이용');}
-  if(v==='plan'){renderPlan();}
-  if(v==='card'){renderCard();}
-  if(v==='ops'){renderFunnel();renderMatrix();}
-  if(v==='film'){filmGo(0,true);lead('film',5,'브랜드 필름 시청');} else filmStop();
-  if(v==='life'){appTab(S.app||'home');lead('life',6,'AI 라이프 확인');}
-  if(v==='pre'){renderWall();}
-}
-window.addEventListener('hashchange',route);
-
-/* ================= VIEW SCORE ================= */
-function wingDirs(w){ return [w[0], w[1]]; } // e.g. 'SW' -> ['S','W']
-function viewScore(dong,wing,floor){
-  const maxF = 26, r=(floor-1)/(maxF-1);
-  const dirs=wingDirs(wing);
-  let s=0; dirs.forEach(d=>{ const o=OBST[dong][d]; s += (1-o*(1-0.3*r)) * DIRW[d]; });
-  s = s/2 * (0.55+0.45*r);
-  return Math.round(Math.max(5,Math.min(98,s*100)));
-}
-function unitAt(dong,wing,floor){
-  const w=DONGS[dong].wings[wing];
-  if(w.alt && floor>=w.alt.f[0] && floor<=w.alt.f[1]) return {t:w.alt.t,f:w.alt.f};
-  if(dong==102 && (wing==='NE'||wing==='SE') && floor===24) return {t:(wing==='NE'?'게스트하우스':'전망대·전시실'),f:[24,24],special:1};
-  return {t:w.t,f:w.f};
-}
-function wingRange(dong,wing){ const w=DONGS[dong].wings[wing]; const lo=w.alt?w.alt.f[0]:w.f[0]; return [lo, w.f[1]]; }
-
-/* ================= SITE PLAN SVG ================= */
-const WCOL={'84A':'#e2a72e','84B':'#ef8a3c','102A':'#e9d76b','122OA':'#7fb8de'};
-function xWing(cx,cy,dir,len,wd){
-  const dx = dir.includes('E')?1:-1, dy = dir.includes('S')?1:-1;
-  // rotated rect along diagonal
-  const ux=dx/Math.SQRT2, uy=dy/Math.SQRT2, px=-uy, py=ux;
-  const a=[cx+ux*8+px*wd/2, cy+uy*8+py*wd/2], b=[cx+ux*(8+len)+px*wd/2, cy+uy*(8+len)+py*wd/2],
-        c=[cx+ux*(8+len)-px*wd/2, cy+uy*(8+len)-py*wd/2], d=[cx+ux*8-px*wd/2, cy+uy*8-py*wd/2];
-  return [a,b,c,d].map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
-}
+const WCOL={'84A':'#e2a72e','84B':'#ef8a3c','102A':'#e9d76b','오피스텔':'#7fb8de'};
+function xWing(cx,cy,dir,len,wd){const dx=dir.includes('E')?1:-1, dy=dir.includes('S')?1:-1; const ux=dx/Math.SQRT2, uy=dy/Math.SQRT2, px=-uy, py=ux;
+  const a=[cx+ux*8+px*wd/2,cy+uy*8+py*wd/2],b=[cx+ux*(8+len)+px*wd/2,cy+uy*(8+len)+py*wd/2],c=[cx+ux*(8+len)-px*wd/2,cy+uy*(8+len)-py*wd/2],d=[cx+ux*8-px*wd/2,cy+uy*8-py*wd/2];
+  return [a,b,c,d].map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');}
 function renderSite(){
-  const svg=$('#siteSvg'); let h='';
-  h+=`<rect x="0" y="0" width="300" height="22" fill="#cfd3cc"/><text x="150" y="15" font-size="10" text-anchor="middle" fill="#45525c">공주종합버스터미널 (북측)</text>`;
-  h+=`<rect x="10" y="28" width="280" height="282" rx="8" fill="#dfe8d3" stroke="#c6d1b9"/>`;
-  h+=`<rect x="138" y="40" width="24" height="250" fill="#ece6da"/><text x="150" y="168" font-size="8" fill="#8a8f84" text-anchor="middle" transform="rotate(-90 150 168)">커뮤니티광장</text>`;
-  h+=`<rect x="0" y="312" width="300" height="18" fill="#c9ccc6"/><text x="150" y="324" font-size="9.5" text-anchor="middle" fill="#45525c">남측 도로 · 금강 방면 ↓</text>`;
-  h+=`<text x="295" y="170" font-size="9" fill="#45525c" text-anchor="end" transform="rotate(90 292 170)">동측 24m 대로</text>`;
-  Object.entries(DONGS).forEach(([dn,d])=>{
-    const cx=78+d.x*144, cy=78+d.y*92;
-    ['NW','NE','SW','SE'].forEach(w=>{
-      const wg=d.wings[w]; const col=WCOL[wg.alt?(S.sel.dong==dn&&S.sel.wing===w&&unitAt(dn,w,S.sel.floor).t==='122OA'?'122OA':wg.t):wg.t];
-      const on = S.sel.dong==dn && S.sel.wing===w;
-      h+=`<polygon class="wing" data-d="${dn}" data-w="${w}" points="${xWing(cx,cy,w,30,17)}" fill="${col}" stroke="${on?'#13202b':'#fff'}" stroke-width="${on?2.4:1}"/>`;
-      if(wg.alt){ h+=`<polygon class="wing" data-d="${dn}" data-w="${w}" points="${xWing(cx,cy,w,13,17)}" fill="${WCOL['122OA']}" opacity=".9" stroke="#fff"/>`; }
-    });
-    h+=`<rect x="${cx-9}" y="${cy-9}" width="18" height="18" fill="#fff" stroke="#c9c2b4"/>`;
-    h+=`<text x="${cx}" y="${cy+3.5}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#13202b">${dn}</text>`;
-  });
-  svg.innerHTML=h;
-  svg.querySelectorAll('.wing').forEach(p=>p.addEventListener('click',()=>{
-    const dn=+p.dataset.d, w=p.dataset.w; const [lo,hi]=wingRange(dn,w);
-    S.sel.dong=dn; S.sel.wing=w; S.sel.floor=Math.min(hi,Math.max(lo,S.sel.floor));
-    syncFloor(); renderSite(); renderPano();
-  }));
-}
-function syncFloor(){
-  const [lo,hi]=wingRange(S.sel.dong,S.sel.wing); const fl=$('#floor');
-  fl.min=lo; fl.max=hi; fl.value=S.sel.floor;
-}
-$('#floor').addEventListener('input',e=>{S.sel.floor=+e.target.value; renderPano(); renderSite();});
-
-/* ================= PANORAMA ================= */
-function rnd(seed){ let s=seed; return ()=>{ s=(s*9301+49297)%233280; return s/233280; }; }
-const SKY={am:['#f6d3ad','#c9dcea'],pm:['#86bde3','#e0f0f8'],ev:['#f19a55','#6c5a91'],nt:['#0d1a2b','#2c3d5e']};
-const HILL={sp:['#8fbf86','#6f9f73'],su:['#4f8a55','#3d6f47'],au:['#c58242','#9b6a3f'],wi:['#b4bfc4','#96a3a9']};
-function renderPano(){
-  const {dong,wing,floor}=S.sel; const u=unitAt(dong,wing,floor);
-  const r=(floor-1)/25, dirs=wingDirs(wing), night=S.time==='nt', dusk=S.time==='ev';
-  const [s1,s2]=SKY[S.time], [h1,h2]=HILL[S.season];
-  const hz = 205 + r*40; // 높을수록 시야가 내려다보임
-  let g=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s2}"/><stop offset="1" stop-color="${s1}"/></linearGradient>
-  <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#23344d':'#7fb3c4'}"/><stop offset="1" stop-color="${night?'#142235':'#4f8fa3'}"/></linearGradient></defs>`;
-  g+=`<rect width="1000" height="400" fill="url(#sky)"/>`;
-  if(S.time==='pm'||S.time==='am') g+=`<circle cx="${S.time==='am'?820:620}" cy="${S.time==='am'?120:70}" r="22" fill="#fff7d6" opacity=".9"/>`;
-  if(dusk) g+=`<circle cx="160" cy="${hz-40}" r="30" fill="#ffd28a" opacity=".85"/>`;
-  if(night){ const R=rnd(7); for(let i=0;i<60;i++) g+=`<circle cx="${R()*1000}" cy="${R()*hz*.7}" r="${R()*1.4+.3}" fill="#fff" opacity="${.4+R()*.5}"/>`; g+=`<circle cx="800" cy="70" r="16" fill="#f3efd8"/>`; }
-  // 두 방향을 좌/우 반씩
-  dirs.forEach((d,i)=>{
-    const x0=i*500, R=rnd(dong*13+i*7+d.charCodeAt(0));
-    const o=OBST[dong][d];
-    // 원경 능선
-    let p=`M${x0},${hz} `; for(let x=0;x<=500;x+=25){ const y=hz-40-R()*40-(d==='S'?Math.sin(x/90)*28+18:0); p+=`L${x0+x},${y.toFixed(0)} `;} p+=`L${x0+500},${hz} Z`;
-    g+=`<path d="${p}" fill="${h2}" opacity="${night?.45:.75}"/>`;
-    // 공산성 성곽 (남측)
-    if(d==='S'){ g+=`<path d="M${x0+120},${hz-58} q60,-28 120,-6 q50,-18 110,2" stroke="${night?'#e8d9a8':'#8a7a5c'}" stroke-width="3" fill="none" stroke-dasharray="6 3"/>`;
-      g+=`<rect x="${x0+226}" y="${hz-76}" width="16" height="10" fill="${night?'#e8d9a8':'#7a5f3e'}"/><polygon points="${x0+222},${hz-76} ${x0+234},${hz-84} ${x0+246},${hz-76}" fill="${night?'#c9b47a':'#4f3c28'}"/>`; }
-    // 근경 언덕
-    let q=`M${x0},${hz} `; for(let x=0;x<=500;x+=40){ q+=`L${x0+x},${(hz-12-R()*14).toFixed(0)} `;} q+=`L${x0+500},${hz} Z`;
-    g+=`<path d="${q}" fill="${h1}" opacity="${night?.5:1}"/>`;
-    // 강
-    if(d==='S'||d==='W'){ g+=`<path d="M${x0},${hz+4} C${x0+150},${hz-6} ${x0+330},${hz+16} ${x0+500},${hz+2} L${x0+500},${hz+26+r*20} C${x0+330},${hz+36+r*20} ${x0+150},${hz+18+r*20} ${x0},${hz+30+r*20} Z" fill="url(#riv)"/>`;
-      if(dusk) g+=`<path d="M${x0+120},${hz+12} h120" stroke="#ffcf8a" stroke-width="3" opacity=".6"/>`; }
-    // 시가지
-    const base = (d==='S'||d==='W')? hz+30+r*20 : hz+2;
-    for(let k=0;k<22;k++){ const bw=14+R()*26, bh=(d==='N'&&k%7===3)?18:8+R()*(d==='E'?46:30), bx=x0+R()*480;
-      g+=`<rect x="${bx.toFixed(0)}" y="${(base+40-bh-R()*30+ (1-r)*0).toFixed(0)}" width="${bw.toFixed(0)}" height="${(bh+80).toFixed(0)}" fill="${night?'#22314a':(['#dcd6cb','#c9c3b7','#e6e1d8','#b9b4aa'][k%4])}"/>`;
-      if(night) for(let wn=0;wn<3;wn++) g+=`<rect x="${(bx+3+wn*5).toFixed(0)}" y="${(base+30-bh*0.5).toFixed(0)}" width="2" height="2" fill="#ffd98a" opacity="${R()>.4?.9:.2}"/>`;
-    }
-    if(d==='N'){ g+=`<rect x="${x0+150}" y="${base+18}" width="210" height="30" fill="${night?'#2a3a55':'#c2c9cf'}"/><text x="${x0+255}" y="${base+38}" font-size="13" fill="${night?'#cfd8e6':'#40505c'}" text-anchor="middle">버스터미널</text>`; }
-    if(d==='E'){ g+=`<rect x="${x0}" y="${base+60}" width="500" height="18" fill="${night?'#1a2536':'#8e9399'}"/>`; }
-    // 근경 지면
-    g+=`<rect x="${x0}" y="${base+64}" width="500" height="${400-base}" fill="${night?'#16202d':'#a9b49b'}"/>`;
-    // 인접 동 가림
-    if(o>=.45){ const bw=150+o*170, bx = i===0? x0+500-bw-20 : x0+20, top = 30 + r*170;
-      g+=`<rect x="${bx}" y="${top}" width="${bw}" height="${400-top}" fill="${night?'#1d2a3c':'#e9e5dd'}" stroke="${night?'#0f1824':'#cfc8bb'}"/>`;
-      for(let yy=top+14; yy<400; yy+=22) for(let xx=bx+12; xx<bx+bw-14; xx+=26) g+=`<rect x="${xx}" y="${yy}" width="14" height="10" fill="${night?(Math.random()>.5?'#ffd98a':'#2e3e55'):'#a9bac4'}" opacity=".85"/>`;
-      g+=`<text x="${bx+bw/2}" y="${Math.max(top+28,60)}" font-size="13" text-anchor="middle" fill="${night?'#9fb0c4':'#7a7366'}">단지 내 인접 동</text>`;
-    } else if(o>=.3){ // 광장·조경
-      for(let t=0;t<9;t++){ const tx=x0+40+t*52; g+=`<circle cx="${tx}" cy="${360-r*30}" r="${26-r*10}" fill="${night?'#1b2a22':h2}"/>`; }
-    }
-    // 방향 라벨
-    g+=`<text x="${x0+250}" y="390" font-size="13" font-weight="600" text-anchor="middle" fill="${night?'#e9e3d6':'#13202b'}">${DIRNAME[d]}측 ${i===0?'←':'→'}</text>`;
-  });
-  g+=`<line x1="500" y1="0" x2="500" y2="400" stroke="#13202b" stroke-width="10"/><line x1="0" y1="0" x2="1000" y2="0" stroke="#13202b" stroke-width="12"/><line x1="0" y1="400" x2="1000" y2="400" stroke="#13202b" stroke-width="12"/>`;
-  $('#pano').innerHTML=g;
-
-  // 정보
-  const sc=viewScore(dong,wing,floor);
-  const typeLbl = u.special? u.t : (TYPE[u.t]?TYPE[u.t].name:u.t);
-  $('#seeUnit').textContent=`${dong}동 · ${typeLbl} · ${floor}층`;
-  $('#seeUnitSub').textContent=`${DIRNAME[dirs[0]]}${DIRNAME[dirs[1]]}향 날개 · ${DONGS[dong].note}`;
-  $('#floorLbl').textContent=floor+'층';
-  $('#panoDir').textContent=`${DIRNAME[dirs[0]]}${DIRNAME[dirs[1]]}향 · ${{sp:'봄',su:'여름',au:'가을',wi:'겨울'}[S.season]} ${{am:'아침',pm:'낮',ev:'해질녘',nt:'밤'}[S.time]}`;
-  $('#viewScore').innerHTML=sc+'<small> / 100</small>'; $('#viewMeter').style.width=sc+'%';
-  const blocked=dirs.filter(d=>OBST[dong][d]>=.45), open=dirs.filter(d=>OBST[dong][d]<.3);
-  $('#viewWhy').textContent = `${open.length?open.map(d=>DIRNAME[d]+'측').join('·')+'은 트인 편, ':''}${blocked.length?blocked.map(d=>DIRNAME[d]+'측').join('·')+'은 단지 내 인접 동이 일부 가림. ':''}층이 높을수록 원경이 넓어집니다.`;
-  let see=''; dirs.forEach(d=>{ const o=OBST[dong][d]; const list=SEEMAP[d].filter((x,i)=> i===0 || (r>.25 && o<.45) || (r>.65));
-    see+=`<div style="margin-bottom:6px"><b>${DIRNAME[d]}측</b> ${list.map(x=>`<span class="tag est">${x}</span>`).join('')}${o>=.45?'<span class="tag">인접 동</span>':''}</div>`; });
-  $('#viewSee').innerHTML=see;
-  $('#viewAlt').textContent = sc<55 ? '조망 열위 세대: 평면·생활 동선·커뮤니티(24층 전망대 계획)·가격 근거로 상담합니다.' : '예상 시야 등급 — 상담·개인 리포트에서만 사용하며 광고 문구에는 쓰지 않습니다.';
-  const gEl=document.querySelectorAll('#grades div'); gEl.forEach(x=>x.classList.toggle('on', x.dataset.g===(sc<30?'u':'e')));
-  if(typeof renderSee3==='function' && $('#vtype')) renderSee3();
-}
-function pinUnit(){
-  const {dong,wing,floor}=S.sel; const u=unitAt(dong,wing,floor);
-  if(u.special){toast('24층은 커뮤니티 공간(계획)입니다. 다른 층을 선택해 주세요.');return;}
-  S.pin={dong,wing,floor,type:u.t,score:viewScore(dong,wing,floor)};
-  if(TYPE[u.t] && u.t!=='122OA'){ S.ptype=u.t; S.pfl= floor<=8?'lo':floor<=17?'mid':'hi'; setChip('ptype',S.ptype); setChip('pfl',S.pfl); autoPrice(); }
-  lead('pin',15,`세대 저장 · ${dong}동 ${u.t} ${floor}층`); toast(`${dong}동 ${u.t} ${floor}층을 내 집 카드에 담았습니다.`);
-}
-function setChip(k,v){ const g=document.querySelector(`.chips[data-k="${k}"]`); if(!g) return; g.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===v)); }
-
-/* ================= RECOMMEND ================= */
-function recommend(){
-  const f=S.find, budget=+f.budget; const cands=[];
-  Object.entries(DONGS).forEach(([dn,d])=>{
-    ['NW','NE','SW','SE'].forEach(w=>{
-      ['lo','mid','hi'].forEach(b=>{
-        const fl=FLB[b].f; const wg=d.wings[w];
-        let floor = Math.min(wg.f[1], Math.max(wg.f[0], fl)); if(wg.alt && b!=='hi') return; // 오피스텔 구간 제외
-        if(dn==102 && floor===24) floor=23;
-        const t=wg.t; const price=TYPE[t].price*(1+FLB[b].adj);
-        const vs=viewScore(+dn,w,floor);
-        const near = (dn==105||dn==106)?1:(dn==103||dn==104)?.85:.75; // 터미널·상권 접근(가정)
-        const fam=+f.family;
-        let sz = t==='102A'? (fam>=5?1:fam>=4?.7:.3) : (fam>=5?.4:.8);
-        const pr = Math.max(0,1-Math.max(0,price-budget)/0.8);
-        const pv = 1-(price-3.9)/1.5;
-        const W={view:vs/100,move:near,size:sz,price:pv};
-        let s = W[f.pri]*0.55 + W[f.pri2]*0.2 + pr*0.25;
-        if(fam<=2 && t==='102A') s-=.15;
-        if(f.home==='sj' && (dn==105||dn==106)) s+=.06; // 터미널·BRT
-        cands.push({dn:+dn,w,b,floor,t,price,vs,s,near});
-      });
-    });
-  });
-  cands.sort((a,b)=>b.s-a.s);
-  const pick=[]; const used=new Set();
-  for(const c of cands){ if(used.has(c.dn)) continue; pick.push(c); used.add(c.dn); if(pick.length===3) break; }
-  const el=$('#recList'); el.classList.remove('hide'); $('#recEmpty').classList.add('hide');
-  el.innerHTML = pick.map((c,i)=>{
-    const dirs=wingDirs(c.w); const T=TYPE[c.t];
-    const why=[];
-    if(f.pri==='view'||f.pri2==='view') why.push(`조망 지수 ${c.vs} (예상)`);
-    if(f.pri==='move'||f.pri2==='move') why.push(DONGS[c.dn].near);
-    if(f.pri==='size'||f.pri2==='size') why.push(T.py);
-    if(f.pri==='price'||f.pri2==='price') why.push(`가정 분양가 ${fmt(c.price)}`);
-    return `<div class="card rec"><span class="rank">0${i+1}</span>
-      <div class="eyebrow">추천 세대 ${i+1}</div><h3>${c.dn}동 ${T.name} · ${FLB[c.b].n} (${c.floor}층 예시)</h3>
-      <dl class="kv"><dt>평면</dt><dd>${T.py} · ${T.desc}</dd>
-      <dt>향</dt><dd>${DIRNAME[dirs[0]]}${DIRNAME[dirs[1]]}향 날개 · ${DONGS[c.dn].note}</dd>
-      <dt>조망 등급</dt><dd><span class="tag est">예상</span> 지수 ${c.vs}/100</dd>
-      <dt>자금 범위</dt><dd>가정 분양가 ${fmt(c.price)} <span class="tag virt">가상</span> ${c.price>+f.budget+0.05?'· 예산 초과분 플래너 확인':'· 예산 범위 내'}</dd>
-      <dt>추천 근거</dt><dd>${why.join(' · ')}</dd></dl>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn sm" onclick="openSee(${c.dn},'${c.w}',${c.floor})">조망 보기</button>
-        <button class="btn sm ghost" onclick="openPlan('${c.t}','${c.b}',${c.price.toFixed(2)})">자금 진단</button>
-        <button class="btn sm gold" onclick="pickRec(${c.dn},'${c.w}',${c.floor},'${c.t}')">이 세대로 예약</button>
-      </div></div>`;
-  }).join('');
-  renderPins(pick); setSteps(2); lead('find',10,'3분 내 집 찾기 완료');
-}
-const PINPOS={105:[26,23],106:[73,22],104:[26,49],103:[73,50],101:[26,81],102:[73,81]};
-function renderPins(recs){ const m=$('#pinmap'); m.querySelectorAll('.pin').forEach(x=>x.remove());
-  const R={}; (recs||[]).forEach((c,i)=>R[c.dn]=i+1);
-  Object.entries(PINPOS).forEach(([dn,[x,y]])=>{ const d=document.createElement('span'); d.className='pin'+(R[dn]?' rec':(recs&&recs.length?' dim':''));
-    d.style.left=x+'%'; d.style.top=y+'%'; d.textContent=R[dn]?`${R[dn]} · ${dn}동`:dn+'동';
-    d.onclick=()=>{ const c=(recs||[]).find(z=>z.dn==dn); if(c){ openSee(c.dn,c.w,c.floor); } else { const w=Object.keys(DONGS[dn].wings)[2]; openSee(+dn,w,15); } };
-    m.appendChild(d); });
-  $('#pinNote').textContent = recs&&recs.length ? '금색 번호 = 추천 동 · 핀을 누르면 조망 시뮬레이터' : '조건을 고르고 ‘AI 추천 받기’를 눌러 주세요';
-}
-function setSteps(n){ document.querySelectorAll('#steps div').forEach((d,i)=>{ d.className= i+1<n?'done': i+1===n?'on':''; }); }
-function openSee(dn,w,fl){ S.sel={dong:dn,wing:w,floor:fl}; syncFloor(); setSteps(3); go('see'); }
-function openPlan(t,b,p){ S.ptype=t; S.pfl=b; S.ptypeTouched=1; setChip('ptype',t); setChip('pfl',b); $('#pPrice').value=p; setSteps(3); go('plan'); }
-function pickRec(dn,w,fl,t){ S.sel={dong:dn,wing:w,floor:fl}; syncFloor(); S.pin={dong:dn,wing:w,floor:fl,type:t,score:viewScore(dn,w,fl)};
-  if(TYPE[t]){S.ptype=t; setChip('ptype',t); S.pfl=fl<=8?'lo':fl<=17?'mid':'hi'; setChip('pfl',S.pfl); autoPrice();}
-  lead('pin',15,`세대 저장 · ${dn}동 ${t} ${fl}층`); S.visit=true; lead('visitIntent',15,'방문 예약 의향'); setSteps(4); go('card'); }
-
-/* ================= MAP ================= */
-const SITE={x:430,y:215};
-const HOMES={sg:{x:575,y:120,n:'신관동 구축'},ws:{x:640,y:110,n:'월송동'},old:{x:300,y:440,n:'원도심'}};
-const PLACES={
-  term:{n:'공주종합버스터미널',x:430,y:172,real:1,left:1},
-  park:{n:'금강신관공원',x:360,y:300,real:1},
-  gong:{n:'공산성',x:330,y:400,real:1},
-  shop:{n:'신관동 생활 상권',x:520,y:240},
-  school:{n:'초등학교 (예시)',x:470,y:140},
-  mid:{n:'중학교 (예시)',x:650,y:200},
-  acad:{n:'학원가 (예시)',x:540,y:270},
-  hosp:{n:'종합병원 (예시)',x:620,y:250},
-  mart:{n:'대형마트 (예시)',x:470,y:320},
-  mkt:{n:'전통시장 (예시)',x:250,y:430}
-};
-function buildPlaceChips(){ $('#placeChips').innerHTML=Object.entries(PLACES).map(([k,p])=>`<span class="chip ${S.places.has(k)?'on':''}" data-v="${k}">${p.n}</span>`).join(''); $('#placeChips').dataset.k='place'; $('#placeChips').dataset.multi=1; }
-function mins(a,b){ const d=Math.hypot(a.x-b.x,a.y-b.y)*1.35; /*px→m 가정 ×3.2*/ const m=d*3.2; return S.mode==='walk'? Math.max(2,Math.round(m/70)) : Math.max(2,Math.round(m/350)+2); }
-function renderMap(){
-  const H=HOMES[S.mhome]; const brt=$('#brt').checked;
-  let g=`<rect width="800" height="520" fill="#eef0ea"/>`;
-  // 금강
-  g+=`<path d="M0,330 C150,300 260,360 400,345 C540,330 640,380 800,350 L800,395 C640,425 540,375 400,390 C260,405 150,345 0,375 Z" fill="#a9cdd8"/><text x="120" y="352" font-size="14" fill="#3f7280" font-weight="600">금강</text>`;
-  // 도로
-  g+=`<path d="M0,200 L800,190" stroke="#fff" stroke-width="10"/><path d="M480,0 L470,330" stroke="#fff" stroke-width="12"/><path d="M380,520 L420,330" stroke="#fff" stroke-width="9"/>`;
-  g+=`<text x="490" y="20" font-size="11" fill="#8a8f84">24m 대로</text>`;
-  // 생활권 영역
-  g+=`<ellipse cx="520" cy="200" rx="220" ry="120" fill="#dfe6f0" opacity=".55"/><text x="560" y="72" font-size="12" fill="#5b6f8a" text-anchor="middle">신관·월송 생활권 (공주 인구 36.2%)</text>`;
-  g+=`<ellipse cx="300" cy="455" rx="160" ry="60" fill="#efe3d0" opacity=".7"/><text x="300" y="500" font-size="12" fill="#8a6f4a" text-anchor="middle">원도심 (금강 남측)</text>`;
-  if(brt){ g+=`<path d="M430,170 C520,120 640,80 790,30" stroke="#b8914a" stroke-width="4" stroke-dasharray="10 6" fill="none"/><text x="640" y="40" font-size="12" fill="#8a6a2c" font-weight="600">공주~세종 BRT (추진 중 · 운행 시기 미정)</text><text x="760" y="20" font-size="11" fill="#8a6a2c">세종 →</text>`; }
-  // 선
-  S.places.forEach(k=>{ const p=PLACES[k];
-    g+=`<line x1="${H.x}" y1="${H.y}" x2="${p.x}" y2="${p.y}" stroke="#a4462f" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>`;
-    g+=`<line x1="${SITE.x}" y1="${SITE.y}" x2="${p.x}" y2="${p.y}" stroke="#1f5c63" stroke-width="2.4" opacity=".85"/>`; });
-  Object.entries(PLACES).forEach(([k,p])=>{ const on=S.places.has(k);
-    g+=`<circle cx="${p.x}" cy="${p.y}" r="${on?7:5}" fill="${on?'#1f5c63':'#9aa3a8'}" stroke="#fff" stroke-width="2"/><text x="${p.left?p.x-10:p.x+10}" y="${p.y+4}" text-anchor="${p.left?'end':'start'}" font-size="12" fill="${on?'#13202b':'#7b858c'}" font-weight="${on?600:400}">${p.n}</text>`; });
-  g+=`<circle cx="${H.x}" cy="${H.y}" r="9" fill="#a4462f" stroke="#fff" stroke-width="2"/><text x="${H.x+12}" y="${H.y-8}" font-size="12" fill="#a4462f" font-weight="700">지금 집 · ${H.n}</text>`;
-  g+=`<rect x="${SITE.x-18}" y="${SITE.y-14}" width="36" height="28" rx="6" fill="#13202b"/><text x="${SITE.x}" y="${SITE.y+5}" font-size="11" fill="#e9d6ad" text-anchor="middle" font-weight="700">새집</text>`;
-  g+=`<text x="790" y="512" font-size="11" fill="#8a8f84" text-anchor="end">개략도 · 축척 아님 · 위치는 시연용 가정</text><text x="20" y="28" font-size="12" fill="#45525c" font-weight="700">N ↑</text>`;
-  $('#mapSvg').innerHTML=g;
-  let rows='', sumA=0, sumB=0;
-  S.places.forEach(k=>{ const p=PLACES[k]; const a=mins(H,p), b=mins(SITE,p); sumA+=a; sumB+=b; const d=b-a;
-    rows+=`<div class="place-row"><span>${p.n}</span><span>${a}분</span><span><b>${b}분</b></span><span class="${d<=0?'up':'dn'}">${d>0?'+':''}${d}분</span></div>`; });
-  $('#mapRows').innerHTML=rows||'<div class="note" style="padding:10px 0">자주 가는 곳을 골라 주세요.</div>';
-  const diff=sumB-sumA;
-  $('#mapSum').innerHTML = S.places.size? `선택한 ${S.places.size}곳 합계 · 지금 집 <b>${sumA}분</b> → 새집 <b>${sumB}분</b> <span class="${diff<=0?'up':'dn'}">(${diff>0?'+':''}${diff}분)</span> — ${Math.abs(diff)<=S.places.size*3?'<b>생활은 그대로</b>, 새집만 바뀝니다.':(diff<0?'<b>생활 동선이 더 짧아집니다.</b>':'일부 동선이 길어집니다 — 상담 시 대안 경로 안내.')}` : '';
-  S.map={n:S.places.size,a:sumA,b:sumB,home:H.n};
-}
-$('#brt').addEventListener('change',()=>{renderMap(); if($('#brt').checked) lead('brt',3,'BRT 시나리오 확인');});
-function shortForm(){ lead('short',5,'생활 동선 숏폼 요청'); toast('목업: 30초 숏폼은 실제 서비스에서 지도·동선 기반으로 자동 생성됩니다.'); }
-function pinMap(){ renderMap(); lead('mapPin',5,'생활 동선 카드 저장'); toast('생활 동선 비교를 내 집 카드에 담았습니다.'); }
-
-/* ================= PLANNER ================= */
-function autoPrice(){ const T=TYPE[S.ptype]; if(!T||!T.price) return; $('#pPrice').value=(T.price*(1+FLB[S.pfl].adj)).toFixed(2); renderPlan(); }
-$('#pHome').addEventListener('change',e=>{ const v=+e.target.value; $('#pSale').value=v; $('#pLoan').value= v? Math.min(+$('#pLoan').value, v*0.6).toFixed(2):0; renderPlan(); });
-['pSale','pLoan','pPrice'].forEach(id=>$('#'+id).addEventListener('input',renderPlan));
-function renderPlan(){
-  const sale=+$('#pSale').value, loan=+$('#pLoan').value, price=+$('#pPrice').value||0;
-  $('#pSaleLbl').textContent= sale? fmt(sale)+' (범위 ±6%)':'매도 없음'; $('#pLoanLbl').textContent=fmt(loan);
-  const saleLo=sale*0.94, saleHi=sale*1.06, fee=sale*0.004*1.1;
-  const netLo=Math.max(0,saleLo-loan-fee), netHi=Math.max(0,saleHi-loan-fee);
-  const big = S.ptype==='102A'; const taxRate = price<=6 ? (big?0.013:0.011) : 0.033;
-  const tax=price*taxRate, move=0.05, opt=0.15; const total=price+tax+move+opt;
-  const midLoan = S.pay==='loan'? price*0.6:0;
-  const gapHi=Math.max(0,total-netLo), gapLo=Math.max(0,total-netHi);
-  // 대출 활용 시 계약~잔금 전 실부담
-  $('#gapRange').innerHTML = `${won(gapLo)}~${won(gapHi)}<small> 원</small>`;
-  $('#gapNote').textContent = S.pay==='loan' ? `중도금 대출(${won(midLoan)}) 가정 시 입주 전 현금 부담은 계약금 10% + 부대비용 중심. 잔금 시점에 위 금액이 필요합니다.` : '자납 시 계약금·중도금 일정에 맞춰 위 금액을 순차 준비합니다.';
-  $('#netCash').innerHTML = sale? `${won(netLo)}~${won(netHi)}`:'—';
-  // chart
-  const max=Math.max(total,saleHi,1)*1.08, W=560, x0=130; const bx=v=>x0+v/max*W;
-  let c='';
-  const bars=[['기존 집 순현금',netLo,netHi,'#a4462f'],['분양 총액(부대 포함)',total,total,'#1f5c63'],['부족 자금',gapLo,gapHi,'#b8914a']];
-  bars.forEach((b,i)=>{ const y=14+i*50;
-    c+=`<text x="0" y="${y+20}" font-size="13" fill="#2b3a47">${b[0]}</text>`;
-    c+=`<rect x="${x0}" y="${y+4}" width="${Math.max(2,bx(b[1])-x0)}" height="24" rx="4" fill="${b[3]}"/>`;
-    if(b[2]>b[1]) c+=`<rect x="${bx(b[1])}" y="${y+4}" width="${bx(b[2])-bx(b[1])}" height="24" rx="4" fill="${b[3]}" opacity=".35"/>`;
-    c+=`<text x="${bx(b[2])+6}" y="${y+21}" font-size="12.5" fill="#13202b" font-weight="600">${b[1]===b[2]?fmt(b[1]):fmt(b[1])+'~'+fmt(b[2])}</text>`; });
-  $('#planChart').innerHTML=c;
-  $('#planTable').innerHTML=`<tr><th>항목</th><th>금액</th><th>근거</th></tr>
-  <tr><td>가정 분양가 (${S.ptype} · ${FLB[S.pfl].n})</td><td>${fmt(price)}</td><td class="note">경쟁 단지 84형 4.03~4.49억 범위 참고 가정</td></tr>
-  <tr><td>취득세 등</td><td>${won(tax)}</td><td class="note">${(taxRate*100).toFixed(1)}% 단순 가정</td></tr>
-  <tr><td>발코니 확장·옵션</td><td>${won(opt)}</td><td class="note">가정</td></tr>
-  <tr><td>이사·입주 비용</td><td>${won(move)}</td><td class="note">가정</td></tr>
-  <tr class="sum"><td>분양 총액(부대 포함)</td><td>${fmt(total)}</td><td></td></tr>
-  <tr><td>기존 집 매각 비용</td><td>${won(fee)}</td><td class="note">중개보수 0.4%+VAT 가정</td></tr>`;
-  const dep=price*0.1, mid=price*0.6, bal=price*0.3;
-  $('#payTable').innerHTML=`<tr><th>시점</th><th>납부</th><th>${S.pay==='loan'?'고객 현금 부담':'고객 현금 부담(자납)'}</th></tr>
-  <tr><td>계약 시 (계약금 10%)</td><td>${won(dep)}</td><td>${won(dep)}</td></tr>
-  <tr><td>중도금 60% (6회 가정)</td><td>${won(mid)}</td><td>${S.pay==='loan'?'대출 실행 (이자후불)':won(mid)}</td></tr>
-  <tr><td>잔금 30% + 부대비용</td><td>${won(bal+tax+opt+move)}</td><td>${S.pay==='loan'?won(bal+tax+opt+move)+' + 중도금 상환/전환':won(bal+tax+opt+move)}</td></tr>`;
-  S.plan={lo:won(gapLo),hi:won(gapHi),price:fmt(price),type:S.ptype,net:sale?`${won(netLo)}~${won(netHi)}`:'—'};
-  renderLead();
-}
-function planDone(){ lead('plan',20,'갈아타기 진단 완료'); S.visit=true; lead('visitIntent',15,'방문 예약 의향'); go('card'); }
-function pinPlan(){ lead('plan',20,'갈아타기 진단 완료'); toast('자금 진단 결과를 내 집 카드에 담았습니다.'); }
-
-/* ================= CHAT ================= */
-const SRC='건축계획서 2026.07.22 (변경후, 계획 수치)';
-const KB=[
-  {k:['면적','전용','공급면적','계약면적'],a:'84A 전용 84.98㎡·공급 109.63㎡(33.16평), 84B 전용 84.98㎡·공급 110.20㎡(33.34평), 102A 전용 102.98㎡·공급 132.19㎡(39.99평), 오피스텔 122OA 전용 122.84㎡·공급 155.51㎡(47.04평)입니다.',s:SRC+' p.8 분양면적표',tp:1,act:'units'},
-  {k:['방 몇','방이','침실','알파룸','드레스룸','펜트리','구조'],a:'84A는 침실 3·욕실 2에 드레스룸·펜트리·현관창고, 84B는 침실 3에 알파룸이 더해진 구성, 102A는 침실 4·욕실 2입니다. 평면은 ‘평면·커뮤니티’ 화면에서 크게 보실 수 있습니다.',s:SRC+' p.41~44',tp:1,act:'units'},
-  {k:['상가','근린','근생'],a:'지상 1층에 근린생활시설(101~114호, 전용 합계 약 626㎡)이 계획되어 있습니다. 업종·분양 조건은 별도 안내 예정입니다.',s:SRC+' p.8·63~64'},
-  {k:['어린이집','돌봄','경로당','놀이터'],a:'어린이집 399㎡, 돌봄센터 181㎡, 경로당 257㎡, 어린이놀이터 4개소(808㎡)가 계획되어 있습니다.',s:SRC+' p.8'},
-  {k:['세대','규모','몇 세대','동수','층','몇층','몇 층'],a:'공동주택 565세대와 오피스텔 33실, 총 598호실 규모입니다. 6개동, 지하 3층~지상 최고 26층의 X자형 4방향 타워로 계획되어 있습니다.',s:SRC},
-  {k:['타입','평형','84a','84b','102a','평면','몇평','몇 평'],a:'84A 414세대(공급 33.16평), 84B 101세대(공급 33.34평), 102A 50세대(공급 39.99평)로 구성됩니다. 84형 비중이 약 91%입니다.\n102A는 101·102동 남측 전면에 25세대씩 배치되어 있습니다.',s:SRC+' p.7·8',tp:1},
-  {k:['주차'],a:'공동주택 주차는 830대로 세대당 약 1.47대입니다. 업무·근생 포함 총 계획 주차는 925대입니다.',s:SRC+' p.8'},
-  {k:['커뮤니티','편의','피트니스','골프','사우나','도서관','돌봄','게스트','전망대','카페'],a:'주민공동시설은 지하 1층 합계 약 2,496.8㎡로 골프연습장·스크린골프·퍼팅존(521㎡), 사우나 남·여(576㎡), 피트니스·G.X룸(359㎡), 키즈룸&맘카페·북카페(386㎡), 다목적실·독서실(444㎡)이 계획되어 있습니다. 작은도서관·어린이집·돌봄센터·게스트하우스도 별도로 있습니다. 102동 24층에는 전망대·전시실이 계획되어 있습니다.',s:SRC+' p.8 · 배치도'},
-  {k:['조경','공원','녹지','산책'],a:'조경 면적 비율은 26.4%이며 ‘Forest Town’ 조경 계획이 적용됩니다. 단지 중앙에는 커뮤니티광장과 어린이놀이터 4곳이 배치되어 있습니다.',s:SRC},
-  {k:['위치','교통','터미널','버스','brt','세종','역'],a:'단지 북측이 공주종합버스터미널과 인접해 있습니다. 공주~세종 광역 BRT(공주 종합터미널~세종 18.5㎞)가 추진 중이며, 운행 시기는 공식 발표 후 안내드리겠습니다.',s:'건축계획서 배치도 · 국토부 BRT 추진 현황'},
-  {k:['조망','공산성','금강','뷰','전망','보여'],a:'공산성은 사업지에서 대략 남서쪽, 금강 너머에 있습니다. 조망은 동·층·향마다 달라 정면·부분·제한 조망으로 나눠 안내드리며, ‘전 세대 조망’처럼 말씀드리지 않습니다. 고르신 세대의 예상 시야와 현장 실사 참고 사진을 시뮬레이터에서 보실 수 있습니다. 예상 시야는 실제 조망과 다를 수 있습니다.',s:'조망 등급 원칙 (검증·예상·미확정)',act:'see'},
-  {k:['오피스텔','122'],a:'오피스텔 122OA 33실은 105동 1~17층에 별도로 계획되어 있으며 아파트 청약 대상이 아닙니다. 용도·세금·대출 조건은 개인별 확인이 필요해 상담사가 안내드립니다.',s:SRC,sens:1},
-  {k:['모델하우스','견본주택','방문','예약','보러'],a:'견본주택 방문 예약을 도와드릴게요. ‘내 집 카드·예약’ 화면에서 날짜와 시간을 고르시면 상담사가 사전 배정됩니다.',s:'',act:'card',visit:1},
-];
-KB.unshift(
-  {k:['ai','인공지능','스마트','안면','홈iot','헬스','비대면'],a:'SM그룹 건설부문은 다른 아너스빌 현장에 AI 헬스케어(비대면 진료·AI 복약지도), 안면인식 출입, AI 주차관제, 단지 생활 앱 등을 적용하고 있습니다. 공주 현장에 들어갈 사양은 확정 후 안내드리며, ‘AI 라이프’ 화면에서 예시를 보실 수 있습니다.',s:'SM 현장 보도자료(2026) · 공주 사양 미확정',act:'life'},
-  {k:['셔틀','학교','초등','통학','방과후'],a:'통학 셔틀과 방과후 서재는 커뮤니티 운영 제안안입니다. 학교 배정은 교육지원청 확인 사항이며, 셔틀 운행 여부·비용은 운영 조건 확정 후 안내드립니다.',s:'현장 브리프 교육 보완 제안',sens:1},
-  {k:['사전 등록','사전등록','관심고객','알림','소식'],a:'모집공고 전 관심고객 사전 등록을 받고 있습니다(시연). 선호 동·향·예산을 남겨 두시면 견본주택 오픈 시 우선 상담으로 연결됩니다.',s:'',act:'pre',visit:1},
-  {k:['아너스빌','브랜드','월송','경남'],a:'경남아너스빌은 2024년 공주 월송지구에서 분양해 해당지역 1순위 6.61대 1을 기록했고, 2026년 11월 입주 예정입니다. 신관 단지 명칭은 확정 전이며 ‘신관 파노라마’는 가칭입니다.',s:'월송 경남아너스빌 모집공고·청약홈 재인용'},
-  {k:['영상','필름','천년'],a:'브랜드 필름 ‘천년의 창’은 웅진에서 신관까지 금강 1,500년을 담은 콘티입니다. ‘천년의 창’ 화면에서 미리 보실 수 있습니다.',s:'',act:'film'}
-);
-const SENS=['분양가','가격','얼마','대출','중도금','이자','세금','취득세','양도','청약 자격','청약자격','가점','전매','계약금','할인','입주 시기','입주시기','언제 입주','분양 일정','발코니','옵션 가격'];
-function addMsg(t,who='bot',src='',cls=''){ const b=$('#chatBody'); const d=document.createElement('div'); d.className=`msg ${who} ${cls}`; d.innerHTML=t.replace(/</g,'&lt;').replace(/\n/g,'<br>')+(src?`<span class="src">근거 · ${src}</span>`:''); b.appendChild(d); b.scrollTop=b.scrollHeight; return d; }
-function flow(n){ document.querySelectorAll('#flow span').forEach((s,i)=>s.classList.toggle('on',i<n)); }
-function answer(q){
-  addMsg(q,'me'); flow(1); const ql=q.toLowerCase();
-  setTimeout(()=>{
-    if(SENS.some(w=>ql.includes(w))){
-      S.sens++; flow(3);
-      const d=addMsg('분양가·대출·세금·계약 조건처럼 공고 전 미확정이거나 개인별 판단이 필요한 내용은 AI가 답하지 않고 상담사가 확인 후 직접 안내드립니다.\n먼저 갈아타기 플래너로 자금 범위를 확인해 두시면 상담이 빨라집니다.','bot','민감 질문 분기 규칙','route');
-      const bt=document.createElement('div'); bt.style.marginTop='8px'; bt.innerHTML='<button class="btn sm gold">상담사 콜백 요청</button> <button class="btn sm ghost">플래너 열기</button>';
-      bt.children[0].onclick=()=>{ lead('callback',20,'상담사 콜백 요청'); flow(5); addMsg('콜백 요청이 접수된 것으로 표시했습니다(목업). 상담사가 고객님의 관심 타입과 자금 진단 결과를 보고 연락드리는 흐름입니다.','bot'); };
-      bt.children[1].onclick=()=>go('plan'); d.appendChild(bt);
-      lead('sens'+S.sens,5,'민감 질문 (상담사 분기)'); flow(4); return;
-    }
-    const hit=KB.find(e=>e.k.some(w=>ql.includes(w)));
-    if(hit){ flow(2); const d=addMsg(hit.a,'bot',hit.s);
-      if(hit.tp){ lead('typeQ',8,'타입 문의'); }
-      if(hit.visit){ S.visit=true; lead('visitIntent',15,'방문 예약 의향'); }
-      if(hit.sens){ S.sens++; }
-      if(hit.act){ const bt=document.createElement('div'); bt.style.marginTop='8px'; bt.innerHTML=`<button class="btn sm">${({see:'조망 시뮬레이터 열기',units:'평면 보기',card:'방문 예약하기',life:'AI 라이프 보기',pre:'사전 등록하기',film:'브랜드 필름 보기'})[hit.act]}</button>`; bt.firstChild.onclick=()=>go(hit.act); d.appendChild(bt); }
-      lead('q_'+hit.k[0],4,'질문: '+hit.k[0]); flow(4); renderLead(); return; }
-    flow(3);
-    const d=addMsg('확인된 자료 범위에 없는 질문이라 정확한 답을 드리기 어렵습니다. 추측으로 답하지 않고, 상담사 콜백으로 연결해 드릴게요.','bot','미확정 질문 → 콜백','route');
-    lead('unk'+Date.now()%1000,2,'자료 외 질문');
-  },420);
-}
-function initChat(){
-  addMsg('안녕하세요, 경남아너스빌 신관 파노라마(가칭) 분양 컨시어지입니다. 건축계획서 등 확인된 자료 범위에서 24시간 답변드립니다. 무엇이 궁금하세요?','bot');
-  const qs=['AI 기능 뭐가 있어요?','사전 등록 하고 싶어요','84A 면적이 어떻게 돼요?','방 구조 알려줘','몇 세대예요?','초등 통학은요?','102A는 어느 동이에요?','주차는 몇 대예요?','커뮤니티 시설 알려줘','공산성 보이나요?','분양가 얼마예요?','중도금 대출 되나요?','모델하우스 예약할래요'];
-  $('#qr').innerHTML=qs.map(q=>`<button type="button">${q}</button>`).join('');
-  $('#qr').querySelectorAll('button').forEach(b=>b.onclick=()=>answer(b.textContent));
-  $('#chatForm').addEventListener('submit',e=>{e.preventDefault(); const v=$('#chatIn').value.trim(); if(!v) return; $('#chatIn').value=''; answer(v);});
+  let h=`<rect x="0" y="0" width="300" height="22" fill="#cfd3cc"/><text x="150" y="15" font-size="10" text-anchor="middle" fill="#45525c">공주종합버스터미널 (북측)</text>
+  <rect x="10" y="28" width="280" height="282" rx="8" fill="#dfe8d3" stroke="#c6d1b9"/>
+  <rect x="138" y="40" width="24" height="250" fill="#ece6da"/><text x="150" y="168" font-size="8" fill="#8a8f84" text-anchor="middle" transform="rotate(-90 150 168)">커뮤니티광장</text>
+  <rect x="0" y="312" width="300" height="18" fill="#9fc1cc"/><text x="150" y="324.5" font-size="9.5" text-anchor="middle" fill="#1d3b47">남측 · 금강신관공원 · 금강 · 공산성 방면 ↓</text>`;
+  Object.entries(DONGS).forEach(([dn,d])=>{ const cx=78+d.x*144, cy=78+d.y*92;
+    ['NW','NE','SW','SE'].forEach(w=>{ const wg=d.wings[w]; const t=(S.dong==dn&&S.wing===w)?unitAt(dn,w,S.floor):wg.t; const on=S.dong==dn&&S.wing===w;
+      h+=`<polygon class="wing" data-d="${dn}" data-w="${w}" points="${xWing(cx,cy,w,30,17)}" fill="${WCOL[t]||'#e2a72e'}" stroke="${on?'#13202b':'#fff'}" stroke-width="${on?2.6:1}"/>`; });
+    h+=`<rect x="${cx-9}" y="${cy-9}" width="18" height="18" fill="#fff" stroke="#c9c2b4"/><text x="${cx}" y="${cy+3.5}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#13202b">${dn}</text>`; });
+  const s=$('#site'); s.innerHTML=h;
+  s.querySelectorAll('.wing').forEach(p=>p.addEventListener('click',()=>{S.dong=+p.dataset.d; S.wing=p.dataset.w; afterSel();}));
 }
 
-/* ================= CARD & BOOKING ================= */
-const DAYS=(()=>{ const out=[]; const base=new Date(); for(let i=1;out.length<5;i++){ const d=new Date(base); d.setDate(base.getDate()+i); const wd=d.getDay(); if(wd===2) continue; out.push(d);} return out; })();
-const WD='일월화수목금토';
-function renderCard(){
-  const p=S.pin, m=S.map, pl=S.plan;
-  const unit = p? `${p.dong}동 ${TYPE[p.type]?TYPE[p.type].name:p.type} · ${p.floor}층` : '세대 미선택';
-  const dirs = p? wingDirs(p.wing).map(d=>DIRNAME[d]).join('')+'향' : '';
-  $('#hcard').innerHTML=`<div class="eyebrow" style="color:var(--gold2)">MY PANORAMA · 1페이지 내 집 카드</div>
-    <h3 style="margin-top:6px">${unit}</h3><div style="font-size:13px;color:#b9b2a3">${p?dirs+' · '+DONGS[p.dong].note:'조망 시뮬레이터나 3분 내 집 찾기에서 세대를 담아 주세요.'}</div>
-    <div class="row2">
-      <div class="cell"><small>조망 · SEE</small><b>${p?'예상 지수 '+p.score+'/100':'-'}</b><div style="font-size:11px;color:#b9b2a3;margin-top:2px">시뮬레이션 · 예상 시야</div></div>
-      <div class="cell"><small>평면</small><b>${p&&TYPE[p.type]?TYPE[p.type].py:'-'}</b><div style="font-size:11px;color:#b9b2a3;margin-top:2px">${p&&TYPE[p.type]?TYPE[p.type].desc:''}</div></div>
-      <div class="cell"><small>생활 · LIVE</small><b>${m&&m.n?`${m.n}곳 ${m.a}분 → ${m.b}분`:'-'}</b><div style="font-size:11px;color:#b9b2a3;margin-top:2px">${m?m.home+' 기준 · 가상 산출':''}</div></div>
-      <div class="cell"><small>자금 · PLAN</small><b>${pl?`부족 ${pl.lo}~${pl.hi}`:'-'}</b><div style="font-size:11px;color:#b9b2a3;margin-top:2px">${pl?`${pl.type} 가정 분양가 ${pl.price} · 가상`:''}</div></div>
-    </div>
-    ${p&&TYPE[p.type]?`<img src="img/${TYPE[p.type].img}.jpg" alt="평면도" style="width:100%;margin-top:14px;border-radius:10px;background:#fff">`:''}
-    <div style="margin-top:16px;font-size:11.5px;color:#b9b2a3">본 카드는 2026.07 건축계획 기준 시뮬레이션 목업이며 실제 조망·분양 조건과 다를 수 있습니다. 대출·세금은 상담사 확인 후 안내.</div>`;
-  $('#dayChips').innerHTML=DAYS.map((d,i)=>`<span class="chip ${S.day==i?'on':''}" data-v="${i}">${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})</span>`).join('');
-  if(S.day===null){S.day='0'; $('#dayChips').firstChild.classList.add('on');}
-  renderSlots();
-  const ag = p&&p.type==='102A'?'대형 평형 전담 상담사': (pl?'자금 상담 전담 상담사':'신관권 교체수요 전담 상담사');
-  $('#agent').innerHTML=`<b>${ag}</b> 사전 배정 · 고객님의 내 집 카드를 미리 확인하고 상담을 시작합니다.`;
-}
-function renderSlots(){
-  const times=['10:00','11:00','13:00','14:00','15:00','16:00']; const R=rnd(+S.day+3);
-  $('#slots').innerHTML=times.map(t=>{ const full=R()<.25; return `<div class="slot ${full?'full':''} ${S.slot===t&&!full?'on':''}" data-t="${t}">${t}${full?'<br><small>마감</small>':''}</div>`; }).join('');
-  $('#slots').querySelectorAll('.slot').forEach(s=>s.onclick=()=>{ if(s.classList.contains('full')) return; S.slot=s.dataset.t; renderSlots(); });
-}
-function book(){
-  if(!S.slot){toast('시간을 선택해 주세요.');return;}
-  const d=DAYS[+S.day]; S.booking=`${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]}) ${S.slot}`;
-  lead('book',25,'견본주택 방문 예약'); setSteps(4);
-  const el=$('#booked'); el.classList.remove('hide'); el.innerHTML=`<b>예약 완료(목업)</b> · ${S.booking} 견본주택 방문. 내 집 카드와 상담사 배정 정보가 함께 전달되는 흐름입니다. 실제로 예약·전송되지 않습니다.`;
-  renderLead();
-}
-function cardText(){ const p=S.pin,m=S.map,pl=S.plan; return `[MY PANORAMA 내 집 카드 · 목업]\n세대: ${p?`${p.dong}동 ${p.type} ${p.floor}층 (예상 조망 지수 ${p.score})`:'미선택'}\n생활: ${m&&m.n?`${m.n}곳 ${m.a}분→${m.b}분 (가상)`:'-'}\n자금: ${pl?`부족 ${pl.lo}~${pl.hi} (가정 분양가 ${pl.price})`:'-'}\n방문: ${S.booking||'미예약'}\n※ 2026.07 건축계획 기준 시뮬레이션, 실제와 다를 수 있음`; }
-function sendKakao(){ lead('kakao',5,'내 집 카드 카카오 수신'); toast('목업: 실제 서비스에서는 카카오 알림톡으로 카드가 전송됩니다.'); }
-async function copyCard(){ try{ await navigator.clipboard.writeText(cardText()); toast('카드 내용을 복사했습니다.'); }catch(e){ toast('복사가 지원되지 않는 환경입니다.'); } }
-
-/* ================= OPS ================= */
-function renderFunnel(){
-  const st=[['광고 유입',10000],['사전 등록',800],['유효리드',500],['방문 예약',150],['실제 방문',105],['청약',31],['계약',12]];
-  $('#funnel').innerHTML=st.map((s,i)=>{ const w=Math.max(6,Math.sqrt(s[1]/10000)*100); const cv=i?Math.round(s[1]/st[i-1][1]*100)+'%':'';
-    return `<div class="st"><span>${s[0]}</span><div><div class="b" style="width:${w}%">${s[1].toLocaleString()}</div></div><span class="note">${cv?'전환 '+cv:''}</span></div>`; }).join('');
-  const sp=+$('#spend').value; $('#spendLbl').textContent=sp.toLocaleString()+'만원 (가정)';
-  $('#kCpl').textContent=Math.round(sp*10000/500).toLocaleString()+'원'; $('#kCac').textContent=Math.round(sp/12).toLocaleString()+'만원';
-}
-$('#spend').addEventListener('input',renderFunnel);
-const MX={}; (()=>{ const R=rnd(11); for(let m=0;m<3;m++) for(let t=0;t<3;t++) for(let f=0;f<4;f++){ const x=R(); MX[`${m}-${t}-${f}`]= x<.08?'win':x<.3?'test':x<.38?'off':'idle'; } })();
-function renderMatrix(){
-  const T=['신관권 교체수요','공주 내 상향 이동','세종 연계 수요'], F=['숏폼 영상','피드 이미지','검색 광고','지역 생활 광고'];
-  const lab={idle:'대기',test:'테스트',win:'확대',off:'교체'}; const order=['idle','test','win','off'];
-  let h=`<div class="h"></div>`+F.map(f=>`<div class="h">${f}</div>`).join('');
-  T.forEach((t,ti)=>{ h+=`<div class="h" style="text-align:left">${t}</div>`; F.forEach((f,fi)=>{ const k=`${S.msg}-${ti}-${fi}`; h+=`<div class="c ${MX[k]}" data-k="${k}" style="cursor:pointer">${lab[MX[k]]}</div>`; }); });
-  $('#matrix').innerHTML=h;
-  $('#matrix').querySelectorAll('.c').forEach(c=>c.onclick=()=>{ const k=c.dataset.k; MX[k]=order[(order.indexOf(MX[k])+1)%4]; renderMatrix(); });
-  $('#mCount').textContent=Object.values(MX).filter(v=>v==='test'||v==='win').length+' / 36';
-}
-
-/* ================= IMAGES / ABOUT / UNITS ================= */
-function heroMode(n,b){ document.querySelectorAll('.hero .himg').forEach((im,i)=>im.style.opacity=i===n?1:0);
-  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  $('#heroCap').textContent=['분양 홈페이지 메인 이미지 · CG 연출로 실제 조망과 다를 수 있음','건축계획서 조감도(변경후, 2026.07) · 인허가·분양 단계에서 변경 가능','야간 조감도(건축계획서 p.4, 변경전 안) · 분위기 참고용'][n]; }
-function lbOpen(src,cap){ $('#lbImg').src=src; $('#lbCap').textContent=cap||''; $('#lb').classList.add('on'); }
-function renderViews(id){ $(id).innerHTML=VIEWSHOT.map(v=>`<figure class="fig" onclick="lbOpen('img/${v.img}.jpg','${v.t} — ${v.d} · 건축계획서 경관 시뮬레이션')"><img src="img/${v.img}.jpg" alt="${v.t} 바라본 단지 경관 시뮬레이션"><figcaption><b>${v.t}</b>${v.d}</figcaption></figure>`).join(''); }
-function renderAbout(){
-  const rows=[['동','위치','84A','84B','102A','오피스텔','합계','특징']];
-  const D={101:[74,0,25,0,'남서 · 남측 전면','102A 남서 날개, 공개공지-1 인접'],102:[70,0,25,0,'남동 · 남측 전면','24층 게스트하우스·전망대&전시실(계획)'],103:[75,25,0,0,'동측 · 24m 대로','커뮤니티광장·지하주차장 출입구 인접'],104:[77,25,0,0,'서측','커뮤니티광장·어린이놀이터-3 인접'],105:[43,26,0,33,'북서 · 터미널','오피스텔 1~17층, 84A 18~26층'],106:[75,25,0,0,'북동 · 터미널','공주종합버스터미널 바로 앞']};
-  let h='<tr><th>동</th><th style="text-align:left">위치</th><th>84A</th><th>84B</th><th>102A</th><th>오피스텔</th><th>합계</th><th style="text-align:left">특징</th></tr>'; const tot=[0,0,0,0];
-  [101,102,103,104,105,106].forEach(d=>{const r=D[d]; r.slice(0,4).forEach((v,i)=>tot[i]+=v);
-    h+=`<tr><td><b>${d}동</b></td><td style="text-align:left">${r[4]}</td><td>${r[0]||'-'}</td><td>${r[1]||'-'}</td><td>${r[2]||'-'}</td><td>${r[3]||'-'}</td><td><b>${r[0]+r[1]+r[2]+r[3]}</b></td><td style="text-align:left" class="note">${r[5]}</td></tr>`;});
-  h+=`<tr class="sum"><td>합계</td><td></td><td>${tot[0]}</td><td>${tot[1]}</td><td>${tot[2]}</td><td>${tot[3]}</td><td>${tot.reduce((a,b)=>a+b)}</td><td></td></tr>`;
-  $('#dongTable').innerHTML=h;
-  const F=[['골프연습장','521.54㎡','스크린골프·퍼팅존'],['사우나','575.65㎡','남·여 분리'],['피트니스','359.04㎡','G.X ROOM 포함'],['키즈·북·맘카페','385.70㎡','아이와 부모'],['다목적실 1·2','443.70㎡','독서실 남·여'],['작은도서관','356.25㎡','법정 33㎡ 이상'],['어린이집','399.17㎡',''],['돌봄센터','180.51㎡',''],['경로당','257.48㎡',''],['게스트하우스','176.06㎡','102동 24층'],['전시실·전망대','84.48㎡','102동 24층'],['어린이놀이터','808.02㎡','4개소']];
-  $('#facList').innerHTML=F.map(f=>`<div><b>${f[0]}</b>${f[1]}<br><span>${f[2]}</span></div>`).join('');
-}
-let UT='84A';
-function renderUnit(){
-  $('#ttabs').innerHTML=Object.entries(TYPE).map(([k,t])=>`<button class="${k===UT?'on':''}" data-t="${k}"><b>${k}</b><small>${t.n} · ${t.supp?'공급 '+t.supp+'평':''}</small></button>`).join('');
-  $('#ttabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{UT=b.dataset.t;renderUnit();});
-  const t=TYPE[UT];
-  $('#unitImg').src=`img/${t.img}.jpg`; $('#unitFig').onclick=()=>lbOpen(`img/${t.img}.jpg`,`${UT} TYPE 평면도 · 건축계획서`);
-  $('#unitCap').textContent=`${UT} TYPE 평면도 · 건축계획서(2026.07) · 클릭하면 크게 보기`;
-  $('#unitInt').src=`img/${t.int}.jpg`;
-  $('#unitEyebrow').textContent= UT==='122OA'?'OFFICETEL':'APARTMENT';
-  $('#unitTitle').textContent=`${t.name} · 공급 ${t.supp}평`;
-  $('#unitDesc').textContent=t.lead;
-  $('#unitSpec').innerHTML=`<tr><th>전용면적</th><td>${t.ex}㎡ (${t.exp}평)</td></tr><tr><th>공급면적</th><td>${t.sup}㎡ (${t.supp}평)</td></tr><tr><th>계약면적</th><td>${t.con}㎡ (${t.conp}평)</td></tr><tr><th>${UT==='122OA'?'호실수':'세대수'}</th><td>${t.n}${t.ratio!=='—'?' · 공동주택의 '+t.ratio:''}</td></tr>`;
-  $('#unitFeat').innerHTML=t.feat.map(f=>`<li>${f}</li>`).join('');
-  $('#unitWhere').innerHTML=t.where.split(' · ').map(x=>`<span class="tag" style="margin:3px 4px 3px 0">${x}</span>`).join('');
-  const seeBtn = UT==='122OA'? '' : `<button class="btn sm" onclick="unitSee('${UT}')">이 타입 조망 보기</button><button class="btn sm ghost" onclick="openPlan('${UT}','mid',${(t.price).toFixed(2)})">자금 진단</button>`;
-  $('#unitBtns').innerHTML= seeBtn + `<button class="btn sm ghost" onclick="go('talk')">상담 문의</button>`;
-  S.ptypeTouched=1; S.lastType=UT; renderLead();
-}
-function unitSee(t){ const m={'84A':[102,'SE',18],'84B':[106,'SE',15],'102A':[101,'SW',18]}[t]; S.sel={dong:m[0],wing:m[1],floor:m[2]}; syncFloor(); go('see'); }
-
-
-/* ================= FILM ================= */
-function titleCard(t1,t2,c1,c2){ return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${t1.length}${c1.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g${t1.length}${c1.slice(1)})"/>
-<path d="M0,620 C200,560 380,600 560,575 C760,548 900,610 1100,585 C1300,560 1450,600 1600,580 L1600,900 L0,900Z" fill="rgba(0,0,0,.28)"/>
-<path d="M0,700 C260,660 520,720 800,690 C1080,660 1340,720 1600,690 L1600,900 L0,900Z" fill="rgba(120,170,190,.25)"/>
-<path d="M300,560 q120,-60 240,-14 q100,-40 220,4" stroke="rgba(233,214,173,.55)" stroke-width="6" fill="none" stroke-dasharray="14 8"/>
-<text x="800" y="420" font-size="150" font-family="Noto Serif KR,serif" font-weight="900" fill="rgba(233,214,173,.92)" text-anchor="middle">${t1}</text>
-<text x="800" y="500" font-size="40" font-family="IBM Plex Sans KR,sans-serif" fill="rgba(255,255,255,.75)" text-anchor="middle" letter-spacing="8">${t2}</text>
-<text x="800" y="90" font-size="26" font-family="IBM Plex Sans KR,sans-serif" fill="rgba(255,255,255,.5)" text-anchor="middle">AI 재현 장면 자리 · 시연용 타이틀 카드</text></svg>`; }
-const SCENES=[
-  {k:'S1',t:'웅진, 475년',d:'한성을 떠난 백제가 금강을 해자 삼아 도읍을 연다.',lab:'ai',labT:'AI 재현 예정',svg:titleCard('熊津','475 · 웅진','#2a3b52','#0e1824')},
-  {k:'S2',t:'곰나루의 강',d:'충청의 모든 길이 공주로 — 소금배와 곡식이 오가던 금강.',lab:'ai',labT:'AI 재현 예정',svg:titleCard('곰나루','물길이 길이던 시절','#3e4f5e','#162330')},
-  {k:'S3',t:'1904 · 1932',d:'철길과 도청이 비켜 가며, 공주의 시계가 멈춘다.',lab:'ai',labT:'아카이브 질감 AI · 참고 사진',img:'view_bridge',pos:'30% 50%'},
-  {k:'S4',t:'그래서 남은 풍경',d:'개발이 비켜 간 자리에, 공산성과 금강이 그대로 남았다.',lab:'real',labT:'경관 시뮬레이션 사진',img:'view_gongsan',pos:'center 60%'},
-  {k:'S5',t:'다시 이어지는 길',d:'터미널 앞, 세종으로 이어지는 광역BRT — 신관이 다시 연결된다.',lab:'real',labT:'항공 분석 사진',img:'site_aerial',pos:'60% 60%'},
-  {k:'S6',t:'신관의 창',d:'금강 너머 공산성을 바라보는 창. 천년의 강을, 우리 집 창으로.',lab:'cg',labT:'CG 연출 · 실제 조망과 다름',img:'hero_main',pos:'center 45%'}
-];
-const CUTS={15:[0,3,5],30:[0,1,2,3,4,5],60:[0,1,2,3,4,5]};
-let FI=0, FT=null, FP=false, FSTART=0, FRUN=false;
-function filmBuild(){
-  $('#scWrap').innerHTML=SCENES.map((c,i)=>`<div class="sc" data-i="${i}">${c.img?`<img src="img/${c.img}.jpg" alt="${c.t}" style="object-position:${c.pos}">`:c.svg}</div>`).join('');
-  $('#scenes').innerHTML=SCENES.map((c,i)=>`<button data-i="${i}"><b>${c.k}</b>${c.t}</button>`).join('');
-  $('#scenes').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const order=CUTS[S.cut]; const idx=order.indexOf(+b.dataset.i); filmGo(idx>=0?idx:0,true,+b.dataset.i); });
-}
-function sceneDur(){ return S.cut===15?5000:S.cut===30?5000:10000; }
-function filmShow(si){
-  const c=SCENES[si], dur=sceneDur();
-  document.querySelectorAll('#scWrap .sc').forEach(el=>{ const on=+el.dataset.i===si; el.classList.toggle('on',on); el.style.setProperty('--dur',(dur/1000+1)+'s'); if(on){ const m=el.firstElementChild; m.style.animation='none'; void m.offsetWidth; m.style.animation=''; } });
-  $('#scTxt').innerHTML=`<small>${c.k} · 천년의 창</small><h3>${c.t}</h3><p>${c.d}</p>`;
-  $('#scLab').className='lab '+c.lab; $('#scLab').textContent=c.labT;
-  document.querySelectorAll('#scenes button').forEach(b=>b.classList.toggle('on',+b.dataset.i===si));
-}
-function filmGo(idx,play,forceScene){
-  const order=CUTS[S.cut]; clearTimeout(FT); $('#scEnd').classList.remove('on');
-  if(idx>=order.length){ FRUN=false; $('#scEnd').classList.add('on'); $('#scProg').style.width='100%'; $('#plBtn').textContent='▶ 재생'; return; }
-  FI=idx; const si=forceScene!==undefined?forceScene:order[idx]; filmShow(si);
-  $('#scNum').textContent=`${idx+1} / ${order.length} · ${S.cut}초 컷`;
-  if(play){ FP=false; $('#plBtn').textContent='❚❚ 일시정지'; }
-  if(!FP){ FRUN=true; const dur=sceneDur(); FSTART=Date.now(); FT=setTimeout(()=>filmGo(FI+1),dur); tickProg(); }
-}
-function tickProg(){ if(!FRUN||FP) return; const order=CUTS[S.cut], dur=sceneDur(); const p=((FI+Math.min(1,(Date.now()-FSTART)/dur))/order.length)*100; $('#scProg').style.width=p+'%'; requestAnimationFrame(tickProg); }
-function filmToggle(){ if($('#scEnd').classList.contains('on')){ filmGo(0,true); return; } FP=!FP; $('#plBtn').textContent=FP?'▶ 재생':'❚❚ 일시정지';
-  document.querySelectorAll('#scWrap .sc.on > *').forEach(m=>m.style.animationPlayState=FP?'paused':'running');
-  if(FP){ clearTimeout(FT); FRUN=false; } else { FRUN=true; FSTART=Date.now(); FT=setTimeout(()=>filmGo(FI+1),sceneDur()); tickProg(); } }
-function filmStop(){ clearTimeout(FT); FRUN=false; }
-const VARS={
-  a:[['풍경','“30년 산 신관, 이제 창밖이 금강입니다”','익숙한 생활권 그대로 · 강변 새집'],['생활','“다니던 병원·시장, 그대로 다니세요”','이사해도 생활은 그대로'],['자금','“지금 집 팔면 얼마 보태야 할까?”','갈아타기 플래너로 1분 진단']],
-  b:[['풍경','“아이 방 창문 너머, 공산성”','금강신관공원이 앞마당'],['생활','“등교는 셔틀, 하교는 단지 서재로”','방과후 서재 + 통학 셔틀(제안)'],['자금','“4억 내외, 우리 가족 84형 찾기”','3분 내 집 찾기']],
-  c:[['풍경','“세종에서 퇴근하면, 금강이 기다린다”','터미널 앞 광역BRT(추진)'],['생활','“세종 출퇴근, 공주의 여유”','신관 생활권 + 광역 연결'],['자금','“세종 전세값으로 공주 새집”','자금 시나리오 비교']]
-};
-function renderVariants(){ $('#variants').innerHTML=VARS[S.tgt].map(v=>`<div class="v"><span class="tag est">${v[0]}</span><b>${v[1]}</b><span class="note">${v[2]} · 15초 숏폼 · AI 생성 표기</span></div>`).join(''); }
-
-/* ================= AI LIFE (app mock) ================= */
-const APP={
-  home:()=>`<div class="tile"><h4>안녕하세요, 1203호</h4><div class="note">오늘 금강 일몰 17:21 · 미세먼지 좋음</div></div>
-    <div class="tile"><h4>AI 안심 · 출입 기록</h4><div class="row"><span>공동현관 안면인식</span><b>08:12</b></div><div class="row"><span>자녀 귀가 알림</span><b>15:40</b></div></div>
-    <div class="tile"><h4>AI 주차 · 빈자리</h4><div class="row"><span>B1 (101·102동)</span><b style="color:var(--ok)">23면</b></div><div class="row"><span>B2</span><b>41면</b></div></div>
-    <div class="tile"><h4>관리비 · 에너지</h4><div class="row"><span>이번 달 예상</span><b>21.4만원</b></div><div class="note">전월 대비 전기 -6% (가상)</div></div>`,
-  club:()=>{ const f=[['파노라마 라운지','24층 · 17:00~21:00'],['골프연습장','B1 · 타석 4'],['스크린골프','B1 · 1룸'],['게스트하우스','24층 · 1박'],['G.X 필라테스','B1 · 화목 19:30']];
-    return `<div class="tile"><h4>금강 클럽 예약</h4>${f.map((x,i)=>`<div class="row"><span>${x[0]}<br><span class="note">${x[1]}</span></span><button class="mini ${S.booked&&S.booked[i]?'on':''}" onclick="appBook(${i})">${S.booked&&S.booked[i]?'예약됨':'예약'}</button></div>`).join('')}</div>
-    <div class="tile"><h4>이번 주 프로그램</h4><div class="row"><span>금강 러닝 클럽</span><b>토 07:00</b></div><div class="row"><span>웅진 인문 서재 강좌</span><b>수 19:00</b></div></div>`; },
-  bus:()=>`<div class="tile"><h4>통학 셔틀 (검토안)</h4><div class="note">단지 → 신관초 · 등교 08:15 출발</div><div class="bus"><i id="busBar"></i></div><div class="row"><span id="busTxt">출발 준비</span><b id="busEta">ETA 08:22</b></div><button class="mini" onclick="busRun()">위치 알림 시연</button></div>
-    <div class="tile"><h4>하교 후</h4><div class="row"><span>방과후 서재 (B1 작은도서관)</span><b>15:00~18:00</b></div><div class="note">운행·운영은 확정 후 안내</div></div>`,
-  health:()=>`<div class="tile"><h4>AI 헬스케어</h4><div class="row"><span>비대면 진료 예약</span><button class="mini" onclick="toast('목업: 실제 서비스는 제휴 의료기관 연결로 진행됩니다.')">예약</button></div><div class="row"><span>AI 복약 알림</span><b>08:00 · 20:00</b></div></div>
-    <div class="tile"><h4>웰니스 체크데이</h4><div class="row"><span>다음 측정</span><b>12/6(토)</b></div><div class="note">체성분·혈압 기록 연동은 제안 기능</div></div>
-    <div class="tile"><h4>가족 공유</h4><div class="note">세종 사는 아들에게 진료 일정 공유됨 (제안)</div></div>`
-};
-function appTab(a){ S.app=a; $('#appBody').innerHTML=APP[a](); document.querySelectorAll('#appNav button').forEach(b=>b.classList.toggle('on',b.dataset.a===a)); }
-function lifeTab(p){ document.querySelectorAll('.pk').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); appTab({health:'health',safe:'home',club:'club'}[p]); lead('life_'+p,3,'AI 라이프 · '+p); }
-function appBook(i){ S.booked=S.booked||{}; S.booked[i]=!S.booked[i]; appTab('club'); if(S.booked[i]) toast('목업: 커뮤니티 예약이 표시되었습니다.'); }
-function busRun(){ const b=$('#busBar'); if(!b) return; let p=0; $('#busTxt').textContent='출발 · 금벽로 진입'; const it=setInterval(()=>{ p+=20; if(!$('#busBar')){clearInterval(it);return;} b.style.width=p+'%'; $('#busTxt').textContent=p<60?'이동 중 · 횡단보도 구간':p<100?'신관초 접근':'도착 알림 발송'; if(p>=100){clearInterval(it); toast('목업: 보호자에게 도착 알림이 발송되는 흐름입니다.');} },700); }
-
-/* ================= PRE ================= */
-const WALL0=[['view_gongsan','공산성 만하루에서'],['view_bridge','금강 다리 위에서'],['view_park','금강신관공원에서'],['site_aerial','신관동 하늘에서']];
-function renderWall(){ $('#wall').innerHTML=[...S.wall.map(w=>[w,'내가 올린 사진',1]),...WALL0].slice(0,8).map(w=>`<figure><img src="${w[2]?w[0]:'img/'+w[0]+'.jpg'}" alt="${w[1]}"><figcaption>${w[1]}</figcaption></figure>`).join(''); }
-function preSubmit(){
-  const need=[...document.querySelectorAll('#rneed .chip.on')].map(c=>c.dataset.v);
-  if(!S.regNo) S.regNo=1200+Math.floor(Math.random()*300);
-  const r=S.reg;
-  $('#ticket').innerHTML=`<div class="ticket"><div class="note" style="color:#b9b2a3">관심고객 사전 등록 완료 (시연)</div><div class="no">No. ${S.regNo}</div>
-    <div style="font-size:13.5px;margin:6px 0 10px">${r.rtype} · ${r.rdir} · ${r.rfl} · ${r.rbud}${need.length?' · '+need.join(', '):''}</div>
-    <div style="font-size:12.5px;color:#cfd8d6">견본주택 오픈 시 우선 상담 대상 · 유입 경로: ${$('#rsrc').value}<br>모집공고가 나오면 확정 정보로 맞춤 ‘내 집 카드’를 보내드리는 흐름입니다.</div>
-    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm gold" onclick="go('find')">지금 3분 내 집 찾기</button><button class="btn sm ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" onclick="go('see')">선호 방향 조망 보기</button></div></div>`;
-  lead('pre',20,'관심고객 사전 등록'); S.visit=true; toast('사전 등록이 표시되었습니다(목업 · 전송 없음).');
-}
-$('#wallIn').addEventListener('change',e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; const u=URL.createObjectURL(f); S.wall.unshift(u); renderWall(); lead('wall',5,'#공주의창 사진 응모'); toast('파노라마 월에 걸렸습니다(이 기기에서만 보임).'); });
-document.querySelectorAll('#appNav button').forEach(b=>b.onclick=()=>appTab(b.dataset.a));
-(()=>{ const g=$('#rneed'); g.addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(c) c.classList.toggle('on'); }); })();
-
-
-/* ================= SEE v3 : 현장 실사 · 조망 유형 · 방위 ================= */
-const WINGBEAR={NW:315,NE:45,SE:135,SW:225}; const GONGSAN=224;
-const REALREF={
-  low:{img:'field_crosswalk',t:'사업지 앞 횡단보도 · 지상 눈높이',d:'금강 방향(남측) · 전면 도로·주차장·가로수가 함께 보이는 저층 시야 참고'},
-  high:{img:'field_rooftop',t:'신관동 현대아파트 옥상 · 고층 높이',d:'금강 방향 · 강과 건너편 능선이 열리는 고층 시야 참고'}
-};
-S.seeMode='sim';
-function angDiff(a,b){ let d=Math.abs(a-b)%360; return d>180?360-d:d; }
-function viewType(dong,wing,floor){
-  const dirs=wingDirs(wing), d=angDiff(WINGBEAR[wing],GONGSAN);
-  if(floor<=5) return {t:'limit',why:`${floor}층 저층 — 전면 도로·가로수·주차장이 시야에 함께 들어옵니다. 평면·동선·커뮤니티 근거로 상담합니다.`};
-  if((dong==101||dong==102) && dirs.includes('S')) return {t:'front',why:`남측 전면 ${dong}동 ${DIRNAME[dirs[0]]}${DIRNAME[dirs[1]]}향 — 앞을 가리는 단지 내 동이 없어 공원·강·공산성이 한 화면에 들어올 가능성이 높은 범위입니다.`};
-  if(d<=75 && dirs.some(x=>OBST[dong][x]<.45)) return {t:'part',why:`공산성 방향과 ${Math.round(d)}° 차이 — 전면 동 사이로 강이 열리는 각도가 있으나 일부 가림이 예상됩니다.`};
-  return {t:'limit',why:`공산성 방향과 ${Math.round(d)}° 차이 또는 단지 내 인접 동 가림 — 금강·공산성 조망을 주장하지 않고 생활권·터미널 접근성으로 상담합니다.`};
-}
-function renderSee3(){
-  const {dong,wing,floor}=S.sel; const v=viewType(dong,wing,floor);
-  document.querySelectorAll('#vtype div').forEach(x=>x.classList.toggle('on',x.dataset.t===v.t));
-  $('#vtypeTag').textContent={front:'정면 조망',part:'부분 조망',limit:'제한 조망'}[v.t]+' · 예상';
-  $('#vtypeWhy').textContent=v.why;
-  // real photo
-  const dirs=wingDirs(wing), river=dirs.includes('S')||wing==='NW';
-  const box=$('#realNone'), img=$('#realImg');
-  if(!river){ img.style.opacity=0; box.classList.remove('hide');
-    box.innerHTML=`<b>${DIRNAME[dirs[0]]}${DIRNAME[dirs[1]]}향 실사 참고 없음</b>이 방향(터미널·대로 쪽)은 답사 사진 중 촬영 높이·방향이 맞는 자료가 없습니다.<br>확정 도면 수령 후 드론 실촬영 대상입니다.`;
-    $('#realTag').innerHTML=`<b>${dong}동 ${floor}층</b> · 실사 대기`; }
-  else { box.classList.add('hide'); const ref= floor<=8? REALREF.low : REALREF.high; img.src=`img/${ref.img}.jpg`; img.style.opacity=1;
-    img.style.objectPosition = wing==='SE'?'75% 50%': wing==='NW'?'15% 50%':'45% 50%';
-    const gap = floor>8 && floor<16 ? ' · 중간 높이 실사 없음(드론 촬영 대상)' : '';
-    $('#realTag').innerHTML=`<b>참고 실사</b> ${ref.t}${gap}<br>${ref.d} — ${dong}동 ${floor}층의 실제 시야가 아닙니다`; }
-  // bearing map
-  const sx=735, sy=228, L=300; const rad=a=>(a-90)*Math.PI/180;
-  const b=WINGBEAR[wing], a1=rad(b-35), a2=rad(b+35);
-  const p1=[sx+L*Math.cos(a1), sy+L*Math.sin(a1)], p2=[sx+L*Math.cos(a2), sy+L*Math.sin(a2)];
-  const ga=rad(GONGSAN), gx=sx+330*Math.cos(ga), gy=sy+330*Math.sin(ga);
-  $('#bearSvg').innerHTML=`<path d="M${sx},${sy} L${p1[0].toFixed(0)},${p1[1].toFixed(0)} A${L},${L} 0 0 1 ${p2[0].toFixed(0)},${p2[1].toFixed(0)} Z" fill="rgba(184,145,74,.32)" stroke="#e9d6ad" stroke-width="2"/>
-    <line x1="${sx}" y1="${sy}" x2="${gx.toFixed(0)}" y2="${gy.toFixed(0)}" stroke="#f3d27a" stroke-width="6" stroke-dasharray="14 8"/>
-    <circle cx="${gx.toFixed(0)}" cy="${gy.toFixed(0)}" r="10" fill="#f3d27a"/><rect x="${(gx-44).toFixed(0)}" y="${(gy+16).toFixed(0)}" width="88" height="32" rx="6" fill="rgba(19,32,43,.85)"/><text x="${gx.toFixed(0)}" y="${(gy+38).toFixed(0)}" font-size="20" fill="#fff" text-anchor="middle">공산성</text>
-    <circle cx="${sx}" cy="${sy}" r="11" fill="#a4462f" stroke="#fff" stroke-width="3"/><rect x="${sx-48}" y="${sy-56}" width="96" height="34" rx="6" fill="#a4462f"/><text x="${sx}" y="${sy-32}" font-size="20" fill="#fff" text-anchor="middle">사업지</text>
-    <rect x="16" y="16" width="70" height="34" rx="6" fill="rgba(19,32,43,.85)"/><text x="51" y="40" font-size="19" fill="#fff" text-anchor="middle">N ↑</text>`;
-  const d=angDiff(b,GONGSAN);
-  $('#bearTxt').innerHTML=`선택 날개 <b>${DIRNAME[dirs[0]]}${DIRNAME[dirs[1]]}향(약 ${b}°)</b> · 공산성 방향(약 ${GONGSAN}°)과 <b>${Math.round(d)}°</b> 차이 — ${d<=30?'공산성 방향 정면에 가까움':d<=75?'공산성이 시야 측면에 걸림':'공산성과 반대 방향'}. 금색 부채꼴은 개략적인 시야 범위입니다.`;
-}
-document.querySelectorAll('#seeMode button').forEach(b=>b.onclick=()=>{ S.seeMode=b.dataset.m;
-  document.querySelectorAll('#seeMode button').forEach(x=>x.classList.toggle('on',x===b));
-  $('#panoBox').classList.toggle('hide',S.seeMode!=='sim'); $('#realBox').classList.toggle('hide',S.seeMode!=='real');
-  if(S.seeMode==='real') lead('seeReal',4,'현장 실사 참고 확인'); });
-
-/* ================= INIT ================= */
-buildPlaceChips(); bindChips(); filmBuild(); renderVariants(); renderWall(); renderViews('#homeViews'); renderViews('#seeViews'); $('#seeField').innerHTML=VIEWSHOT2.map(v=>`<figure class="fig" onclick="lbOpen('img/${v.img}.jpg','${v.t} — ${v.d}')"><img src="img/${v.img}.jpg" alt="${v.t}"><figcaption><b>${v.t}</b>${v.d}</figcaption></figure>`).join(''); renderPins([]); initChat(); syncFloor(); renderPlan(); renderLead(); route();
+/* ---------- 드래그로 둘러보기 ---------- */
+(function(){ const v=$('#view'); let sx=null, so=0;
+  v.addEventListener('pointerdown',e=>{ if(S.tod!=='day') return; sx=e.clientX; so=S.off; v.classList.add('drag'); v.setPointerCapture(e.pointerId); $('#hint').style.opacity=0; });
+  v.addEventListener('pointermove',e=>{ if(sx===null) return; const sc=VH/PANO.h; S.off=so-(e.clientX-sx)/sc; S.off=Math.max(-60*PANO.ppd,Math.min(60*PANO.ppd,S.off)); render(); });
+  const end=()=>{ sx=null; v.classList.remove('drag'); };
+  v.addEventListener('pointerup',end); v.addEventListener('pointercancel',end);
+})();
+window.addEventListener('resize',render);
+buildButtons(); afterSel();
 </script>
 </body>
 </html>
