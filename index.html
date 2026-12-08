@@ -3,141 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MY PANORAMA · 내 창의 파노라마 | 공주신관 경남아너스빌(가칭)</title>
+<meta name="theme-color" content="#0f1720">
+<title>565개의 창, 565개의 일상 | 경남아너스빌 더컬렉션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-:root{color-scheme:light;--ink:#13202b;--navy:#1b2a38;--gold:#b8914a;--gold2:#e9d6ad;--paper:#f6f2ea;--line:#e4ddd0;--mute:#6f7780;--river:#2f6f86;
---serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;--sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+:root{
+  --night:#0f1720;--night2:#16212c;--ink:#16202a;--mute:#7a8189;--line:#e7e2d8;--paper:#f7f4ee;
+  --gold:#b8945a;--gold2:#dcc39a;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:0 0 40px}
-header{background:var(--navy);color:#fff;padding:18px 18px 16px}
-header .k{font-size:11px;letter-spacing:.18em;color:var(--gold2)}
-header h1{font-family:var(--serif);font-weight:700;font-size:23px;margin:4px 0 2px;letter-spacing:-.01em}
-header p{margin:0;font-size:12.5px;color:#c7ced6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;background:var(--paper);min-height:100vh}
+button{font-family:inherit}
+
+/* hero */
+.hero{background:var(--night);color:#fff;text-align:center;padding:34px 22px 22px}
+.hero .eyebrow{font-size:10.5px;letter-spacing:.32em;color:var(--gold2);font-weight:500}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:27px;line-height:1.35;margin:12px 0 10px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{margin:0;font-size:12.5px;color:#9aa4ae;letter-spacing:.02em}
+.hero .rule{width:28px;height:1px;background:var(--gold);margin:16px auto 0;opacity:.8}
+
 /* window */
-.win{position:relative;margin:0;background:#0d1620;padding:10px 10px 12px}
-.view{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#26323f center/cover no-repeat;touch-action:pan-y;cursor:grab;user-select:none}
+.win{background:var(--night);padding:0 14px 16px}
+.view{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#1c2733;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .view.drag{cursor:grabbing}
-.pano{position:absolute;inset:0;background-repeat:no-repeat;transition:filter .4s}
-.still{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .45s}
+.pano{position:absolute;inset:0;background-repeat:no-repeat;transition:opacity .5s}
+.pano.fade{opacity:0}
+.still{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .45s,filter .45s}
 .still.on{opacity:1}
-.mull{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 7px #1d2731,inset 0 0 40px rgba(0,0,0,.35)}
-.mull:before,.mull:after{content:"";position:absolute;top:0;bottom:0;width:6px;background:#1d2731}
-.mull:before{left:33.3%}.mull:after{left:66.6%}
-.mull i{position:absolute;left:0;right:0;bottom:18%;height:4px;background:rgba(29,39,49,.9)}
-.lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;white-space:nowrap;transition:opacity .3s}
-.lbl b{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:rgba(19,32,43,.72);border:1px solid rgba(233,214,173,.7);padding:2px 8px;border-radius:20px;backdrop-filter:blur(2px)}
-.lbl b.key{background:rgba(184,145,74,.92);border-color:#fff}
-.lbl:after{content:"";display:block;width:1px;height:14px;margin:0 auto;background:rgba(255,255,255,.85)}
-.block{z-index:3;position:absolute;left:30%;right:30%;bottom:0;background:linear-gradient(180deg,rgba(236,233,226,.82),rgba(214,210,202,.9));border:1px dashed rgba(19,32,43,.45);border-bottom:none;display:flex;align-items:flex-start;justify-content:center;transition:height .35s,opacity .3s;pointer-events:none}
-.block span{margin-top:22%;font-size:11px;color:#2b3640;background:rgba(255,255,255,.75);padding:2px 7px;border-radius:10px}
-.veil{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(13,22,32,.62);color:#fff;font-size:13px;backdrop-filter:blur(6px)}
+.frame{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 6px #0c131a,inset 0 0 60px rgba(0,0,0,.28)}
+.frame:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:5px;margin-left:-2.5px;background:#0c131a}
+.frame i{position:absolute;left:0;right:0;bottom:14%;height:3px;background:rgba(12,19,26,.85)}
+.lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;white-space:nowrap}
+.lbl b{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:rgba(15,23,32,.55);border:1px solid rgba(255,255,255,.55);padding:3px 9px;border-radius:20px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);letter-spacing:.01em}
+.lbl b.key{background:rgba(184,148,90,.92);border-color:rgba(255,255,255,.9)}
+.lbl:after{content:"";display:block;width:1px;height:16px;margin:0 auto;background:rgba(255,255,255,.8)}
+.block{z-index:3;position:absolute;bottom:0;background:linear-gradient(180deg,rgba(226,222,214,.80),rgba(200,196,188,.9));border-top:1px solid rgba(255,255,255,.6);display:flex;align-items:flex-start;justify-content:center;transition:height .35s,opacity .3s;pointer-events:none}
+.block span{margin-top:14%;font-size:11px;color:#2b3640;background:rgba(255,255,255,.8);padding:3px 8px;border-radius:12px}
+.veil{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:26px;background:rgba(15,23,32,.62);color:#dfe4e8;font-size:13px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .veil.on{display:flex}
-.veil b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:4px;color:var(--gold2)}
-.badge{position:absolute;left:10px;top:10px;font-size:10.5px;color:#fff;background:rgba(19,32,43,.75);padding:3px 8px;border-radius:3px;pointer-events:none}
-.hint{position:absolute;right:10px;top:10px;font-size:10.5px;color:#fff;background:rgba(19,32,43,.6);padding:3px 8px;border-radius:3px;pointer-events:none;transition:opacity .6s}
-.compass{display:flex;align-items:center;justify-content:space-between;color:#c9d1d9;font-size:12px;margin-top:9px;padding:0 2px}
-.compass .dir{font-family:var(--serif);color:#fff;font-size:16px}
-.tod{display:flex;gap:6px}
-.tod button{background:transparent;border:1px solid #3b4957;color:#c9d1d9;font-size:12px;padding:5px 11px;border-radius:20px;font-family:inherit}
-.tod button.on{background:var(--gold);border-color:var(--gold);color:#fff}
-.tod button:disabled{opacity:.35}
-/* cards */
-.sec{padding:0 14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
-.unit{font-family:var(--serif);font-size:21px;font-weight:700}
-.sub{font-size:12.5px;color:var(--mute);margin-top:2px}
-.lab{font-size:12px;color:var(--mute);margin:12px 0 6px;display:flex;justify-content:space-between}
-.lab b{color:var(--ink);font-size:13px}
-input[type=range]{width:100%;accent-color:var(--river);height:28px}
-.wings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.wings button,.dongs button{font-family:inherit;font-size:13px;padding:9px 0;border:1px solid var(--line);background:#fbf9f5;border-radius:8px;color:var(--ink)}
-.wings button.on,.dongs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.dongs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-svg.site{width:100%;height:auto;display:block}
+.veil b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:6px;color:#fff;font-weight:500}
+.ov{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:4}
+.ov.top{top:12px}.ov.bot{bottom:12px}
+.chip{font-size:10.5px;color:#fff;background:rgba(15,23,32,.55);padding:4px 9px;border-radius:20px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.dir{font-family:var(--serif);font-size:15px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.dir small{font-family:var(--sans);font-size:11px;color:#d6dbe0;margin-left:4px}
+.hint{transition:opacity .6s}
+.tod{display:flex;margin-top:12px;background:var(--night2);border-radius:24px;padding:3px}
+.tod button{flex:1;background:transparent;border:0;color:#8f9aa5;font-size:13px;padding:8px 0;border-radius:20px;letter-spacing:.04em}
+.tod button.on{background:#fff;color:var(--ink);font-weight:600}
+
+/* panel */
+.panel{padding:22px 18px 8px}
+.unit{text-align:center}
+.unit .no{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.01em}
+.unit .meta{font-size:12.5px;color:var(--mute);margin-top:2px}
+.lab{font-size:11px;letter-spacing:.14em;color:var(--mute);margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.lab b{font-size:13px;letter-spacing:0;color:var(--ink);font-weight:600}
+.seg{display:grid;gap:6px}
+.seg.d6{grid-template-columns:repeat(6,1fr)}.seg.d4{grid-template-columns:repeat(4,1fr)}
+.seg button{font-size:13.5px;padding:10px 0;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.floor{display:flex;align-items:center;gap:12px}
+.floor .fv{font-family:var(--serif);font-size:22px;font-weight:700;min-width:58px;text-align:right}
+input[type=range]{flex:1;accent-color:var(--gold);height:30px}
+details.map{margin-top:14px;border-top:1px solid var(--line)}
+details.map summary{list-style:none;cursor:pointer;font-size:12.5px;color:var(--mute);padding:12px 0;display:flex;justify-content:space-between}
+details.map summary::-webkit-details-marker{display:none}
+details.map[open] summary span:last-child{transform:rotate(180deg)}
+svg.site{width:100%;height:auto;display:block;margin-bottom:6px}
 svg .wing{cursor:pointer}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:20px;margin:0 5px 6px 0;background:#eef4f6;color:var(--river);border:1px solid #d3e4ea}
-.tag.g{background:#f6efe1;color:#8a6a2f;border-color:#eadbbd}
-.vt{font-family:var(--serif);font-size:18px;font-weight:700}
-.vt small{font-family:var(--sans);font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;margin-left:6px;vertical-align:middle;background:#eef4f6;color:var(--river)}
-.why{font-size:13px;color:#47515a;margin-top:6px}
-.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.grades div{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px;background:#fbf9f5}
-.grades div b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
-.grades div.on{border-color:var(--gold);background:#fff9ee}
-.grades div.on b{color:#8a6a2f}
-.disc{font-size:11px;color:var(--mute);margin-top:14px;line-height:1.6}
-.foot{text-align:center;margin-top:22px;font-family:var(--serif);font-size:16px;color:var(--ink)}
-.foot small{display:block;font-family:var(--sans);font-size:11px;color:var(--mute);margin-top:4px}
+
+/* result */
+.res{margin:10px 18px 0;padding:20px 0 4px;border-top:1px solid var(--line)}
+.res .vt{font-family:var(--serif);font-size:19px;font-weight:700;text-align:center}
+.res .why{font-size:13px;color:#56606a;text-align:center;margin:6px 0 0}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.tag{font-size:12px;padding:4px 11px;border-radius:20px;background:#fff;border:1px solid var(--line);color:#3b4651}
+.tag.g{border-color:var(--gold2);color:#8a6a2f;background:#fbf6ec}
+
+/* footer */
+.foot{text-align:center;padding:34px 22px 40px}
+.foot .sl{font-family:var(--serif);font-size:18px;font-weight:700}
+.foot .bn{font-size:12px;color:var(--mute);margin-top:6px;letter-spacing:.06em}
+.foot .disc{font-size:10.5px;color:#9aa0a6;margin-top:18px;line-height:1.65;text-align:left}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="k">MY PANORAMA · AI 조망 시뮬레이터</div>
-    <h1>내 창의 파노라마</h1>
-    <p>565개의 창, 565개의 일상 · 공주신관 경남아너스빌(가칭)</p>
-  </header>
 
-  <div class="win">
+  <section class="hero">
+    <div class="eyebrow">MY PANORAMA</div>
+    <h1>565개의 창,<br><em>565개의 일상</em></h1>
+    <p>동 · 향 · 층을 고르면, 내 창에 담길 공주가 펼쳐집니다</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="win">
     <div class="view" id="view">
       <div class="pano" id="pano"></div>
       <div class="still" id="still"></div>
       <div id="labels"></div>
       <div class="block" id="block"><span id="blockTxt"></span></div>
-      <div class="mull"><i></i></div>
+      <div class="frame"><i></i></div>
       <div class="veil" id="veil"><div id="veilTxt"></div></div>
-      <span class="badge" id="badge">드론 실촬영 · 예상 시야</span>
-      <span class="hint" id="hint">← 좌우로 밀어 둘러보기 →</span>
+      <div class="ov top"><span class="dir" id="dirName">남서측<small id="deg">224°</small></span><span class="chip hint" id="hint">← 밀어서 둘러보기 →</span></div>
+      <div class="ov bot"><span class="chip" id="badge">드론 실촬영 · 예상 시야</span><span></span></div>
     </div>
-    <div class="compass">
-      <div><span class="dir" id="dirName">남서</span> <span id="deg">224°</span></div>
-      <div class="tod" id="tod">
-        <button data-t="day" class="on">낮</button><button data-t="dusk">해질녘</button><button data-t="night">밤</button>
-      </div>
+    <div class="tod" id="tod">
+      <button data-t="day" class="on">낮</button><button data-t="dusk">해질녘</button><button data-t="night">밤</button>
     </div>
-  </div>
+  </section>
 
-  <div class="sec">
-    <div class="card">
-      <div class="row"><div><div class="unit" id="unit">102동 · 84A · 18층</div><div class="sub" id="unitSub"></div></div></div>
-      <div class="lab"><span>동 선택</span></div>
-      <div class="dongs" id="dongs"></div>
-      <div class="lab"><span>향 선택 (X자형 4방향 날개)</span></div>
-      <div class="wings" id="wings"></div>
-      <div class="lab"><span>층</span><b id="floorLbl">18층</b></div>
-      <input type="range" id="floor" min="1" max="25" value="18">
-      <div class="lab" style="margin-top:6px"><span>배치도 · 날개를 눌러도 선택됩니다</span><span>↑ 북측 터미널</span></div>
+  <section class="panel">
+    <div class="unit"><div class="no" id="unit">102동 18층</div><div class="meta" id="unitSub">남서향 · 84A</div></div>
+
+    <div class="lab"><span>동</span></div>
+    <div class="seg d6" id="dongs"></div>
+    <div class="lab"><span>향</span></div>
+    <div class="seg d4" id="wings"></div>
+    <div class="lab"><span>층</span></div>
+    <div class="floor"><input type="range" id="floor" min="1" max="25" value="18"><span class="fv" id="floorLbl">18층</span></div>
+
+    <details class="map">
+      <summary><span>배치도에서 선택하기</span><span>⌄</span></summary>
       <svg class="site" id="site" viewBox="0 0 300 330"></svg>
-    </div>
+    </details>
+  </section>
 
-    <div class="card">
-      <div class="vt" id="vt">정면 조망<small>예상</small></div>
-      <div class="why" id="why"></div>
-      <div class="lab"><span>지금 창에 보이는 것</span></div>
-      <div id="see"></div>
-      <div class="lab"><span>공산성과의 방향 차이</span><b id="gap"></b></div>
-    </div>
+  <section class="res">
+    <div class="vt" id="vt">정면 조망</div>
+    <div class="why" id="why"></div>
+    <div class="tags" id="see"></div>
+  </section>
 
-    <div class="card">
-      <div class="lab" style="margin-top:0"><span>조망 등급 — 광고·상담 사용 기준</span></div>
-      <div class="grades" id="grades">
-        <div data-g="v"><b>검증 시야</b>층별 드론 실촬영 확인 · 광고 사용</div>
-        <div data-g="e" class="on"><b>예상 시야</b>실촬영 기반 추정 · 상담·개인 리포트</div>
-        <div data-g="u"><b>미확정 시야</b>촬영 대기 · 조망 주장 안 함</div>
-      </div>
-      <div class="disc">본 화면은 PT 시연용입니다. 사업지 상공 드론 360° 실촬영 영상을 이어 붙인 실사 파노라마로, 날개 방향은 건축계획(2026.07) 배치 기준의 개략 방위입니다. 고층은 드론 촬영 높이 기준이며 중·저층은 층별 추가 촬영 후 ‘검증 시야’로 전환합니다. 실제 조망은 동·호수·층 및 주변 개발에 따라 다를 수 있습니다.</div>
-    </div>
-
-    <div class="foot">565개의 창, 565개의 일상<small>공주신관 경남아너스빌(가칭) · 문의 1588-5656</small></div>
-  </div>
+  <footer class="foot">
+    <div class="sl">565개의 창, 565개의 일상</div>
+    <div class="bn">경남아너스빌 더컬렉션</div>
+    <div class="disc">본 화면은 사업지 상공 드론 360° 실촬영 영상을 이어 붙인 실사 파노라마를 기반으로 한 예상 시야입니다. 해질녘·밤은 같은 실촬영 영상에 시간대 보정을 더한 연출이며, 동별 방향은 건축계획 배치 기준의 개략 방위입니다. 실제 조망은 동·호수·층 및 주변 개발에 따라 다를 수 있습니다.</div>
+  </footer>
 </div>
 
 <script>
 const $=s=>document.querySelector(s);
-/* ---------- 단지 데이터 (건축계획 2026.07 기준) ---------- */
+/* ---------- 단지 데이터 (건축계획 기준) ---------- */
 const DONGS={
  105:{x:0,y:0,wings:{NW:{t:'84A',f:[18,26],alt:{t:'오피스텔',f:[1,17]}},NE:{t:'84A',f:[18,26],alt:{t:'오피스텔',f:[2,17]}},SW:{t:'84B',f:[1,26]},SE:{t:'84A',f:[2,26]}}},
  106:{x:1,y:0,wings:{NW:{t:'84A',f:[2,26]},NE:{t:'84A',f:[2,26]},SW:{t:'84A',f:[2,26]},SE:{t:'84B',f:[2,26]}}},
@@ -146,12 +161,12 @@ const DONGS={
  101:{x:0,y:2,wings:{NW:{t:'84A',f:[1,25]},NE:{t:'84A',f:[2,25]},SW:{t:'102A',f:[1,25]},SE:{t:'84A',f:[1,25]}}},
  102:{x:1,y:2,wings:{NW:{t:'84A',f:[2,25]},NE:{t:'84A',f:[1,23]},SW:{t:'102A',f:[1,25]},SE:{t:'84A',f:[1,23]}}}
 };
-const DN={N:'북',S:'남',E:'동',W:'서'};
 const WNAME={NW:'북서',NE:'북동',SE:'남동',SW:'남서'};
 const WBEAR={NW:315,NE:45,SE:135,SW:224};
 const GONGSAN=224;
-/* ---------- 파노라마 (드론 100m 360°, 9068×900) ---------- */
-const PANO={src:'img/pano_day.jpg',w:9068,h:900,anchorX:2208,anchorB:224,ppd:22.67};
+/* ---------- 파노라마 (드론 100m 360°) ---------- */
+const PANO={w:9068,h:900,anchorX:2208,anchorB:224,ppd:22.67};
+const SRC={day:'img/pano_day.jpg',dusk:'img/pano_dusk.jpg',night:'img/pano_night.jpg'};
 const MARKS=[
  {x:917,y:.50,t:'금강'},
  {x:1917,y:.60,t:'미르섬'},
@@ -163,8 +178,12 @@ const MARKS=[
  {x:6311,y:.50,t:'신관동 생활권'},
  {x:7166,y:.48,t:'신관동 아파트'}
 ];
-const STILL={dusk:{src:'img/sw_dusk.jpg',name:'해질녘 실촬영 · 남서측 금강'},night:{src:'img/sw_night.jpg',name:'야간 실촬영 · 공산성 성곽 조명'}};
+const NIGHTNAME={'금강':'금강 야경','공산성':'공산성 야경','금강 다리':'금강 다리 야경','신관동 시가지':'신관동 야경','신관동 생활권':'신관동 야경','신관동 아파트':'신관동 야경','미르섬':'미르섬','금강신관공원':'금강신관공원'};
+const DUSKNAME={'금강':'금강 노을','공산성':'공산성 노을'};
 const LOW={src:'img/low_south.jpg'};
+const TODF={day:'none',dusk:'sepia(.45) saturate(1.35) brightness(.82) hue-rotate(-12deg)',night:'brightness(.38) saturate(.6) hue-rotate(190deg) sepia(.15)'};
+// preload
+Object.values(SRC).forEach(s=>{const i=new Image(); i.src=s;});
 
 const S={dong:102,wing:'SW',floor:18,tod:'day',off:0};
 
@@ -172,114 +191,112 @@ function unitAt(d,w,f){const g=DONGS[d].wings[w]; if(g.alt&&f>=g.alt.f[0]&&f<=g.
 function range(d,w){const g=DONGS[d].wings[w]; return [g.alt?g.alt.f[0]:g.f[0], g.f[1]];}
 function neighbor(d,dir){const o=DONGS[d]; const nx=o.x+(dir==='E'?1:dir==='W'?-1:0), ny=o.y+(dir==='S'?1:dir==='N'?-1:0);
   return Object.keys(DONGS).find(k=>DONGS[k].x===nx&&DONGS[k].y===ny);}
-function blocker(d,w){ // 날개 앞(남·북)에 있는 단지 내 동
-  const n=neighbor(d,w[0]); return n||null;}
+function blocker(d,w){return neighbor(d,w[0])||null;}
 function angDiff(a,b){let d=Math.abs(a-b)%360; return d>180?360-d:d;}
 function band(f){return f>=18?'hi':f>=9?'mid':'lo';}
+function isSouth(){return S.wing==='SW'||S.wing==='SE';}
 
-/* ---------- 뷰 렌더 ---------- */
 let VW=0,VH=0;
 function geom(){const v=$('#view'); VW=v.clientWidth; VH=v.clientHeight;}
-function centerX(){ // 날개 방위 → 파노라마 x
-  let b=WBEAR[S.wing]; let x=PANO.anchorX+((b-PANO.anchorB+540)%360-180)*PANO.ppd;
-  if(S.wing==='NE') x=PANO.anchorX+(b+360-PANO.anchorB)*PANO.ppd;
-  return x;}
+function centerX(){ // 날개 방위 → 파노라마 x (좌우 여유가 가장 큰 위치 선택)
+  const b=WBEAR[S.wing]; let best=null, bestRoom=-1;
+  [-360,0,360].forEach(k=>{ const x=PANO.anchorX+(((b-PANO.anchorB)%360)+k)*PANO.ppd;
+    if(x<0||x>PANO.w) return; const room=Math.min(x,PANO.w-x); if(room>bestRoom){bestRoom=room; best=x;} });
+  return best;}
+function scale(){const bd=band(S.floor); const zoom=bd==='hi'?1:bd==='mid'?1.12:1.2; return VH/PANO.h*zoom;}
+
 function render(){
   geom();
   const fl=S.floor, bd=band(fl), u=unitAt(S.dong,S.wing,fl);
-  const zoom = bd==='hi'?1:bd==='mid'?1.12:1.2;
-  const sc = VH/PANO.h*zoom;                 // 화면 px / 파노라마 px
-  const halfW = VW/2/sc;
+  const sc=scale(), halfW=VW/2/sc;
   let cx=centerX()+S.off; cx=Math.max(halfW,Math.min(PANO.w-halfW,cx));
-  const lastCx=cx;
-  const yShift = bd==='hi'?0:bd==='mid'?-VH*0.06:-VH*0.1; // 낮은 층일수록 시선이 덜 내려다봄
+  const yShift = bd==='hi'?0:bd==='mid'?-VH*0.06:-VH*0.1;
   const p=$('#pano');
-  p.style.backgroundImage=`url(${PANO.src})`;
+  p.style.backgroundImage=`url(${SRC[S.tod]})`;
   p.style.backgroundSize=`${PANO.w*sc}px ${PANO.h*sc}px`;
-  p.style.backgroundPosition=`${-(cx*sc-VW/2)}px ${yShift - (PANO.h*sc-VH)/2}px`;
-  // bearing shown
+  p.style.backgroundPosition=`${-(cx*sc-VW/2)}px ${yShift-(PANO.h*sc-VH)/2}px`;
   const bear=((PANO.anchorB+(cx-PANO.anchorX)/PANO.ppd)%360+360)%360;
-  const dirs=['북','북동','동','남동','남','남서','서','북서']; $('#dirName').textContent=dirs[Math.round(bear/45)%8]+'측'; $('#deg').textContent=Math.round(bear)+'°';
-  // labels
+  const dirs=['북','북동','동','남동','남','남서','서','북서'];
+  $('#dirName').firstChild.nodeValue=dirs[Math.round(bear/45)%8]+'측'; $('#deg').textContent=Math.round(bear)+'°';
+
+  const lowStill = bd==='lo' && isSouth();
+  // labels (all times of day)
   let lh=''; const vis=[];
-  if(S.tod==='day' && !(bd==='lo' && isSouth())){
-    MARKS.forEach(m=>{ const sx=(m.x-cx)*sc+VW/2; const sy=m.y*PANO.h*sc + yShift - (PANO.h*sc-VH)/2;
-      if(sx>14&&sx<VW-14&&sy>24&&sy<VH){ lh+=`<div class="lbl" style="left:${sx}px;top:${sy}px"><b class="${m.key?'key':''}">${m.t}</b></div>`; vis.push(m.t);} });
+  if(!lowStill){
+    MARKS.forEach(m=>{ const sx=(m.x-cx)*sc+VW/2; const sy=m.y*PANO.h*sc+yShift-(PANO.h*sc-VH)/2;
+      if(sx>16&&sx<VW-16&&sy>46&&sy<VH-40){
+        const name = S.tod==='night'?(NIGHTNAME[m.t]||m.t):S.tod==='dusk'?(DUSKNAME[m.t]||m.t):m.t;
+        lh+=`<div class="lbl" style="left:${sx}px;top:${sy}px"><b class="${m.key?'key':''}">${m.t}</b></div>`; vis.push(name);} });
   }
   $('#labels').innerHTML=lh;
-  // still (해질녘/밤 · 저층)
-  const st=$('#still'); let stillOn=false;
-  if(S.tod!=='day'){ st.style.backgroundImage=`url(${STILL[S.tod].src})`; stillOn=true; }
-  else if(bd==='lo' && isSouth()){ st.style.backgroundImage=`url(${LOW.src})`; stillOn=true; }
-  st.classList.toggle('on',stillOn);
+  // low-floor still
+  const st=$('#still');
+  if(lowStill){ st.style.backgroundImage=`url(${LOW.src})`; st.style.filter=TODF[S.tod]; }
+  st.classList.toggle('on',lowStill);
   // veil
-  const veil=$('#veil'); let vtxt='';
-  if(bd==='lo' && !isSouth() && S.tod==='day') vtxt=`<b>저층 실사 촬영 예정</b>${fl}층 ${WNAME[S.wing]}향은 층별 드론 촬영 후 공개합니다.<br>지금은 상담에서 평면·생활 동선으로 안내합니다.`;
-  veil.classList.toggle('on',!!vtxt); $('#veilTxt').innerHTML=vtxt;
-  // block (단지 내 앞동)
-  const bl=blocker(S.dong,S.wing); const blk=$('#block');
-  if(bl && S.tod==='day' && !vtxt && !(bd==='lo'&&isSouth())){ const r=(fl-1)/25; const h=Math.max(14, 70-62*r);
-    blk.style.height=h+'%'; blk.style.opacity=1; $('#blockTxt').textContent=`${bl}동 (단지 내 앞동) 가림 예상`;
-    const bx=(centerX()-cx)*sc+VW/2; blk.style.left=(bx-VW*0.22)+'px'; blk.style.right=(VW-(bx+VW*0.22))+'px'; }
+  let vtxt='';
+  if(bd==='lo' && !isSouth()) vtxt=`<b>저층 실사 촬영 예정</b>${fl}층 ${WNAME[S.wing]}향은 층별 드론 촬영 후 공개합니다.`;
+  $('#veil').classList.toggle('on',!!vtxt); $('#veilTxt').innerHTML=vtxt;
+  // block
+  const bl=blocker(S.dong,S.wing), blk=$('#block');
+  if(bl && !vtxt && !lowStill){ const r=(fl-1)/25; const h=Math.max(12,66-60*r);
+    blk.style.height=h+'%'; blk.style.opacity=1; blk.style.background=S.tod==='night'?'linear-gradient(180deg,rgba(30,38,52,.82),rgba(18,24,34,.92))':S.tod==='dusk'?'linear-gradient(180deg,rgba(120,92,78,.78),rgba(84,64,56,.9))':''; $('#blockTxt').textContent=`${bl}동 · 단지 내 앞동`;
+    const bx=(centerX()-cx)*sc+VW/2; blk.style.left=(bx-VW*0.22)+'px'; blk.style.width=(VW*0.44)+'px'; }
   else blk.style.opacity=0;
   // badge
-  $('#badge').textContent = S.tod!=='day'? STILL[S.tod].name : (bd==='lo'? (isSouth()?'지상 눈높이 실사 · 저층 참고':'저층 · 촬영 예정') : bd==='hi'? '드론 360° 실촬영 · 고층 예상 시야' : '드론 실촬영 · 중층 보정 참고');
+  const todTxt={day:'',dusk:' · 해질녘 연출',night:' · 야간 연출'}[S.tod];
+  $('#badge').textContent = (lowStill?'지상 눈높이 실사 · 저층 참고':bd==='hi'?'드론 360° 실촬영 · 예상 시야':'드론 실촬영 · 중층 보정')+todTxt;
   // info
-  $('#unit').textContent=`${S.dong}동 · ${u} · ${fl}층`;
-  $('#unitSub').textContent=`${WNAME[S.wing]}향 날개 · ${['','저층','중층','고층'][{lo:1,mid:2,hi:3}[bd]]}`;
+  $('#unit').textContent=`${S.dong}동 ${fl}층`;
+  $('#unitSub').textContent=`${WNAME[S.wing]}향 · ${u}`;
   $('#floorLbl').textContent=fl+'층';
-  const vt=viewType(); $('#vt').innerHTML=`${vt.n}<small>${vt.g==='u'?'미확정':'예상'}</small>`; $('#why').textContent=vt.why;
-  document.querySelectorAll('#grades div').forEach(x=>x.classList.toggle('on',x.dataset.g===vt.g));
-  const seeList = S.tod==='day'? [...new Set(vis)] : (S.tod==='dusk'?['금강 노을','서측 산 능선','금강 다리']:['공산성 성곽 조명','금강 다리 야경','신관동 야경']);
-  $('#see').innerHTML = seeList.length? seeList.map(t=>`<span class="tag ${t.includes('공산성')?'g':''}">${t}</span>`).join('') : '<span class="why">좌우로 밀어 다른 방향을 확인해 보세요.</span>';
-  const g=Math.round(angDiff(WBEAR[S.wing],GONGSAN)); $('#gap').textContent = g<=30?`${g}° · 정면에 가까움`: g<=75?`${g}° · 시야 측면`:`${g}° · 반대 방향`;
-  // 시간대 버튼
-  document.querySelectorAll('#tod button').forEach(b=>{ const t=b.dataset.t; b.disabled = (t!=='day' && S.wing!=='SW'); b.classList.toggle('on',t===S.tod); });
+  const vt=viewType(); $('#vt').textContent=vt.n; $('#why').textContent=vt.why;
+  const seeList=[...new Set(vis)];
+  $('#see').innerHTML = seeList.length? seeList.map(t=>`<span class="tag ${t.includes('공산성')||t.includes('금강')?'g':''}">${t}</span>`).join('') : '<span class="tag">좌우로 밀어 다른 방향을 확인해 보세요</span>';
+  document.querySelectorAll('#tod button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tod));
 }
-function isSouth(){return S.wing==='SW'||S.wing==='SE';}
 function viewType(){
   const f=S.floor, d=S.dong, w=S.wing, gap=angDiff(WBEAR[w],GONGSAN), bl=blocker(d,w), bd=band(f);
-  if(bd==='lo') return {n:'제한 조망',g:isSouth()?'e':'u',why:`${f}층 저층 — 전면 도로·가로수·주차장이 함께 보이는 높이입니다. 층별 드론 촬영 후 등급을 확정합니다.`};
-  if((d==101||d==102) && isSouth()) return {n:'정면 조망',g:'e',why:`남측 전면 ${d}동 ${WNAME[w]}향 — 앞을 가리는 단지 내 동 없이 금강신관공원·금강·공산성이 한 화면에 들어오는 범위입니다.`};
-  if(gap<=75 && bl) return {n:'부분 조망',g:'e',why:`공산성 방향과 ${gap}° 차이 — ${bl}동 사이로 강이 열리는 각도이나, 층이 낮을수록 앞동 가림이 커집니다.`};
-  if(gap<=75) return {n:'부분 조망',g:'e',why:`공산성 방향과 ${gap}° 차이 — 시야 측면으로 금강·공산성이 걸리는 범위입니다.`};
-  return {n:'생활권 조망',g:'e',why:`${WNAME[w]}향은 금강 반대편 — 신관동 시가지와 산 능선이 펼쳐지는 방향입니다. 터미널·생활권 접근성으로 안내합니다.`};
+  if(bd==='lo') return {n:'저층 · 생활 조망',why:`가로수와 거리 풍경이 가까이 보이는 높이입니다.`};
+  if((d==101||d==102) && gap<=45) return {n:'금강 · 공산성 정면 조망',why:`앞을 가리는 동 없이 금강신관공원과 금강, 공산성이 한 창에 담깁니다.`};
+  if(gap<=75 && bl) return {n:'금강 부분 조망',why:`${bl}동 사이로 금강이 열리는 방향입니다. 층이 높을수록 넓게 보입니다.`};
+  if(gap<=75) return {n:'금강 부분 조망',why:`창 한쪽으로 금강과 공산성이 걸리는 방향입니다.`};
+  return {n:'생활권 조망',why:`신관동 시가지와 산 능선이 펼쳐지는 방향입니다. 터미널과 생활권이 가깝습니다.`};
 }
 
 /* ---------- 선택 UI ---------- */
 function buildButtons(){
   $('#dongs').innerHTML=[101,102,103,104,105,106].map(d=>`<button data-d="${d}" class="${S.dong==d?'on':''}">${d}</button>`).join('');
-  $('#wings').innerHTML=['NW','NE','SW','SE'].map(w=>`<button data-w="${w}" class="${S.wing==w?'on':''}">${WNAME[w]}</button>`).join('');
+  $('#wings').innerHTML=['SW','SE','NW','NE'].map(w=>`<button data-w="${w}" class="${S.wing==w?'on':''}">${WNAME[w]}</button>`).join('');
   document.querySelectorAll('#dongs button').forEach(b=>b.onclick=()=>{S.dong=+b.dataset.d; afterSel();});
   document.querySelectorAll('#wings button').forEach(b=>b.onclick=()=>{S.wing=b.dataset.w; afterSel();});
 }
 function afterSel(){ const [lo,hi]=range(S.dong,S.wing); S.floor=Math.min(hi,Math.max(lo,S.floor)); S.off=0;
-  if(S.wing!=='SW') S.tod='day';
   const fl=$('#floor'); fl.min=lo; fl.max=hi; fl.value=S.floor; buildButtons(); renderSite(); render(); }
 $('#floor').addEventListener('input',e=>{S.floor=+e.target.value; render(); renderSite();});
-document.querySelectorAll('#tod button').forEach(b=>b.onclick=()=>{ if(b.disabled) return; S.tod=b.dataset.t; render(); });
+document.querySelectorAll('#tod button').forEach(b=>b.onclick=()=>{ if(S.tod===b.dataset.t) return;
+  const p=$('#pano'); p.classList.add('fade'); setTimeout(()=>{S.tod=b.dataset.t; render(); p.classList.remove('fade');},180); });
 
-const WCOL={'84A':'#e2a72e','84B':'#ef8a3c','102A':'#e9d76b','오피스텔':'#7fb8de'};
+const WCOL={'84A':'#c9a46a','84B':'#a8875a','102A':'#e3cfa6','오피스텔':'#9fb3c4'};
 function xWing(cx,cy,dir,len,wd){const dx=dir.includes('E')?1:-1, dy=dir.includes('S')?1:-1; const ux=dx/Math.SQRT2, uy=dy/Math.SQRT2, px=-uy, py=ux;
   const a=[cx+ux*8+px*wd/2,cy+uy*8+py*wd/2],b=[cx+ux*(8+len)+px*wd/2,cy+uy*(8+len)+py*wd/2],c=[cx+ux*(8+len)-px*wd/2,cy+uy*(8+len)-py*wd/2],d=[cx+ux*8-px*wd/2,cy+uy*8-py*wd/2];
   return [a,b,c,d].map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');}
 function renderSite(){
-  let h=`<rect x="0" y="0" width="300" height="22" fill="#cfd3cc"/><text x="150" y="15" font-size="10" text-anchor="middle" fill="#45525c">공주종합버스터미널 (북측)</text>
-  <rect x="10" y="28" width="280" height="282" rx="8" fill="#dfe8d3" stroke="#c6d1b9"/>
-  <rect x="138" y="40" width="24" height="250" fill="#ece6da"/><text x="150" y="168" font-size="8" fill="#8a8f84" text-anchor="middle" transform="rotate(-90 150 168)">커뮤니티광장</text>
-  <rect x="0" y="312" width="300" height="18" fill="#9fc1cc"/><text x="150" y="324.5" font-size="9.5" text-anchor="middle" fill="#1d3b47">남측 · 금강신관공원 · 금강 · 공산성 방면 ↓</text>`;
-  Object.entries(DONGS).forEach(([dn,d])=>{ const cx=78+d.x*144, cy=78+d.y*92;
-    ['NW','NE','SW','SE'].forEach(w=>{ const wg=d.wings[w]; const t=(S.dong==dn&&S.wing===w)?unitAt(dn,w,S.floor):wg.t; const on=S.dong==dn&&S.wing===w;
-      h+=`<polygon class="wing" data-d="${dn}" data-w="${w}" points="${xWing(cx,cy,w,30,17)}" fill="${WCOL[t]||'#e2a72e'}" stroke="${on?'#13202b':'#fff'}" stroke-width="${on?2.6:1}"/>`; });
-    h+=`<rect x="${cx-9}" y="${cy-9}" width="18" height="18" fill="#fff" stroke="#c9c2b4"/><text x="${cx}" y="${cy+3.5}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#13202b">${dn}</text>`; });
+  let h=`<text x="150" y="14" font-size="10" text-anchor="middle" fill="#7a8189">↑ 공주종합버스터미널</text>
+  <rect x="10" y="24" width="280" height="282" rx="10" fill="#efebe3" stroke="#e1dbcf"/>`;
+  Object.entries(DONGS).forEach(([dn,d])=>{ const cx=78+d.x*144, cy=74+d.y*92;
+    ['NW','NE','SW','SE'].forEach(w=>{ const wg=d.wings[w]; const on=S.dong==dn&&S.wing===w; const t=on?unitAt(dn,w,S.floor):wg.t;
+      h+=`<polygon class="wing" data-d="${dn}" data-w="${w}" points="${xWing(cx,cy,w,30,17)}" fill="${on?'#16202a':(WCOL[t]||'#c9a46a')}" stroke="#fff" stroke-width="1"/>`; });
+    h+=`<rect x="${cx-10}" y="${cy-10}" width="20" height="20" rx="3" fill="#fff" stroke="#d9d2c4"/><text x="${cx}" y="${cy+3.5}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#16202a">${dn}</text>`; });
+  h+=`<text x="150" y="324" font-size="10" text-anchor="middle" fill="#8a6a2f">↓ 금강 · 공산성</text>`;
   const s=$('#site'); s.innerHTML=h;
   s.querySelectorAll('.wing').forEach(p=>p.addEventListener('click',()=>{S.dong=+p.dataset.d; S.wing=p.dataset.w; afterSel();}));
 }
 
-/* ---------- 드래그로 둘러보기 ---------- */
+/* ---------- 드래그로 둘러보기 (모든 시간대) ---------- */
 (function(){ const v=$('#view'); let sx=null, so=0;
-  v.addEventListener('pointerdown',e=>{ if(S.tod!=='day') return; sx=e.clientX; so=S.off; v.classList.add('drag'); v.setPointerCapture(e.pointerId); $('#hint').style.opacity=0; });
-  v.addEventListener('pointermove',e=>{ if(sx===null) return; const sc=VH/PANO.h; S.off=so-(e.clientX-sx)/sc; S.off=Math.max(-60*PANO.ppd,Math.min(60*PANO.ppd,S.off)); render(); });
+  v.addEventListener('pointerdown',e=>{ if(band(S.floor)==='lo') return; sx=e.clientX; so=S.off; v.classList.add('drag'); v.setPointerCapture(e.pointerId); $('#hint').style.opacity=0; });
+  v.addEventListener('pointermove',e=>{ if(sx===null) return; const sc=scale(); S.off=so-(e.clientX-sx)/sc; S.off=Math.max(-70*PANO.ppd,Math.min(70*PANO.ppd,S.off)); render(); });
   const end=()=>{ sx=null; v.classList.remove('drag'); };
   v.addEventListener('pointerup',end); v.addEventListener('pointercancel',end);
 })();
