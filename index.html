@@ -146,7 +146,7 @@ svg .wing{cursor:pointer}
   <footer class="foot">
     <div class="sl">565개의 창, 565개의 일상</div>
     <div class="bn">경남아너스빌 더컬렉션</div>
-    <div class="disc">본 화면은 사업지 상공 드론 360° 실촬영 영상을 이어 붙인 실사 파노라마를 기반으로 한 예상 시야입니다. 해질녘·밤은 같은 실촬영 영상에 시간대 보정을 더한 연출이며, 동별 방향은 건축계획 배치 기준의 개략 방위입니다. 실제 조망은 동·호수·층 및 주변 개발에 따라 다를 수 있습니다.</div>
+    <div class="disc">본 화면은 사업지 상공 드론 360° 실촬영 영상을 이어 붙인 실사 파노라마를 기반으로 한 예상 시야입니다. 해질녘·밤은 금강·공산성 방향의 경우 실제 드론 촬영 장면을, 그 밖의 방향은 실촬영 파노라마에 시간대 보정을 더한 연출을 사용했으며, 동별 방향은 건축계획 배치 기준의 개략 방위입니다. 실제 조망은 동·호수·층 및 주변 개발에 따라 다를 수 있습니다.</div>
   </footer>
 </div>
 
@@ -181,11 +181,22 @@ const MARKS=[
 const NIGHTNAME={'금강':'금강 야경','공산성':'공산성 야경','금강 다리':'금강 다리 야경','신관동 시가지':'신관동 야경','신관동 생활권':'신관동 야경','신관동 아파트':'신관동 야경','미르섬':'미르섬','금강신관공원':'금강신관공원'};
 const DUSKNAME={'금강':'금강 노을','공산성':'공산성 노을'};
 const LOW={src:'img/low_south.jpg'};
+/* 실제 촬영 장면 (해질녘: 사업지 34 / 밤: 사업지 40) — 금강·공산성 방향 창에 사용 */
+const REAL={
+ dusk:{src:'img/real_dusk.jpg',w:1920,h:1080,base:245,ppd:27,
+   start:{SW:.42,NW:.70},
+   marks:[{x:760,y:455,t:'공산성',key:1},{x:560,y:700,t:'금강 노을'},{x:1490,y:570,t:'금강 다리'},{x:1600,y:880,t:'금강신관공원'}]},
+ night:{src:'img/real_night.jpg',w:1920,h:1080,base:255,ppd:27,
+   start:{SW:.40,NW:.72},
+   marks:[{x:792,y:629,t:'공산성 성곽 조명',key:1},{x:1560,y:668,t:'금강교 야경'},{x:1180,y:790,t:'금강'},{x:1500,y:940,t:'신관동 야경'}]}
+};
+const REAL_WINGS=['SW','NW'];
 const TODF={day:'none',dusk:'sepia(.45) saturate(1.35) brightness(.82) hue-rotate(-12deg)',night:'brightness(.38) saturate(.6) hue-rotate(190deg) sepia(.15)'};
 // preload
-Object.values(SRC).forEach(s=>{const i=new Image(); i.src=s;});
+[...Object.values(SRC),REAL.dusk.src,REAL.night.src].forEach(s=>{const i=new Image(); i.src=s;});
 
-const S={dong:102,wing:'SW',floor:18,tod:'day',off:0};
+const S={dong:102,wing:'SW',floor:18,tod:'day',off:0,roff:0};
+function realMode(){return S.tod!=='day' && REAL_WINGS.includes(S.wing) && band(S.floor)!=='lo';}
 
 function unitAt(d,w,f){const g=DONGS[d].wings[w]; if(g.alt&&f>=g.alt.f[0]&&f<=g.alt.f[1]) return g.alt.t; return g.t;}
 function range(d,w){const g=DONGS[d].wings[w]; return [g.alt?g.alt.f[0]:g.f[0], g.f[1]];}
@@ -205,8 +216,34 @@ function centerX(){ // 날개 방위 → 파노라마 x (좌우 여유가 가장
   return best;}
 function scale(){const bd=band(S.floor); const zoom=bd==='hi'?1:bd==='mid'?1.12:1.2; return VH/PANO.h*zoom;}
 
+function renderReal(){
+  const R=REAL[S.tod], fl=S.floor, u=unitAt(S.dong,S.wing,fl);
+  const sc=VH/R.h, halfW=VW/2/sc;
+  let cx=R.start[S.wing]*R.w+S.roff; cx=Math.max(halfW,Math.min(R.w-halfW,cx));
+  const p=$('#pano');
+  p.style.backgroundImage=`url(${R.src})`;
+  p.style.backgroundSize=`${R.w*sc}px ${R.h*sc}px`;
+  p.style.backgroundPosition=`${-(cx*sc-VW/2)}px 0px`;
+  const bear=((R.base+(cx-R.w/2)/R.ppd)%360+360)%360;
+  const dirs=['북','북동','동','남동','남','남서','서','북서'];
+  $('#dirName').firstChild.nodeValue=dirs[Math.round(bear/45)%8]+'측'; $('#deg').textContent=Math.round(bear)+'°';
+  let lh=''; const vis=[];
+  R.marks.forEach(m=>{ const sx=(m.x-cx)*sc+VW/2, sy=m.y*sc;
+    if(sx>16&&sx<VW-16&&sy>46&&sy<VH-40){ lh+=`<div class="lbl" style="left:${sx}px;top:${sy}px"><b class="${m.key?'key':''}">${m.t}</b></div>`; vis.push(m.t);} });
+  $('#labels').innerHTML=lh;
+  $('#still').classList.remove('on'); $('#veil').classList.remove('on'); $('#block').style.opacity=0;
+  $('#badge').textContent = S.tod==='dusk'?'드론 실촬영 · 해질녘 금강':'드론 실촬영 · 공산성 야경';
+  $('#unit').textContent=`${S.dong}동 ${fl}층`;
+  $('#unitSub').textContent=`${WNAME[S.wing]}향 · ${u}`;
+  $('#floorLbl').textContent=fl+'층';
+  const vt=viewType(); $('#vt').textContent=vt.n; $('#why').textContent=vt.why;
+  const seeList=[...new Set(vis)];
+  $('#see').innerHTML = seeList.length? seeList.map(t=>`<span class="tag ${t.includes('공산성')||t.includes('금강')?'g':''}">${t}</span>`).join('') : '<span class="tag">좌우로 밀어 다른 방향을 확인해 보세요</span>';
+  document.querySelectorAll('#tod button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tod));
+}
 function render(){
   geom();
+  if(realMode()) return renderReal();
   const fl=S.floor, bd=band(fl), u=unitAt(S.dong,S.wing,fl);
   const sc=scale(), halfW=VW/2/sc;
   let cx=centerX()+S.off; cx=Math.max(halfW,Math.min(PANO.w-halfW,cx));
@@ -271,11 +308,11 @@ function buildButtons(){
   document.querySelectorAll('#dongs button').forEach(b=>b.onclick=()=>{S.dong=+b.dataset.d; afterSel();});
   document.querySelectorAll('#wings button').forEach(b=>b.onclick=()=>{S.wing=b.dataset.w; afterSel();});
 }
-function afterSel(){ const [lo,hi]=range(S.dong,S.wing); S.floor=Math.min(hi,Math.max(lo,S.floor)); S.off=0;
+function afterSel(){ const [lo,hi]=range(S.dong,S.wing); S.floor=Math.min(hi,Math.max(lo,S.floor)); S.off=0; S.roff=0;
   const fl=$('#floor'); fl.min=lo; fl.max=hi; fl.value=S.floor; buildButtons(); renderSite(); render(); }
 $('#floor').addEventListener('input',e=>{S.floor=+e.target.value; render(); renderSite();});
 document.querySelectorAll('#tod button').forEach(b=>b.onclick=()=>{ if(S.tod===b.dataset.t) return;
-  const p=$('#pano'); p.classList.add('fade'); setTimeout(()=>{S.tod=b.dataset.t; render(); p.classList.remove('fade');},180); });
+  const p=$('#pano'); p.classList.add('fade'); setTimeout(()=>{S.tod=b.dataset.t; S.roff=0; render(); p.classList.remove('fade');},180); });
 
 const WCOL={'84A':'#c9a46a','84B':'#a8875a','102A':'#e3cfa6','오피스텔':'#9fb3c4'};
 function xWing(cx,cy,dir,len,wd){const dx=dir.includes('E')?1:-1, dy=dir.includes('S')?1:-1; const ux=dx/Math.SQRT2, uy=dy/Math.SQRT2, px=-uy, py=ux;
@@ -295,8 +332,12 @@ function renderSite(){
 
 /* ---------- 드래그로 둘러보기 (모든 시간대) ---------- */
 (function(){ const v=$('#view'); let sx=null, so=0;
-  v.addEventListener('pointerdown',e=>{ if(band(S.floor)==='lo') return; sx=e.clientX; so=S.off; v.classList.add('drag'); v.setPointerCapture(e.pointerId); $('#hint').style.opacity=0; });
-  v.addEventListener('pointermove',e=>{ if(sx===null) return; const sc=scale(); S.off=so-(e.clientX-sx)/sc; S.off=Math.max(-70*PANO.ppd,Math.min(70*PANO.ppd,S.off)); render(); });
+  let real=false;
+  v.addEventListener('pointerdown',e=>{ if(band(S.floor)==='lo') return; real=realMode(); sx=e.clientX; so=real?S.roff:S.off; v.classList.add('drag'); v.setPointerCapture(e.pointerId); $('#hint').style.opacity=0; });
+  v.addEventListener('pointermove',e=>{ if(sx===null) return;
+    if(real){ const R=REAL[S.tod]; const sc=VH/R.h; S.roff=so-(e.clientX-sx)/sc; S.roff=Math.max(-R.w,Math.min(R.w,S.roff)); }
+    else { const sc=scale(); S.off=so-(e.clientX-sx)/sc; S.off=Math.max(-70*PANO.ppd,Math.min(70*PANO.ppd,S.off)); }
+    render(); });
   const end=()=>{ sx=null; v.classList.remove('drag'); };
   v.addEventListener('pointerup',end); v.addEventListener('pointercancel',end);
 })();
